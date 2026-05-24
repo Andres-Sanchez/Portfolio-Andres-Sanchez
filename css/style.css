@@ -4,6 +4,71 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 
+
+
+/* Animazioni tourtle */
+
+@keyframes swim {
+    0% {
+        transform: translate(0);
+    }
+
+    15% {
+        transform: translate(-20px, -220px) rotate(-60deg);
+    }
+
+    25% {
+        transform: translate(-150px, -150px) rotate(-160deg);
+    }
+
+    50% {
+        transform: translate(-180px, 150px) rotate(-180deg);
+    }
+
+    75% {
+        transform: translate(-90px, 230px) rotate(-280deg);
+    }
+
+    100% {
+        transform: translate(0) rotate(-360deg);
+    }
+}
+
+@keyframes finMoveRight {
+    from {
+        transform: rotate(6deg) translateY(-4px);
+    }
+
+    to {
+        transform: rotate(-6deg) translateY(4px);
+    }
+}
+
+@keyframes finMoveLeft {
+    from {
+        transform: rotate(-6deg) translateY(4px);
+    }
+
+    to {
+        transform: rotate(6deg) translateY(-4px);
+    }
+}
+
+@keyframes tail {
+    from {
+        transform: skew(20deg);
+
+    }
+
+    to {
+        transform: skew(-20deg);
+
+    }
+}
+
+
+/* Animazioni tourtle End*/
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -19,9 +84,9 @@
     --overlay-color: rgba(0, 0, 0, 0.3);
     --hover-nav: rgb(92, 135, 136);
     --anchor-color: #111;
-    --logo-shadow: drop-shadow(0 0 5px #fff) brightness(2);
+    --logo-shadow: drop-shadow(0 0 5px #fff) brightness(1);
     --container-border: #2c2b2b;
-    --theme-shadow: drop-shadow(0 0 2px rgb(7, 7, 88)) brightness(1.6);
+    --theme-shadow: drop-shadow(0 0 2px rgb(7, 7, 88));
 
     /*H SIZE */
     --h1-size: 2.2rem;
@@ -103,7 +168,9 @@
 
 }
 
-
+html {
+    scrollbar-width: none;
+}
 
 body[data-theme="light"] {
     --bg-color: rgba(153, 153, 153, 0.582);
@@ -122,8 +189,14 @@ body[data-theme="dark"] {
     --h1-color: #fff;
     --container-border: #fff;
     cursor: var(--cursor-dot-white);
-    --logo-shadow: drop-shadow(0 0 5px #fff) brightness(2);
+    --logo-shadow: drop-shadow(0 0 5px #fff);
     --theme-shadow: drop-shadow(0 0 1px #FFD700) brightness(3);
+}
+
+
+body[data-font="Montserrat"] {
+    --f-family: "Montserrat", sans-serif;
+    font-weight: normal;
 }
 
 body[data-font="Indie"] {
@@ -131,10 +204,6 @@ body[data-font="Indie"] {
     font-weight: 400;
 }
 
-body[data-font="Montserrat"] {
-    --f-family: "Montserrat", sans-serif;
-    font-weight: normal;
-}
 
 body {
     background-color: var(--bg-color);
@@ -159,6 +228,7 @@ li {
 }
 
 a {
+    pointer-events: none;
     display: flex;
     align-items: center;
     gap: var(--space-md);
@@ -187,15 +257,15 @@ a {
     grid-template-columns: 30px 1fr;
     grid-template-areas: "panel container"
         ". footer";
-    padding: var(--space-sm);
+    padding: var(--space-md);
 }
 
 .container-inner {
 
     grid-area: container;
-    min-height: 95dvh;
+    min-height: 90dvh;
     border: 1px solid var(--container-border);
-    padding: var(--space-md);
+    padding: var(--space-sm);
     display: grid;
     grid-template-columns: 1fr 150px;
     grid-template-areas: "header main";
@@ -225,7 +295,7 @@ a {
 }
 
 .main {
-    position: relative;
+
     grid-area: main;
     display: flex;
     flex-direction: column;
@@ -233,210 +303,50 @@ a {
     justify-content: center;
 }
 
-@keyframes swim {
-    0% {
-        transform: translate(0);
-    }
-
-    15% {
-        transform: translateY(-200px) rotate(-20deg);
-    }
-
-    25% {
-        transform: translate(-60px, -150px) rotate(-160deg);
-    }
-
-    50% {
-        transform: translate(-120px, 150px) rotate(-180deg);
-    }
-
-    75% {
-        transform: translate(-30px, 190px) rotate(-360deg);
-    }
-
-    100% {
-        transform: translate(0) rotate(-360deg);
-    }
-
-}
 
 .logo-box {
-
     animation-name: swim;
     animation-duration: 5s;
     animation-timing-function: linear;
     animation-iteration-count: 1;
 }
 
-@keyframes bubleTop {
-    0% {
-        transform: scale(0);
-    }
-
-    50% {
-        transform: scale(1);
-        border-left: transparent;
-        border-right: transparent;
-        border-bottom: transparent;
-    }
-
-    75% {
-        transform: scale(2);
-        transform-origin: bottom center;
-        border-left: transparent;
-        border-right: transparent;
-        border-bottom: transparent;
-    }
-
-    100% {
-        transform: scale(3);
-        border: 1px solid transparent;
-        display: none;
-    }
+#popup-message {
+    position: sticky;
 }
-
-
-@keyframes bubleBottom {
-    0% {
-        transform: scale(0);
-    }
-
-    50% {
-        transform: scale(1);
-
-        border-top: transparent;
-    }
-
-    75% {
-        transform: scale(2);
-        transform-origin: top center;
-        border-left: transparent;
-        border-right: transparent;
-        border-top: transparent;
-
-    }
-
-    100% {
-        transform: scale(3);
-        border: 1px solid transparent;
-        display: none;
-    }
-}
-
-@keyframes bubleEnd {
-    0% {
-        transform: scale(0);
-    }
-
-    50% {
-        transform: scale(1);
-
-    }
-
-    75% {
-
-        transform: scale(2);
-
-    }
-
-    100% {
-        transform: scale(3);
-        border: 1px solid transparent;
-        display: none;
-    }
-}
-
-/* wave for the logo-box */
-.wave {
-    animation: bubleTop;
-    animation-duration: 1s;
-    animation-iteration-count: 1;
-    animation-timing-function: linear;
-    animation-delay: 0.6s;
-    animation-fill-mode: both;
-    position: absolute;
-    top: 70px;
-    left: 40px;
-    width: 30px;
-    height: 30px;
-    border-radius: 100%;
-    border: 1px solid var(--text-color);
-
-
-}
-
-.wave2 {
-    animation: bubleBottom;
-    animation-duration: 1s;
-    animation-iteration-count: 1;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-delay: 1.5s;
-    position: absolute;
-    top: 240px;
-    left: -30px;
-    width: 30px;
-    height: 30px;
-    border-radius: 100%;
-    border: 1px solid var(--text-color);
-}
-
-.wave3 {
-    animation: bubleBottom;
-    animation-duration: 1s;
-    animation-iteration-count: 1;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-delay: 2.2s;
-    position: absolute;
-    top: 365px;
-    left: -55px;
-    width: 30px;
-    height: 30px;
-    border-radius: 100%;
-    border: 1px solid var(--text-color);
-}
-
-
-.wave4 {
-    animation: bubleBottom;
-    animation-duration: 1s;
-    animation-iteration-count: 1;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    position: absolute;
-    top: 270px;
-    left: 60px;
-    width: 30px;
-    height: 30px;
-    border-radius: 100%;
-    border: 1px solid var(--text-color);
-}
-
-/* 
-.wave5 {
-    animation: bubleEnd;
-    animation-duration: 1s;
-    animation-iteration-count: 1;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-delay: 4.8s;
-    position: absolute;
-    top: 260px;
-    left: 60px;
-    width: 30px;
-    height: 30px;
-    border-radius: 100%;
-    border: 1px solid var(--text-color);
-} */
-
-/* wave for the logo-box END*/
 
 #turtle-log {
-
-    filter: var(--logo-shadow);
+    color: var(--text-color);
     width: 120px;
     height: 120px;
+}
+
+#left-top-fin {
+    animation-name: finMoveRight;
+    transform-origin: bottom right;
+    transform-box: fill-box;
+    animation-duration: 0.8s;
+    animation-iteration-count: 6;
+    animation-timing-function: linear;
+}
+
+#right-top-fin {
+    animation-name: finMoveLeft;
+    transform-origin: bottom left;
+    transform-box: fill-box;
+    animation-duration: 0.8s;
+    animation-iteration-count: 6;
+    animation-timing-function: linear;
+}
+
+
+#tourtle-tail {
+    animation-name: tail;
+    transform-origin: bottom;
+    transform-box: fill-box;
+    animation-duration: 0.8s;
+    animation-iteration-count: 6;
+    animation-timing-function: linear;
 }
 
 .settings-panel {
@@ -450,6 +360,7 @@ a {
 }
 
 .btn {
+    pointer-events: none;
     width: var(--btn-xs-w);
     height: var(--btn-sm-h);
     border-radius: var(--btn-border-4xl);
