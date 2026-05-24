@@ -19,7 +19,7 @@
     --overlay-color: rgba(0, 0, 0, 0.3);
     --hover-nav: rgb(92, 135, 136);
     --anchor-color: #111;
-    --logo-shadow: drop-shadow(0 0 5px #fff);
+    --logo-shadow: drop-shadow(0 0 5px #fff) brightness(2);
     --container-border: #2c2b2b;
     --theme-shadow: drop-shadow(0 0 2px rgb(7, 7, 88)) brightness(1.6);
 
@@ -122,7 +122,7 @@ body[data-theme="dark"] {
     --h1-color: #fff;
     --container-border: #fff;
     cursor: var(--cursor-dot-white);
-    --logo-shadow: drop-shadow(0 0 5px #fff);
+    --logo-shadow: drop-shadow(0 0 5px #fff) brightness(2);
     --theme-shadow: drop-shadow(0 0 1px #FFD700) brightness(3);
 }
 
@@ -182,7 +182,7 @@ a {
 
 .app-container {
     width: 100%;
-    max-width: 520px;
+    max-width: 1280px;
     display: grid;
     grid-template-columns: 30px 1fr;
     grid-template-areas: "panel container"
@@ -302,7 +302,7 @@ a {
     }
 
     50% {
-        transform: scale(1.2);
+        transform: scale(1);
 
         border-top: transparent;
     }
@@ -329,21 +329,18 @@ a {
     }
 
     50% {
-        transform: scale(2);
+        transform: scale(1);
 
-        /* border-bottom: transparent; */
     }
 
     75% {
-        transform: scale(3);
-        border-left: transparent;
-        border-right: transparent;
-        /*   border-bottom: transparent; */
+
+        transform: scale(2);
 
     }
 
     100% {
-        transform: scale(4);
+        transform: scale(3);
         border: 1px solid transparent;
         display: none;
     }
@@ -352,7 +349,7 @@ a {
 /* wave for the logo-box */
 .wave {
     animation: bubleTop;
-    animation-duration: 1.2s;
+    animation-duration: 1s;
     animation-iteration-count: 1;
     animation-timing-function: linear;
     animation-delay: 0.6s;
@@ -370,7 +367,7 @@ a {
 
 .wave2 {
     animation: bubleBottom;
-    animation-duration: 1.2s;
+    animation-duration: 1s;
     animation-iteration-count: 1;
     animation-timing-function: linear;
     animation-fill-mode: both;
@@ -386,7 +383,7 @@ a {
 
 .wave3 {
     animation: bubleBottom;
-    animation-duration: 1.2s;
+    animation-duration: 1s;
     animation-iteration-count: 1;
     animation-timing-function: linear;
     animation-fill-mode: both;
@@ -400,21 +397,38 @@ a {
     border: 1px solid var(--text-color);
 }
 
+
 .wave4 {
-    animation: bubleEnd;
-    animation-duration: 1.2s;
+    animation: bubleBottom;
+    animation-duration: 1s;
     animation-iteration-count: 1;
     animation-timing-function: linear;
     animation-fill-mode: both;
-    animation-delay: 4.8s;
     position: absolute;
-    top: 280px;
+    top: 270px;
     left: 60px;
     width: 30px;
     height: 30px;
     border-radius: 100%;
     border: 1px solid var(--text-color);
 }
+
+/* 
+.wave5 {
+    animation: bubleEnd;
+    animation-duration: 1s;
+    animation-iteration-count: 1;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-delay: 4.8s;
+    position: absolute;
+    top: 260px;
+    left: 60px;
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+    border: 1px solid var(--text-color);
+} */
 
 /* wave for the logo-box END*/
 
