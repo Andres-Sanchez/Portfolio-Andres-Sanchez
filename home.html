@@ -34,19 +34,31 @@
                     <ul class="navbar-inner">
                         <li> <a href="#" title="HOME" target="_self"><i
                                     class="fa-solid fa-house-chimney active"></i></a></li>
-                        <li> <a href="#" title="PROJECTS" target="_self">PROJECTS<i
+                        <li> <a href="#" title="PROJECTS" target="_self" data-i18n-html="navProject">PROJECTS<i
                                     class="fa-solid fa-folder-open"></i></a>
                         </li>
-                        <li><a href="contacts.html" title="CONTACTS" target="_self">CONTACTS<i
-                                    class="fa-solid fa-envelope"></i></a></li>
+                        <li><a href="contacts.html" title="CONTACTS" target="_self"
+                                data-i18n-html="navContacts">CONTACTS<i class="fa-solid fa-envelope"></i></a></li>
                         <li><a href="faq.html" title="Frequently Asked Questions" target="_self">FAQ<i
                                     class="fa-solid fa-circle-question"></i></a></li>
                     </ul>
                 </nav>
             </header>
             <main class="main">
+
+
+
+                <section class="bio-container" data-i18n-html="bio">
+                    <p>Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in Italia. Trovo affascinante
+                        il
+                        mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri.
+                        Attraverso il
+                        mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.</p>
+                </section>
+
                 <div class="logo-box">
-                    <div id="popup-message">
+
+                    <div id="popup-message" data-i18n-html="popup">
                         <p>clica per conoscermi meglio</p>
                     </div>
 
@@ -133,19 +145,20 @@
                     </svg>
                 </div>
 
-                <section class="bio-container">
-                    Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in Italia. Trovo affascinante il
-                    mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri. Attraverso il
-                    mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.
-                </section>
+
             </main>
         </div>
 
         <div class="settings-panel">
 
-            <button class="btn btn-theme"><img src="img/moon-1-svgrepo-com.svg" alt="#"></button>
+            <button class="btn btn-theme"><img src="img/moon-1-svgrepo-com.svg" alt="thme"></button>
             <button class="btn btn-font">Font</button>
-            <button class="btn btn-lang">IT</button>
+            <button class="btn btn-lang">IT<img src="img/flag-it.svg" alt="flag"></button>
+            <select name="lang" id="language">
+                <option value="it" data-i18n-html="lang-it">Italiano</option>
+                <option value="eng" data-i18n-html="lang-eng">Inglese</option>
+                <option value="esp" data-i18n-html="lang-esp">Spagnolo</option>
+            </select>
         </div>
 
         <footer class="footer">

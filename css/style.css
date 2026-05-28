@@ -66,6 +66,26 @@
 }
 
 
+@keyframes messageAnimation {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.75;
+    }
+
+    100% {
+        opacity: 0;
+        display: none;
+    }
+}
+
+
 /* Animazioni tourtle End*/
 
 * {
@@ -181,17 +201,26 @@ body[data-theme="light"] {
     --theme-shadow: drop-shadow(0 0 2px #191970) brightness(3);
 }
 
+body[data-theme="light"]::selection {
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
 body[data-theme="dark"] {
 
     --bg-color: #111;
     --text-color: #fff;
     --h1-color: #fff;
     --container-border: #fff;
-    cursor: var(--cursor-dot-white);
+    --cursor-dot-black: var(--cursor-dot-white);
     --logo-shadow: drop-shadow(0 0 5px #fff);
     --theme-shadow: drop-shadow(0 0 1px #FFD700) brightness(3);
 }
 
+body[data-theme="dark"]::selection {
+    color: var(--bg-color);
+    background-color: var(--text-color);
+}
 
 body[data-font="Montserrat"] {
     --f-family: "Montserrat", sans-serif;
@@ -227,7 +256,7 @@ li {
 }
 
 a {
-    pointer-events: none;
+    cursor: var(--cursor-dot-black);
     display: flex;
     align-items: center;
     gap: var(--space-md);
@@ -243,7 +272,7 @@ a {
 /* Typography END*/
 
 
-/* container genrale */
+/* container genrali */
 
 #turtle-cursor {
     display: none;
@@ -270,8 +299,19 @@ a {
     grid-template-areas: "header main";
 }
 
+.container-inner.visibility .navbar {
+    display: none;
+}
+
+.container-inner.visibility .bio-container {
+    display: inline-block;
+
+}
+
+/* container genrale END */
 
 
+/* Header */
 
 .header {
     grid-area: header;
@@ -281,8 +321,9 @@ a {
 
 }
 
+
+
 .navbar {
-    /*  grid-area: nav; */
     max-width: 150px;
 }
 
@@ -293,25 +334,67 @@ a {
     padding: var(--space-sm);
 }
 
-.main {
+/* End Header */
 
+/* Main */
+
+.main {
     grid-area: main;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
+    gap: var(--space-xl);
 }
 
+.bio-container {
+    display: none;
+}
+
+.bio-container p {
+    width: 160px;
+    max-height: 300px;
+    overflow: hidden;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    font-size: var(--fs-lg);
+    padding-left: var(--space-xs);
+
+}
 
 .logo-box {
+    position: relative;
     animation-name: swim;
     animation-duration: 5s;
     animation-timing-function: linear;
     animation-iteration-count: 1;
 }
 
+
 #popup-message {
-    position: sticky;
+    display: none;
+    position: absolute;
+    top: -40%;
+    left: -32%;
+    /*   transform: translate(-50%, -100%); */
+    max-width: 100px;
+    max-height: 80px;
+    padding: var(--space-xs);
+    text-align: center;
+    border: 1px dotted var(--text-color);
+    border-radius: 20px;
+    border-bottom-right-radius: 1%;
+}
+
+
+
+#popup-message.message-visible {
+    display: block;
+    animation-name: messageAnimation;
+    animation-duration: 3s;
+    animation-timing-function: ease;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
 }
 
 #turtle-log {
@@ -348,6 +431,13 @@ a {
     animation-timing-function: linear;
 }
 
+
+
+/* End main */
+
+
+/* Setting panel */
+
 .settings-panel {
     grid-area: panel;
     display: flex;
@@ -358,8 +448,12 @@ a {
     margin-right: var(--space-sm);
 }
 
+.settings-panel.choseLang #language {
+    display: block;
+}
+
 .btn {
-    pointer-events: none;
+    cursor: var(--cursor-dot-black);
     width: var(--btn-xs-w);
     height: var(--btn-sm-h);
     border-radius: var(--btn-border-4xl);
@@ -379,16 +473,42 @@ a {
     filter: var(--theme-shadow);
 }
 
+.btn-lang {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    text-align: center;
+}
 
-.bio-container {
-    display: none;
-    max-width: 150px;
+.btn-lang img {
+    margin-top: var(--space-xs);
+    width: var(--space-md);
+    height: var(--space-md);
 
 }
+
+
+
+#language {
+    display: none;
+    transform: rotate(-90deg);
+    color: var(--text-color);
+    background-color: transparent;
+    border-color: var(--text-color);
+    font-family: var(--f-family);
+    border-radius: var(--btn-border-4xl);
+    padding: var(--space-xs);
+    font-size: var(--fs-sm);
+}
+
+
+
+/* Setting panel End*/
+
+/* footer */
 
 .footer {
     grid-area: footer;
 }
 
-
-/* container genrale END */
+/* End Footer */
