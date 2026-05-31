@@ -202,7 +202,7 @@ body[data-theme="light"] {
     --container-border: #2c2b2b;
     cursor: var(--cursor-dot-black);
     --logo-shadow: none;
-    --theme-shadow: drop-shadow(0 0 2px #191970) brightness(3);
+    --theme-shadow: drop-shadow(0 0 0 rgba(243, 237, 237, 0.582));
 }
 
 body[data-theme="light"]::selection {
@@ -218,7 +218,7 @@ body[data-theme="dark"] {
     --container-border: #fff;
     --cursor-dot-black: var(--cursor-dot-white);
     --logo-shadow: drop-shadow(0 0 5px #fff);
-    --theme-shadow: drop-shadow(0 0 1px #FFD700) brightness(3);
+    --theme-shadow: drop-shadow(0 0 1px #fff) brightness(5);
 }
 
 body[data-theme="dark"]::selection {
