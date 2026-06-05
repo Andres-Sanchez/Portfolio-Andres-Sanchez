@@ -141,17 +141,71 @@ const changeFont = () => {
 btnFont.addEventListener("click", changeFont);
 
 
-
+/* Funzione per visualizzare il popup alla fine 
+della navigazione del logo */
 
 logoBox.addEventListener("animationend", () => {
     popup.classList.add("message-visible");
 })
 
+/* Funzione che gestisce la sparizione dellla nav 
+per fare spazio ad un altro contenuto */
+
 turtleLog.addEventListener("click", () => {
     containerInner.classList.toggle("visibility");
 })
-/* 
+
 
 btnLang.addEventListener("click", () => {
     settingsPanel.classList.toggle("choseLang");
-}) */
+})
+
+
+/* Sezione Traduzioni */
+
+const dataTranslations = document.querySelectorAll("[data-i18n-html]");
+const bodyLang = document.body.dataset.lang;
+console.log(bodyLang);
+
+dataTranslations.forEach(ts => {
+    console.log(ts);
+})
+
+const translations = {
+    it: {
+        headerProject: `PROGETTI"`,
+        headerContatcs: `CONTATTI`,
+        mainBio: `Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in Italia. Trovo affascinante il
+        mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri.Attraverso il
+        mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.`,
+        mainPopup: `clica per conoscermi meglio`,
+        valueIt: `Italiano`,
+        valueEng: `Inglese`,
+        valueEsp: `Spagnolo`
+    },
+    en: {
+        headerProject: `PROJECTS`,
+        headerContatcs: `CONTACTS`,
+        mainBio: `Hello, I'm Andres, born in Cuba in 1999 and later raised in Italy. I find the world of programming 
+        fascinating because it allows me to bring my ideas to life. Through my portfolio and my projects, I want to share
+         and bring my ideas to life.`,
+        mainPopup: `Click to get to know me better`,
+        valueLang: `Italian`,
+        valueEng: `English`,
+        valueEsp: `Spanish`
+    },
+    esp: {
+        headerProject: `PROYECTOS`,
+        headerContatcs: `CONTACTOS`,
+
+        mainBio: `Hola, soy Andres, nací en Cuba en 1999 y posteriormente crecí en Italia. Encuentro fascinante el mundo 
+    de la programación porque me permite dar forma concreta a mis pensamientos. A través de mi portafolio y mis proyectos, 
+    quiero compartir y dar vida a mis ideas.`,
+        mainPopup: `Haz clic para conocerme mejor`,
+        valueIt: `Italiano`,
+        valueEng: `Ingles`,
+        valueEsp: `Español`
+    }
+}
+
+console.log(translations);
