@@ -363,7 +363,7 @@ a {
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-xl);
+    gap: var(--space-lg);
 }
 
 .bio-container {
@@ -383,21 +383,23 @@ a {
 
 .logo-box {
     position: relative;
+    left: 10%;
     animation-name: swim;
     animation-duration: 5s;
     animation-timing-function: linear;
     animation-iteration-count: 1;
+
 }
 
 
 #popup-message {
     display: none;
     position: absolute;
-    top: -40%;
+    top: -50%;
     left: -32%;
     /*   transform: translate(-50%, -100%); */
     max-width: 100px;
-    max-height: 80px;
+    max-height: 90px;
     padding: var(--space-xs);
     text-align: center;
     border: 1px dotted var(--text-color);
@@ -500,16 +502,17 @@ a {
 .btn-lang {
     display: flex;
     justify-content: center;
-    gap: var(--space-sm);
+    align-items: center;
+    gap: var(--space-xs);
     text-align: center;
 }
 
-.btn-lang img {
+/* .btn-lang img {
     margin-top: var(--space-xs);
     width: var(--space-md);
     height: var(--space-md);
 
-}
+} */
 
 
 
@@ -525,6 +528,9 @@ a {
     font-size: var(--fs-sm);
 }
 
+body[data-theme="dark"] #language {
+    background-color: var(--bg-color);
+}
 
 
 /* Setting panel End*/
