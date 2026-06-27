@@ -252,6 +252,7 @@ da poterci accedere correttamente  */
 
 const translations = {
     it: {
+        home: `HOME`,
         navProject: `PROGETTI`,
         navContacts: `CONTATTI`,
         mainBio: `Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in Italia. Trovo affascinante il
@@ -264,6 +265,7 @@ const translations = {
         valueEsp: `Spagnolo`
     },
     eng: {
+        home: `HOME`,
         navProject: `PROJECTS`,
         navContacts: `CONTACTS`,
         mainBio: `Hello, I'm Andres, born in Cuba in 1999 and later raised in Italy. I find the world of programming 
@@ -276,6 +278,7 @@ const translations = {
         valueEsp: `Spanish`
     },
     esp: {
+        home: `INIZIO`,
         navProject: `PROYECTOS`,
         navContacts: `CONTACTOS`,
 
