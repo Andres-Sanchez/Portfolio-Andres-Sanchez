@@ -9,7 +9,13 @@
     <meta name="Copyright"
         content="copyright&AndresSanchez copiare o usare questo materiale senza autorizzazione porta a una querela giuridica" />
     <title>Andres Sanchez</title>
-    <link rel="shortcut icon" href="img/logo.svg" />
+
+    <!-- ICONE DELLA PAGINA -->
+    <link rel="shortcut icon" href="img/favicon-05.ico" />
+    <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+    <link rel="manifest" href="img/site.webmanifest" />
 
     <!-- CDN FONT AWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
@@ -17,7 +23,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- CDN FONT AWESOME END -->
 
-    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link rel="stylesheet" href="css/style.css?v=1.4" />
 </head>
 
 <body data-theme="light" data-font="Indie" data-lang="it">
@@ -32,14 +38,17 @@
                 <h1>Andres Sanchez</h1>
                 <nav class="navbar">
                     <ul class="navbar-inner">
-                        <li> <a href="home.html" title="HOME" target="_self">HOME<i
-                                    class="fa-solid fa-house-chimney"></i></a>
-                        </li>
-                        <li> <a href="#" title="PROJECTS" target="_self" data-i18n-html="navProject">PROJECTS<i
+                        <li> <a href="home.html" title="HOME" target="_self"><span data-i18n-html="home">HOME</span><i
+                                    class="fa-solid fa-house-chimney"></i></a></li>
+
+                        <li> <a href="#" title="PROJECTS" target="_self"><span
+                                    data-i18n-html="navProject">PROGETTI</span><i
                                     class="fa-solid fa-folder-open"></i></a>
                         </li>
-                        <li><a href="#" title="CONTACTS" target="_self" data-i18n-html="navContacts"><i
-                                    class="fa-solid fa-envelope active"></i></a></li>
+
+                        <li><a href="contacts.html" title="CONTACTS" target="_self"><span class="dot"></span></a>
+                        </li>
+
                         <li><a href="faq.html" title="Frequently Asked Questions" target="_self">FAQ<i
                                     class="fa-solid fa-circle-question"></i></a></li>
                     </ul>
@@ -47,10 +56,21 @@
             </header>
             <main class="main">
 
+
+
+                <section class="bio-container">
+                    <p data-i18n-html="mainBio">Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in
+                        Italia. Trovo affascinante
+                        il
+                        mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri.
+                        Attraverso il
+                        mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.</p>
+                </section>
+
                 <div class="logo-box">
 
-                    <div id="popup-message" data-i18n-html="popup">
-                        <p>clica per conoscermi meglio</p>
+                    <div id="popup-message">
+                        <p data-i18n-html="mainPopup">clica per conoscermi meglio</p>
                     </div>
 
                     <!-- <img id="turtle-log" src="img/turtle.svg" alt="turtle-log"> -->
@@ -144,21 +164,22 @@
 
             <button class="btn btn-theme"><img src="img/moon-1-svgrepo-com.svg" alt="thme"></button>
             <button class="btn btn-font">Font</button>
-            <button class="btn btn-lang">IT<img src="img/flag-it.svg" alt="flag"></button>
+            <button class="btn btn-lang" data-i18n-html="btnLang">IT</button>
             <select name="lang" id="language">
-                <option value="it" data-i18n-html="lang-it">Italiano</option>
-                <option value="eng" data-i18n-html="lang-eng">Inglese</option>
-                <option value="esp" data-i18n-html="lang-esp">Spagnolo</option>
+                <option value="it" data-i18n-html="valueIt">Italiano</option>
+                <option value="eng" data-i18n-html="valueEng">Inglese</option>
+                <option value="esp" data-i18n-html="valueEsp">Spagnolo</option>
             </select>
         </div>
 
         <footer class="footer">
-            <p>Andres Sanchez</p>
+            <p>Andres Sanchez</p> <span class="containerAS"></span>
+
         </footer>
 
     </div>
 
-    <script src="js/app.js?v=1"></script>
+    <script src="js/app.js?v=1.3"></script>
 </body>
 
 </html>
