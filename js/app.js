@@ -234,8 +234,18 @@ logoBox.addEventListener("animationend", () => {
 /* Funzione che gestisce la sparizione della nav 
 per fare spazio ad un altro contenuto */
 
+const menuContatcs = document.querySelector(".menuContatcs");
+const main = document.querySelector(".main")
+
+
 turtleLog.addEventListener("click", () => {
     containerInner.classList.toggle("visibility");
+
+    if (containerInner.classList.contains("visibility")) {
+        containerInner.classList.add("setting-gridArea");
+    } else {
+        containerInner.classList.remove("setting-gridArea");
+    }
 })
 
 /* funzione per l'apparizione della select */
@@ -258,7 +268,25 @@ const translations = {
         mainBio: `Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in Italia. Trovo affascinante il
         mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri.Attraverso il
         mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.`,
-        mainPopup: `clica per conoscermi meglio`,
+        Popup: `clica per conoscermi meglio`,
+        PopupContacts: `Cliccami per vedere i contatti`,
+        contactsDescriptionWatsapp: `Se desiderei un contatto diretto, per
+         farmi qualche doamanda o richiesta clicca il
+                                    link qua sotto.`,
+        contactsDescriptionEmail: `Da qui puoi scrivermi un mail,
+                                    ai link qua sotto, compilandola qui oppure
+                                    direttamente alla tua casella di posta`,
+        btnMail: `compila`,
+        contactsDescriptionLinkedin: `Qui puoi dare un occhiata al mio profiolo Linkedin,
+                                        e vedere le mie esperienze e i miei diplomi o qualifiche,
+                                        al link Linkedin, oppure dare un occhaita al mio CV fatto
+                                        da me.`,
+        contactsDescriptionGit: `Qui puoi dare un occhiata ai miei progetti,
+                                            al loro funzionamento, al mio modo di lavorare
+                                            e di scrivere codice.`,
+        contactsDescriptionInstagram: `      Se ti interessa che tipo di persona sono, i miei
+                                            obbi e i miei interessi o semplicemnte il mio aspetto
+                                            puoi visitare il mio profilo instagram.`,
         btnLang: `IT`,
         valueIt: `Italiano`,
         valueEng: `Inglese`,
@@ -271,7 +299,21 @@ const translations = {
         mainBio: `Hello, I'm Andres, born in Cuba in 1999 and later raised in Italy. I find the world of programming 
         fascinating because it allows me to bring my ideas to life. Through my portfolio and my projects, I want to share
          and bring my ideas to life.`,
-        mainPopup: `Click to get to know me better`,
+        mainBio: `Click to get to know me better`,
+        Popup: `Click to get to know me better`,
+        PopupContacts: `Click to see contacts`,
+        contactsDescriptionWatsapp: `If you would like to get in touch directly to ask a question or make a request, click the link below.`,
+        contactsDescriptionEmail: `From here you can write me an email, at the links below, by filling it out here or directly to your email`,
+        btnMail: `fill out`,
+        contactsDescriptionLinkedin: `Here you can take a look at my LinkedIn profile
+                                        to see my experience and qualifications,
+                                        via the LinkedIn link, or check out the CV I created
+                                        myself.`,
+        contactsDescriptionGit: `Here you can take a look at my projects,
+                                            how they work, and my approach to work
+                                            and writing code.`,
+        contactsDescriptionInstagram: `If you're interested in the kind of person I am, my hobbies and interests, or 
+        simply what I look like, you can visit my Instagram profile.`,
         btnLang: `EN`,
         valueIt: `Italian`,
         valueEng: `English`,
@@ -285,7 +327,21 @@ const translations = {
         mainBio: `Hola, soy Andres, nací en Cuba en 1999 y posteriormente crecí en Italia. Encuentro fascinante el mundo 
     de la programación porque me permite dar forma concreta a mis pensamientos. A través de mi portafolio y mis proyectos, 
     quiero compartir y dar vida a mis ideas.`,
-        mainPopup: `Haz clic para conocerme mejor`,
+        Popup: `Haz clic para conocerme mejor`,
+        PopupContacts: `Clicame para ver los contactos.`,
+        contactsDescriptionWatsapp: `Si desea ponerse en contacto conmigo directamente 
+                            para responder a su pregunta o solicitud, haga clic en el enlace que aparece a continuación.`,
+        contactsDescriptionEmail: `Desde aquí puedes escribirme un correo electrónico, a través de los enlaces que aparecen más abajo,
+         rellenando el formulario aquí o directamente a tu correo.`,
+        btnMail: `llenar`,
+        contactsDescriptionLinkedin: `Aquí puedes consultar mi perfil de LinkedIn
+                                        para ver mi experiencia y cualificaciones,
+                                        a través del enlace a LinkedIn, o revisar el CV que yo mismo
+                                        elaboré.`,
+        contactsDescriptionGit: `Aquí puedes echar un vistazo a mis proyectos,
+a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
+        contactsDescriptionInstagram: `Si te interesa saber qué clase de persona soy, conocer mis aficiones e intereses o simplemente ver cómo soy físicamente,
+         puedes visitar mi perfil de Instagram.`,
         btnLang: `ES`,
         valueIt: `Italiano`,
         valueEng: `Ingles`,
@@ -328,3 +384,39 @@ language.addEventListener("change", showTranslations);
 
 
 
+/* sezione Contatti Js*/
+
+
+const ContainerBoxContact = document.querySelector(".ContainerBoxContact");
+const boxContatc = document.querySelectorAll(".boxContatc");
+const contactsDescription = document.querySelectorAll(".contactsDescription");
+
+
+/* const showDescription = () => {
+    ContainerBoxContact.classList.toggle("is-open");
+} */
+
+boxContatc.forEach(boxC => {
+
+
+    boxC.addEventListener("click", () => {
+        const description = boxC.closest(".boxContatc");
+
+        console.log(description);
+
+        if (description.classList.contains("is-open")) {
+            description.classList.remove("is-open");
+        } else {
+            description.classList.add("is-open");
+        }
+
+
+        boxContatc.forEach(box => {
+            if (box !== description) {
+                box.classList.remove("is-open");
+            }
+        })
+    })
+
+
+})
