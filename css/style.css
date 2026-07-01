@@ -251,7 +251,9 @@ body {
 /* Typography*/
 
 h1 {
+    grid-area: h1;
     white-space: nowrap;
+    max-width: 150px;
     max-width: 150px;
     font-size: var(--h1-size);
     font-weight: 900;
@@ -310,6 +312,10 @@ a {
 
 }
 
+/* .setting-gridArea {
+    grid-template-columns: auto 1fr;
+}
+ */
 .container-inner {
 
     grid-area: container;
@@ -318,7 +324,12 @@ a {
     padding: var(--space-sm);
     display: grid;
     grid-template-columns: 1fr 150px;
-    grid-template-areas: "header main";
+    grid-template-areas: "h1 ."
+        "header main ";
+}
+
+.container-inner.setting-gridArea {
+    grid-template-columns: 0px 2fr;
 }
 
 .container-inner.visibility .navbar {
@@ -328,6 +339,23 @@ a {
 .container-inner.visibility .bio-container {
     display: inline-block;
 
+}
+
+.container-inner.visibility main .menuContatcs {
+    display: inline-block;
+
+}
+
+
+/* .h1Container {
+    width: 100%;
+    height: 100%;
+} */
+
+/* contatc.html */
+
+.container-inner.visibility .menuContatcs {
+    display: none;
 }
 
 /* container genrale END */
@@ -373,9 +401,9 @@ a {
     grid-area: main;
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-end;
-    gap: var(--space-lg);
+    gap: var(--space-sm);
 }
 
 .bio-container {
@@ -396,6 +424,8 @@ a {
 .logo-box {
     position: relative;
     left: 10%;
+    display: flex;
+    align-self: center;
     animation-name: swim;
     animation-duration: 5s;
     animation-timing-function: linear;
@@ -585,3 +615,128 @@ body[data-theme="dark"] .containerAS {
 
 
 /* End Footer */
+
+/* Contatct sezion */
+.menuContatcs {
+    display: none;
+    margin-top: var(--space-sm);
+}
+
+
+
+
+.ContainerBoxContact {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--space-xl);
+
+}
+
+.boxContatc {
+    width: 220px;
+    max-width: 80px;
+    padding: var(--space-xs);
+    border-radius: var(--btn-border-md);
+    border: 1px solid var(--text-color);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+
+}
+
+
+@keyframes bgBox {
+    from {
+        height: 0%;
+    }
+
+    to {
+        height: 100%;
+    }
+}
+
+.boxContatc.is-open {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    max-width: 170px;
+    text-align: left;
+    align-items: flex-start;
+    box-shadow: 1px 1px 20px 2px rgb(155, 103, 103);
+}
+
+.boxContatc.is-open::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: var(--bg-color);
+    width: 100%;
+    height: 0%;
+    z-index: -1;
+    animation-name: bgBox;
+    animation-duration: 1.2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+}
+
+/* .boxContatc:not(.is-open) .contactsDescription {
+    display: none;
+    transition: all 0.6s ease-out;
+} */
+
+.boxContatc.is-open .contactsDescription {
+    display: flex;
+}
+
+.boxContatc.is-open .contactsDescription p {
+    color: var(--text-color);
+}
+
+
+.boxContatc i {
+    font-size: var(--fs-lg);
+    /* margin-top: var(--space-sm); */
+
+}
+
+.contactsDescription {
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    padding: var(--space-xs);
+
+}
+
+
+
+.contactsDescription p {
+    text-align: center;
+    line-height: 1.2;
+}
+
+.btnContact {
+    font-family: var(--f-family);
+    width: var(--btn-sm-w);
+    height: var(--btn-sm-h);
+    border-radius: var(--btn-border-md);
+    outline: none;
+    border: 1px solid var(--text-color);
+    background-color: transparent
+}
+
+
+.btnContact a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
