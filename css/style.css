@@ -309,7 +309,12 @@ a {
     grid-template-areas: "panel container"
         ". footer";
     padding: var(--space-md);
+}
 
+.app-container.emailSend {
+    grid-template-columns: repeat(1, auto);
+    grid-template-areas: "container"
+        "footer";
 }
 
 /* .setting-gridArea {
@@ -346,6 +351,10 @@ a {
 
 }
 
+.container-inner.emailSection {
+    grid-template-columns: repeat(1, auto);
+    grid-template-areas: "send-email";
+}
 
 /* .h1Container {
     width: 100%;
@@ -625,7 +634,7 @@ body[data-theme="dark"] .containerAS {
 
 
 
-.ContainerBoxContact {
+.containerBoxContact {
     width: 100%;
     display: flex;
     justify-content: center;
@@ -739,4 +748,76 @@ body[data-theme="dark"] .containerAS {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+
+/* Send Email Section */
+
+.send-email {
+    grid-area: send-email;
+    display: flex;
+    flex-direction: column;
+    /* align-items: center;
+    justify-content: center; */
+    gap: var(--space-xxl);
+    margin-top: var(--space-md);
+}
+
+#form {
+    /*     width: 520px;
+    max-width: 320px; */
+
+}
+
+fieldset {
+    border: 1px solid var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding: var(--space-xs);
+}
+
+fieldset label {
+    cursor: var(--cursor-dot-black);
+}
+
+fieldset input:not(:nth-of-type(4)) {
+    border-radius: var(--btn-border-md);
+    border: 1px solid var(--text-color);
+    padding: var(--space-xs);
+}
+
+#chose-file {}
+
+#bodyMessage {
+    border-radius: var(--btn-border-sm);
+    border: 1px solid var(--text-color);
+}
+
+fieldset button {
+    width: var(--btn-sm-w);
+    height: var(--btn-sm-h);
+    font-family: var(--f-family);
+    font-size: var(--fs-base);
+    border-radius: var(--btn-border-md);
+    border: 1px solid var(--text-color);
+    background-color: transparent;
+    color: var(--text-color);
+    cursor: var(--cursor-dot-black);
+    margin: var(--space-md);
+}
+
+
+.btn-back {
+    width: var(--btn-xl-w);
+    height: var(--btn-md-h);
+    display: flex;
+    justify-content: center;
+    border-radius: var(--btn-border-md);
+    font-family: var(--f-family);
+    border: 1px solid var(--text-color);
+    white-space: nowrap;
+    margin: 0 auto;
+
 }

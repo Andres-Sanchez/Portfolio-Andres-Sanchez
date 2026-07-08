@@ -5,7 +5,6 @@ const logoBox = document.querySelector(".logo-box");
 const containerInner = document.querySelector(".container-inner");
 const settingsPanel = document.querySelector(".settings-panel");
 const btnLang = document.querySelector(".btn-lang");
-const FlagImgLang = btnLang.querySelector("img");
 const btnTheme = document.querySelector(".btn-theme");
 const btnFont = document.querySelector(".btn-font");
 const imgTheme = document.querySelector(".btn-theme > img");
@@ -73,7 +72,7 @@ let colorsDarkMode = [
 la funzione di traduzione(showTranslations)
 senza anche con value e lang non può stampare ,
  qui si chiama anche la funzione di moviemnto dei colori  */
-
+const bodyData = document.body.dataset;
 document.addEventListener("DOMContentLoaded", () => {
 
     const saveLightMode = JSON.parse(localStorage.getItem("lightMode"));
@@ -81,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveFont = localStorage.getItem("font");
     const saveLang = localStorage.getItem("language");
 
-    const bodyData = document.body.dataset;
+
 
 
     if (saveFont) {
@@ -126,12 +125,12 @@ const moveColor = () => {
 
 /* Funzione per decidere quali colori prendere dall array */
 const randomColor = () => {
-    const bodyMode = document.body.dataset.theme;
+
 
     const colorLight = Math.floor(Math.random() * colorsLightMode.length);
     const colorDark = Math.floor(Math.random() * colorsDarkMode.length);
 
-    if (bodyMode === "light") {
+    if (bodyData.theme === "light") {
         appContainer.style.setProperty("--base-color", colorsLightMode[colorLight]);
 
     } else {
@@ -147,16 +146,16 @@ al suo interno viene chiamta anche saveAll() che salva lo
 stato del body.theme */
 const showTheme = () => {
 
-    const bodyTheme = document.body.dataset;
 
-    if (bodyTheme.theme === "dark") {
-        bodyTheme.theme = "light";
+
+    if (bodyData.theme === "dark") {
+        bodyData.theme = "light";
         imgTheme.setAttribute("src", "img/moon-1-svgrepo-com.svg");
         saveAll();
         return;
     }
 
-    bodyTheme.theme = "dark";
+    bodyData.theme = "dark";
     imgTheme.setAttribute("src", "img/sun-1-svgrepo-com.svg");
     saveAll();
 }
@@ -168,15 +167,15 @@ btnTheme.addEventListener("click", showTheme);
 viene chiamta saveAll() che salva lo stato del body.font */
 const changeFont = () => {
 
-    const bodyFont = document.body.dataset
 
-    if (bodyFont.font === "Montserrat") {
-        bodyFont.font = "Indie";
+
+    if (bodyData.font === "Montserrat") {
+        bodyData.font = "Indie";
         saveAll()
         return;
     }
 
-    bodyFont.font = "Montserrat";
+    bodyData.font = "Montserrat";
     saveAll();
 
 }
@@ -194,7 +193,7 @@ viene già scelto nelle loro rispettive funzioni */
 
 const saveAll = () => {
 
-    const bodyData = document.body.dataset;
+
 
     localStorage.setItem("font", bodyData.font);
 
@@ -290,7 +289,12 @@ const translations = {
         btnLang: `IT`,
         valueIt: `Italiano`,
         valueEng: `Inglese`,
-        valueEsp: `Spagnolo`
+        valueEsp: `Spagnolo`,
+        legend: `Scrivimi la tua richiesta`,
+        emailLabel: `Mittente`,
+        objLabel: `Oggetto`,
+        btnForm: `Invia`,
+        btnBack: `Torna alla Home`
     },
     eng: {
         home: `HOME`,
@@ -299,7 +303,6 @@ const translations = {
         mainBio: `Hello, I'm Andres, born in Cuba in 1999 and later raised in Italy. I find the world of programming 
         fascinating because it allows me to bring my ideas to life. Through my portfolio and my projects, I want to share
          and bring my ideas to life.`,
-        mainBio: `Click to get to know me better`,
         Popup: `Click to get to know me better`,
         PopupContacts: `Click to see contacts`,
         contactsDescriptionWatsapp: `If you would like to get in touch directly to ask a question or make a request, click the link below.`,
@@ -317,13 +320,17 @@ const translations = {
         btnLang: `EN`,
         valueIt: `Italian`,
         valueEng: `English`,
-        valueEsp: `Spanish`
+        valueEsp: `Spanish`,
+        legend: `Write me your request`,
+        emailLabel: `Sender`,
+        objLabel: `Object`,
+        btnForm: `Send`,
+        btnBack: `Back to Home`
     },
     esp: {
         home: `INIZIO`,
         navProject: `PROYECTOS`,
         navContacts: `CONTACTOS`,
-
         mainBio: `Hola, soy Andres, nací en Cuba en 1999 y posteriormente crecí en Italia. Encuentro fascinante el mundo 
     de la programación porque me permite dar forma concreta a mis pensamientos. A través de mi portafolio y mis proyectos, 
     quiero compartir y dar vida a mis ideas.`,
@@ -345,7 +352,12 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         btnLang: `ES`,
         valueIt: `Italiano`,
         valueEng: `Ingles`,
-        valueEsp: `Español`
+        valueEsp: `Español`,
+        legend: `Escríbeme tu solicitud`,
+        emailLabel: `Remitente`,
+        objLabel: `Objeto`,
+        btnForm: `Envia`,
+        btnBack: `Vuelve al Inicio`
     }
 }
 
@@ -361,8 +373,6 @@ lo stato del body.lang*/
 
 const showTranslations = () => {
 
-    const bodyLang = document.body.dataset;
-
     const lang = language.value;
 
     dataTranslations.forEach(ts => {
@@ -370,7 +380,7 @@ const showTranslations = () => {
         const key = ts.dataset.i18nHtml;
 
         if (lang) {
-            bodyLang.lang = lang;
+            bodyData.lang = lang;
             const traduct = translations[lang][key];
             ts.textContent = traduct;
         }
@@ -387,7 +397,7 @@ language.addEventListener("change", showTranslations);
 /* sezione Contatti Js*/
 
 
-const ContainerBoxContact = document.querySelector(".ContainerBoxContact");
+const containerBoxContact = document.querySelector(".containerBoxContact");
 const boxContatc = document.querySelectorAll(".boxContatc");
 const contactsDescription = document.querySelectorAll(".contactsDescription");
 
@@ -420,3 +430,4 @@ boxContatc.forEach(boxC => {
 
 
 })
+
