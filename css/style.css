@@ -317,6 +317,10 @@ a {
         "footer";
 }
 
+.app-container.emailSend .settings-panel {
+    display: none;
+}
+
 /* .setting-gridArea {
     grid-template-columns: auto 1fr;
 }
@@ -333,6 +337,7 @@ a {
         "header main ";
 }
 
+/* componente generale  */
 .container-inner.setting-gridArea {
     grid-template-columns: 0px 2fr;
 }
@@ -346,11 +351,13 @@ a {
 
 }
 
+/*componente contatc.html */
 .container-inner.visibility main .menuContatcs {
     display: inline-block;
 
 }
 
+/*componente sendEmail.html */
 .container-inner.emailSection {
     grid-template-columns: repeat(1, auto);
     grid-template-areas: "send-email";
@@ -361,8 +368,7 @@ a {
     height: 100%;
 } */
 
-/* contatc.html */
-
+/*componente contatc.html */
 .container-inner.visibility .menuContatcs {
     display: none;
 }
@@ -694,10 +700,6 @@ body[data-theme="dark"] .containerAS {
     animation-fill-mode: forwards;
 }
 
-/* .boxContatc:not(.is-open) .contactsDescription {
-    display: none;
-    transition: all 0.6s ease-out;
-} */
 
 .boxContatc.is-open .contactsDescription {
     display: flex;
@@ -760,6 +762,7 @@ body[data-theme="dark"] .containerAS {
     justify-content: center; */
     gap: var(--space-xxl);
     margin-top: var(--space-md);
+    padding: var(--space-xs);
 }
 
 
@@ -770,8 +773,8 @@ fieldset {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-md);
-    padding: var(--space-xs);
+    gap: var(--space-lg);
+    padding: var(--space-sm);
 }
 
 fieldset label {
@@ -812,6 +815,8 @@ fieldset button {
     justify-content: center;
     border-radius: var(--btn-border-md);
     font-family: var(--f-family);
+    background-color: transparent;
+    color: var(--text-color);
     border: 1px solid var(--text-color);
     white-space: nowrap;
     margin: 0 auto;

@@ -35,25 +35,29 @@
         <div class="container-inner emailSection">
 
             <div class="send-email">
-                <form id="form" action="#" method="post" enctype="multipart/form-data">
+
+                <form id="form" action="#" method="post" enctype="multipart/form-data" novalidate>
                     <fieldset>
                         <legend data-i18n-html="legend">Scrivimi la tua richiesta</legend>
 
                         <input type="hidden" name="addressee" id="addressee">
 
                         <label for="sender" data-i18n-html="emailLabel">Mittente</label>
-                        <input type="email" name="sender" id="sender">
+                        <input type="email" name="sender" id="sender" required>
+                        <output class="outputSender"></output>
 
                         <label for="object" data-i18n-html="objLabel">Oggetto</label>
                         <input type="text" name="object" id="object">
+                        <output class="outputObj"></output>
 
                         <label for="chose-file" class="fa-solid fa-paperclip"></label>
-                        <input id="chose-file" type="file" multiple>
+                        <input id="chose-file" type="file" multiple hidden>
 
                         <textarea name="textarea" id="bodyMessage" placeholder="example..." rows="8"
                             cols="45"></textarea>
 
                         <button type="submit" data-i18n-html="btnForm">Invia</button>
+                        <output class="isSend"></output>
                     </fieldset>
                 </form>
                 <a class="btn-back" href="home.html" target="_self" data-i18n-html="btnBack">Torna alla Home</a>
@@ -62,17 +66,7 @@
 
         </div>
 
-        <!--      <div class="settings-panel">
 
-            <button class="btn btn-theme"><img src="img/moon-1-svgrepo-com.svg" alt="thme"></button>
-            <button class="btn btn-font">Font</button>
-            <button class="btn btn-lang" data-i18n-html="btnLang">IT</button>
-            <select name="lang" id="language">
-                <option value="it" data-i18n-html="valueIt">Italiano</option>
-                <option value="eng" data-i18n-html="valueEng">Inglese</option>
-                <option value="esp" data-i18n-html="valueEsp">Spagnolo</option>
-            </select>
-        </div> -->
 
         <footer class="footer">
             <p>Andres Sanchez</p> <span class="containerAS"></span>
