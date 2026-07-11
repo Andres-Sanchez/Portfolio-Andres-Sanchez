@@ -290,8 +290,11 @@ const translations = {
         valueEsp: `Spagnolo`,
         legend: `Scrivimi la tua richiesta`,
         emailLabel: `Mittente`,
+        senderErr: `Email non valida`,
         objLabel: `Oggetto`,
+        objErr: `Senza un Oggetto il messagio può finire nelle spam`,
         btnForm: `Invia`,
+        sendConfirm: `Messaggio inviato Correttamente`,
         btnBack: `Torna alla Home`
     },
     eng: {
@@ -321,8 +324,11 @@ const translations = {
         valueEsp: `Spanish`,
         legend: `Write me your request`,
         emailLabel: `Sender`,
+        senderErr: `Invalid email`,
         objLabel: `Object`,
+        objErr: `Without a subject line, the message may end up in the spam folder`,
         btnForm: `Send`,
+        sendConfirm: `Message sent successfully`,
         btnBack: `Back to Home`
     },
     esp: {
@@ -353,8 +359,11 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         valueEsp: `Español`,
         legend: `Escríbeme tu solicitud`,
         emailLabel: `Remitente`,
+        senderErr: `Correo electrónico no válido`,
         objLabel: `Objeto`,
+        objErr: `Sin asunto, el mensaje podría acabar en los zona spam`,
         btnForm: `Envia`,
+        sendConfirm: `Mensaje enviado correctamente`,
         btnBack: `Vuelve al Inicio`
     }
 }
