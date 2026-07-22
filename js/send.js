@@ -60,27 +60,28 @@ btnReset.addEventListener("click", () => {
 
 choseFile.addEventListener("input", () => {
 
+
+
     for (const file of choseFile.files) {
 
-        let fileDate = new Date(file.lastModified);
-        let date = fileDate.toLocaleDateString();
         let size = file.size < 1000 ? file.size : `${Math.round(file.size / 1000)}KB`;
-        fileVisible.innerHTML += `<p>${file.name + "    " + "    " + date + "   " + `(` + size + `)`}<span class="fa-solid fa-x"></span></p>`;
-        /* <i class="fa-solid fa-x"></i> */
-        /*   console.log(fileDate.toLocaleDateString());
-          console.log(
-              file.size < 1000 ? file.size : `${Math.round(file.size / 1000)}KB`,
-          );
-          console.log(file.type); */
+
+        fileVisible.innerHTML += `<p>${file.name + "   " + `(` + size + `)`}<span class="fa-solid fa-x"></span></p>`;
+
     }
+
     const closeX = document.querySelectorAll(".fileVisible p span");
 
     closeX.forEach(x => {
 
         x.addEventListener("click", () => {
+            console.log(choseFile.value);
             const removeFile = x.closest(".fileVisible p");
             removeFile.remove();
+
         })
+
+
     })
 
 })
@@ -99,18 +100,19 @@ const okForm = () => {
         const inputObj = object.value;
 
         if (inputEmail === "" || !okEmail.test(inputEmail)) {
-            outputSender.classList.add("visibleMessage");
+            outputSender.classList.add("visibleMessage-err");
         } else {
-            outputSender.classList.remove("visibleMessage");
+            outputSender.classList.remove("visibleMessage-err");
             confirmEmail = true;
         }
 
         if (inputObj === "") {
-            outputObj.classList.add("visibleMessage");
+            outputObj.classList.add("visibleMessage-err");
         } else {
-            outputObj.classList.remove("visibleMessage");
+            outputObj.classList.remove("visibleMessage-err");
             confirmObj = true;
         }
+        return confirmEmail && confirmObj;
 
     } catch (err) {
         console.log(err.stack)
@@ -122,15 +124,15 @@ const okForm = () => {
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    okForm();
+    const valid = okForm();
 
-    if (confirmEmail && confirmObj) {
-        outputSend.classList.add("visibleMessage");
+    if (valid) {
+        outputSend.classList.add("visibleMessage-success");
         sender.value = "";
         object.value = "";
         bodyMessage.value = "";
         setTimeout(() => {
-            outputSend.classList.remove("visibleMessage");
+            outputSend.classList.remove("visibleMessage-success");
         }, 3000)
     }
 })

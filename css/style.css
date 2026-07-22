@@ -789,28 +789,33 @@ fieldset input:not(:nth-of-type(4)) {
 
 
 .outputSender,
-.outputObj {
-    display: none;
-    max-width: 230px;
-    border-radius: var(--btn-border-xs);
-    padding: var(--space-xs);
-    color: rgb(252, 65, 8);
-    background-color: #312d2d;
-    text-align: center;
-}
-
+.outputObj,
 .outputSend {
     display: none;
     max-width: 230px;
     border-radius: var(--btn-border-xs);
     padding: var(--space-xs);
-    color: rgb(115, 247, 7);
-    background-color: #0c0b0b;
     text-align: center;
 }
 
-.visibleMessage {
+
+
+.visibleMessage-err {
     display: inline-block;
+    color: rgb(252, 65, 8);
+    background-color: #312d2d;
+}
+
+.visibleMessage-success {
+    display: inline-block;
+    color: rgb(115, 247, 7);
+    background-color: #0c0b0b;
+}
+
+label[for="chose-file"] {
+    width: var(--space-lg);
+    height: var(--space-lg);
+    text-align: center;
 }
 
 .fileVisible {
@@ -831,6 +836,7 @@ fieldset input:not(:nth-of-type(4)) {
 .fileVisible p span {
     font-size: var(--fs-sm);
     margin-left: var(--space-sm);
+    width: var(--space-lg);
 }
 
 #bodyMessage {
