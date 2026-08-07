@@ -133,6 +133,9 @@ export const initTurtleLogo = () => {
 
     if (!turtleLog) return;
 
+    const page = window.location.pathname;
+    const pageTitle = document.title;
+
     turtleLog.addEventListener("click", () => {
         containerInner.classList.toggle("visibility");
 
@@ -141,6 +144,12 @@ export const initTurtleLogo = () => {
         } else {
             containerInner.classList.remove("setting-gridArea");
         }
+
+        /* component di faq */
+        if (page.includes("faq")) {
+            logoBox.classList.toggle("faq-section");
+        }
+
     })
 
 }
@@ -267,6 +276,7 @@ const translations = {
         mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.`,
         Popup: `clica per conoscermi meglio`,
         PopupContacts: `Cliccami per vedere i contatti`,
+        PopupFaq: `Cliccami per vedere le FAQ`,
         contactsDescriptionWatsapp: `Se desiderei un contatto diretto, per
          farmi qualche doamanda o richiesta clicca il
                                     link qua sotto.`,
@@ -295,7 +305,101 @@ const translations = {
         objErr: `Senza un Oggetto il messagio può finire nelle spam`,
         btnForm: `Invia`,
         sendConfirm: `Messaggio inviato Correttamente`,
-        btnBack: `Torna alla Home`
+        btnBack: `Torna alla Home`,
+        titleProject: `1.Che tipo di progetti realizzi?`,
+        projecttxt: `Realizzo siti web, applicazioni web, landing page e template
+                            con un design moderno,
+                            responsive e orientato all'esperienza utente. Sviluppo soluzioni adatte
+                            alla promozione di attività, alla vendita di prodotti o servizi e alla presentazione
+                            di progetti personali o professionali. Mi occupo principalmente dello sviluppo
+                            front-end, curando l'interfaccia,
+                            il design e la fruibilità del sito. Offro inoltre il restyling di siti web esistenti,
+                            migliorandone l'aspetto grafico, la struttura,
+                            l'accessibilità e l'esperienza di navigazione, mantenendoli al passo con gli standard
+                            moderni.`,
+        titleTechnologies: `2.Quali tecnologie utilizzi?`,
+        technologiesTxt: `Utilizzo tecnologie moderne per sviluppare interfacce
+                            web performanti e responsive.
+                            Lavoro principalmente con HTML5, CSS3, JavaScript, Git e GitHub, utilizzando Visual
+                            Studio Code
+                            come ambiente di sviluppo. Inoltre, utilizzo Bootstrap per velocizzare la realizzazione
+                            di
+                            interfacce responsive e sto ampliando le mie competenze con framework moderni come Vue.
+                            js e React. Su richiesta, posso occuparmi anche della pubblicazione del progetto sulle
+                            principali piattaforme di hosting e deployment, gestendo l'intero processo fino alla
+                            messa online del sito.`,
+        titleDevelopment: `3.Come si svolge il processo di sviluppo di un
+                            progetto?`,
+        developmentTxt: `Ogni progetto inizia con un confronto diretto per
+                            comprendere gli obiettivi, le esigenze
+                            e le aspettative del cliente. Dopo aver definito il progetto e concordato le tempistiche
+                            di consegna, passo alla fase di pianificazione, progettando la struttura del sito, le
+                            funzionalità, il design e l'esperienza utente. Successivamente realizzo uno schema
+                            illustrativo del progetto, utile per visualizzare il risultato finale prima dello
+                            sviluppo. Una volta approvata la progettazione, inizio lo sviluppo del sito, seguito da
+                            una fase di test per verificare il corretto funzionamento e risolvere eventuali bug. Al
+                            termine, il cliente può provare il progetto e fornire il proprio feedback. Dopo
+                            l'approvazione finale, il sito viene pubblicato e, se richiesto, continuo a offrire
+                            supporto e assistenza anche dopo la consegna.`,
+        titleResponsive: `4.I siti web che realizzi sono responsive?`,
+        ResponsiveTxt: `Sì. Ogni progetto viene sviluppato seguendo un approccio
+                            Mobile First, progettando
+                            inizialmente l'esperienza per smartphone e adattandola successivamente a tablet, desktop
+                            e schermi di dimensioni maggiori. Ritengo che un sito web debba offrire un'esperienza di
+                            navigazione ottimale su qualsiasi dispositivo, valorizzando ogni formato con layout e
+                            funzionalità pensati per il contesto di utilizzo. Dedico inoltre particolare attenzione
+                            all'accessibilità, cercando di rispettare le buone pratiche per rendere i contenuti
+                            fruibili al maggior numero possibile di utenti. Ogni progetto viene sviluppato
+                            utilizzando tecnologie moderne e compatibili con i principali browser, con un'attenzione
+                            costante alle prestazioni, all'ottimizzazione del codice e all'organizzazione
+                            dell'architettura del sito, così da garantire velocità, affidabilità e una navigazione
+                            fluida.`,
+        titleSupport: `5.Offri assistenza o modifiche dopo la consegna del
+                            progetto?`,
+        supportTxt: `Sì. Dopo la consegna del progetto continuo a offrire
+                            assistenza per garantire il corretto
+                            funzionamento del sito. Eventuali bug derivanti dal codice sviluppato da me vengono
+                            corretti senza costi aggiuntivi. Se il cliente desidera apportare modifiche al design,
+                            alla struttura, alle funzionalità o ai contenuti, gli interventi vengono concordati in
+                            base alle richieste e possono prevedere un costo aggiuntivo, in funzione della
+                            complessità del lavoro. Offro inoltre un servizio di manutenzione personalizzabile con
+                            formule settimanali, mensili o annuali, ideale per mantenere il sito aggiornato,
+                            ricevere supporto tecnico, consulenza e assistenza continuativa nel tempo.L'obiettivo è costruire una collaborazione duratura, offrendo supporto anche
+                            dopo la pubblicazione del progetto.`,
+        TitleCollaborations: `6.Accetti collaborazioni freelance o nuove
+                            opportunità lavorative?`,
+        CollaborationsTxt: `Sì. Sono sempre disponibile a valutare collaborazioni
+                            freelance e nuove opportunità
+                            professionali. Credo che lavorare insieme ad altri professionisti sia un'occasione di
+                            crescita reciproca e un modo per sviluppare progetti innovativi e di qualità. Lavoro sia
+                            da remoto che in presenza, in base alle esigenze del progetto e alla disponibilità. Sono
+                            aperto anche a collaborazioni a lungo termine, purché gli obiettivi, le responsabilità e
+                            le modalità di lavoro siano definiti con chiarezza fin dall'inizio. Valuto con interesse
+                            anche opportunità all'interno di aziende di sviluppo web che mi permettano di continuare
+                            a crescere professionalmente, acquisire nuove competenze e affrontare progetti sempre
+                            più stimolanti.`,
+        titleHowLong: `7.Quanto tempo richiede la realizzazione di un
+                            progetto?`,
+        HowLongTxt: `Le tempistiche variano in base alla complessità del progetto,
+                            alle funzionalità richieste
+                            e agli obiettivi concordati con il cliente. Durante la fase iniziale definiamo insieme
+                            una stima realistica dei tempi di sviluppo e, quando sono presenti scadenze specifiche,
+                            mi impegno a rispettarle. Per i progetti di dimensioni maggiori è possibile pianificare
+                            un rilascio graduale, pubblicando una prima versione completamente funzionante e
+                            continuando successivamente con l'implementazione di funzionalità aggiuntive. Progetti
+                            più semplici, come landing page o template, possono invece richiedere da pochi giorni a
+                            qualche settimana, anche in base al carico di lavoro del momento. In ogni caso, accetto
+                            un nuovo progetto solo quando sono certo di poter garantire la qualità del lavoro e
+                            rispettare i tempi concordati.`,
+        titleContact: `8.Come posso contattarti?`,
+        contactTxt: `Puoi contattarmi facilmente tramite la sezione Contatti del
+                            portfolio. Troverai diverse
+                            modalità per metterti in contatto con me, tra cui WhatsApp, un collegamento diretto per
+                            inviare un'email dal tuo dispositivo e un modulo di contatto che ti permette di
+                            scrivermi direttamente dal sito. Nella stessa sezione è disponibile anche il link al mio
+                            profilo LinkedIn, dove puoi conoscere meglio il mio percorso e le mie esperienze.
+                            Rispondo generalmente entro 24 ore e sono sempre disponibile a discutere nuove idee,
+                            progetti, collaborazioni o opportunità professionali.`
     },
     eng: {
         home: `HOME`,
@@ -306,6 +410,7 @@ const translations = {
          and bring my ideas to life.`,
         Popup: `Click to get to know me better`,
         PopupContacts: `Click to see contacts`,
+        PopupFaq: `Click me to see the FAQ`,
         contactsDescriptionWatsapp: `If you would like to get in touch directly to ask a question or make a request, click the link below.`,
         contactsDescriptionEmail: `From here you can write me an email, at the links below, by filling it out here or directly to your email`,
         btnMail: `fill out`,
@@ -329,7 +434,62 @@ const translations = {
         objErr: `Without a subject line, the message may end up in the spam folder`,
         btnForm: `Send`,
         sendConfirm: `Message sent successfully`,
-        btnBack: `Back to Home`
+        btnBack: `Back to Home`,
+        titleProject: `1.What types of projects do you develop?`,
+        projecttxt: `I develop websites, web applications, landing pages, and templates
+         with a modern, responsive design focused on user experience. 
+         My projects are designed to promote businesses, showcase brands,
+          and present or sell products and services. I mainly specialize 
+          in front-end development, creating intuitive interfaces with great 
+          attention to design, usability, and accessibility. I also offer website redesign 
+          services, improving the appearance, structure, accessibility, and overall user experience
+           of existing websites while keeping them aligned with modern web standards.`,
+        titleTechnologies: `2.Which technologies do you use?`,
+        technologiesTxt: `I use modern technologies to build responsive and high-performance web interfaces.
+         My primary stack includes HTML5, CSS3, JavaScript, Git, and GitHub, with Visual Studio Code
+          as my development environment. I also work with Bootstrap to speed up responsive interface
+           development and I'm currently expanding my skills with modern frameworks such as Vue.js and React.
+            When requested, I can also manage the deployment process, publishing projects on the appropriate hosting platform.`,
+        titleDevelopment: `3.What is your development process?`,
+        developmentTxt: `Every project begins with a discussion to understand the client's goals, requirements, and expectations. 
+        Once the scope and timeline have been defined, I move on to the planning phase, designing the website structure, 
+        functionality, visual style, and user experience. I then create a visual project outline to provide a clear overview
+         before development begins. After the planning stage is approved, I develop the project, followed by thorough testing 
+         to identify and fix any issues. Once completed, the client can review the project and provide feedback before the final
+          publication. If requested, I continue providing support even after the website has been delivered.`,
+        titleResponsive: `4.Are your websites responsive?`,
+        ResponsiveTxt: `Yes. Every project follows a Mobile First approach, starting with the smartphone experience before being 
+        adapted to tablets, desktops, and larger screens. I believe a website should provide an excellent browsing experience on 
+        every device, with layouts and features optimized for different screen sizes. I also pay close attention to accessibility, 
+        following best practices to make my projects usable by as many people as possible. Each website is built using modern, 
+        cross-browser compatible technologies while maintaining a strong focus on performance, clean architecture, and optimized code.`,
+        titleSupport: `5.Do you offer support after project delivery?`,
+        supportTxt: `Yes. I continue to provide support after delivery to ensure 
+        the website works as expected. Any bugs directly related to my code are fixed free of charge.
+         If the client requests changes to the design, structure, functionality, or content, those updates are evaluated 
+         individually and may involve an additional cost depending on their complexity. I also offer flexible maintenance 
+         plans on a weekly, monthly, or yearly basis, including technical support, consultancy, updates, and ongoing assistance.`,
+        TitleCollaborations: `6.Are you available for freelance collaborations or job opportunities?`,
+        CollaborationsTxt: `Yes. I'm always open to freelance collaborations and new professional opportunities. I believe working 
+        with other professionals is a valuable way to grow, exchange ideas, and build innovative projects together. I work both remotely 
+        and on-site depending on the project's requirements. I'm also interested in long-term collaborations, provided that goals, 
+        responsibilities, and expectations are clearly defined from the beginning. In addition, I'm open to joining web development 
+        teams where I can continue learning, improve my skills, and contribute to challenging projects.`,
+        titleHowLong: `7.How long does a project take?`,
+        HowLongTxt: `Project timelines depend on their complexity, required features, and agreed objectives. During the planning phase,
+         I provide a realistic estimate based on the project's scope and always strive to meet agreed deadlines. For larger projects, 
+         I can organize phased releases, delivering a fully functional first version while continuing to develop additional features afterward.
+          Smaller projects, such as landing pages or templates, may take anywhere from a few days to a few weeks, depending on my current workload.
+           I only accept new projects when I'm confident I can deliver high-quality work within the agreed timeframe.`,
+        titleContact: `8.How can I contact you?`,
+        contactTxt: `You can easily contact me through the Contact section 
+        of my portfolio. There you'll find several ways to get in touch, 
+        including WhatsApp, a direct email link, and a contact form that 
+        allows you to send me a message directly from the website. 
+        You'll also find a link to my LinkedIn profile if you'd like
+         to learn more about my professional background. I usually reply within 24 hours
+          and I'm always happy to discuss new ideas, projects, collaborations,
+           or career opportunities.`
     },
     esp: {
         home: `INIZIO`,
@@ -340,6 +500,7 @@ const translations = {
     quiero compartir y dar vida a mis ideas.`,
         Popup: `Haz clic para conocerme mejor`,
         PopupContacts: `Clicame para ver los contactos.`,
+        PopupFaq: `clicame para ver las preguntas frecuentes.`,
         contactsDescriptionWatsapp: `Si desea ponerse en contacto conmigo directamente 
                             para responder a su pregunta o solicitud, haga clic en el enlace que aparece a continuación.`,
         contactsDescriptionEmail: `Desde aquí puedes escribirme un correo electrónico, a través de los enlaces que aparecen más abajo,
@@ -364,7 +525,74 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         objErr: `Sin asunto, el mensaje podría acabar en los zona spam`,
         btnForm: `Envia`,
         sendConfirm: `Mensaje enviado correctamente`,
-        btnBack: `Vuelve al Inicio`
+        btnBack: `Vuelve al Inicio`,
+        titleProject: `1.¿Qué tipo de proyectos desarrollas?`,
+        projecttxt: `Desarrollo sitios web, aplicaciones web, landing pages y plantillas con un diseño moderno,
+         adaptable y centrado en la experiencia del usuario. 
+         Mis proyectos están pensados para promocionar negocios, presentar marcas y mostrar 
+         o vender productos y servicios. Me especializo principalmente
+          en el desarrollo Front-End, cuidando la interfaz, el diseño, la usabilidad 
+          y la accesibilidad. También realizo el rediseño de sitios web existentes,
+           mejorando su apariencia, estructura, accesibilidad y experiencia de navegación,
+            manteniéndolos actualizados con los estándares web modernos.`,
+        titleTechnologies: `2.¿Qué tecnologías utilizas?`,
+        technologiesTxt: `Utilizo tecnologías modernas para desarrollar interfaces web rápidas
+         y adaptables. Trabajo principalmente con HTML5, CSS3, JavaScript, Git y GitHub, 
+         utilizando Visual Studio Code como entorno de desarrollo. También empleo Bootstrap
+          para agilizar la creación de interfaces responsive y actualmente estoy ampliando 
+          mis conocimientos con frameworks modernos como Vue.js y React. Cuando es necesario, 
+          también puedo encargarme de la publicación del proyecto en la plataforma de hosting 
+          más adecuada.`,
+        titleDevelopment: `3.¿Cómo es tu proceso de desarrollo?`,
+        developmentTxt: `Cada proyecto comienza con una reunión para comprender los objetivos, 
+        necesidades y expectativas del cliente. Una vez definidos el alcance y los plazos, 
+        paso a la fase de planificación, diseñando la estructura del sitio, sus funcionalidades,
+         el diseño visual y la experiencia de usuario. Después elaboro un esquema visual del proyecto
+          para ofrecer una visión clara antes de comenzar el desarrollo. Una vez aprobada esta fase,
+           desarrollo el proyecto y realizo diferentes pruebas para detectar y corregir posibles 
+           errores. Al finalizar, el cliente puede revisar el proyecto y aportar su opinión antes 
+           de la publicación definitiva. Si lo desea, también continúo ofreciendo soporte una vez 
+           entregado el sitio web.`,
+        titleResponsive: `4.¿Los sitios web que desarrollas son responsive?`,
+        ResponsiveTxt: `Sí. Todos mis proyectos siguen un enfoque Mobile First,
+         comenzando por la versión para smartphones y adaptándose posteriormente a tablets,
+          ordenadores y pantallas de mayor tamaño. Considero que un sitio web debe ofrecer 
+          una excelente experiencia de navegación en cualquier dispositivo, adaptando el diseño
+           y las funcionalidades según el contexto de uso. Además, presto especial atención 
+           a la accesibilidad, siguiendo las mejores prácticas para que los contenidos 
+           sean utilizables por el mayor número posible de personas. Todos mis proyectos
+            se desarrollan utilizando tecnologías modernas, compatibles con los principales
+             navegadores y optimizadas para ofrecer un alto rendimiento.`,
+        titleSupport: `5.¿Ofreces soporte después de entregar el proyecto?`,
+        supportTxt: `Sí. Después de la entrega continúo ofreciendo soporte para garantizar 
+        el correcto funcionamiento del sitio web. Los errores derivados directamente del código 
+        desarrollado por mí se corrigen sin coste adicional. Si el cliente desea realizar cambios
+         en el diseño, la estructura, las funcionalidades o el contenido, dichos cambios se valoran
+          de forma individual y pueden tener un coste adicional según su complejidad. 
+          También ofrezco planes de mantenimiento semanales, mensuales o anuales, que incluyen soporte técnico,
+           asesoramiento, actualizaciones y asistencia continua.`,
+        TitleCollaborations: `6.¿Aceptas colaboraciones freelance o nuevas oportunidades laborales?`,
+        CollaborationsTxt: `Sí. Siempre estoy abierto a colaboraciones freelance y nuevas oportunidades
+         profesionales. Creo que trabajar junto a otros profesionales es una excelente forma de crecer,
+          intercambiar conocimientos y desarrollar proyectos innovadores. Trabajo tanto en remoto
+           como de forma presencial, según las necesidades del proyecto. También estoy interesado
+            en colaboraciones a largo plazo, siempre que los objetivos, responsabilidades y condiciones
+             de trabajo estén claramente definidos desde el principio. Además, estoy abierto a incorporarme a
+              equipos de desarrollo web donde pueda seguir aprendiendo, mejorar mis habilidades y participar en proyectos desafiantes.`,
+        titleHowLong: `7.¿Cuánto tiempo lleva desarrollar un proyecto?`,
+        HowLongTxt: `El tiempo de desarrollo depende de la complejidad del proyecto, de las funcionalidades requeridas y de los objetivos
+         acordados con el cliente. Durante la fase inicial establecemos una estimación realista y, cuando existen plazos concretos,
+          hago todo lo posible por cumplirlos. En proyectos de mayor tamaño es posible realizar entregas por fases, publicando una primera versión
+           completamente funcional y continuando posteriormente con nuevas funcionalidades. Los proyectos más pequeños, como landing pages o plantillas,
+            pueden completarse en pocos días o en varias semanas, dependiendo también de mi carga de trabajo. Solo acepto nuevos proyectos cuando estoy seguro 
+            de poder garantizar la calidad del trabajo y cumplir los plazos establecidos.`,
+        titleContact: `8.¿Cómo puedo ponerme en contacto contigo?`,
+        contactTxt: `Puedes contactar conmigo fácilmente desde la sección Contacto de mi portfolio.
+         Allí encontrarás varias formas de comunicarte conmigo, como WhatsApp, un enlace directo
+          para enviar un correo electrónico desde tu dispositivo y un formulario de contacto para 
+          escribirme directamente desde la web. También encontrarás un enlace a mi perfil de LinkedIn
+           para conocer mejor mi trayectoria profesional. Normalmente respondo en un plazo máximo de 24 horas 
+           y siempre estoy disponible para hablar sobre nuevas ideas, proyectos, colaboraciones u oportunidades profesionales.`
     }
 }
 

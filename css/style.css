@@ -196,6 +196,9 @@ html {
     scrollbar-width: none;
 }
 
+
+
+
 body[data-theme="light"] {
     --bg-color: rgba(153, 153, 153, 0.582);
     --text-color: #111;
@@ -348,7 +351,6 @@ a {
 
 .container-inner.visibility .bio-container {
     display: inline-block;
-
 }
 
 /*componente contatc.html */
@@ -372,6 +374,12 @@ a {
 .container-inner.visibility .menuContatcs {
     display: none;
 }
+
+/* componente faq */
+.container-inner.visibility .faq {
+    display: inline-block;
+}
+
 
 /* container genrale END */
 
@@ -448,6 +456,22 @@ a {
 
 }
 
+/* component faq */
+.logo-box.faq-section {
+    position: absolute;
+    top: 8%;
+    left: 40%;
+    transition: left 0.8s ease-out;
+}
+
+
+
+/* component faq */
+.logo-box.faq-section #turtle-log {
+    opacity: 0.15;
+    transition: opacity 0.8s ease-in;
+}
+
 
 #popup-message {
     display: none;
@@ -479,6 +503,7 @@ a {
     color: var(--text-color);
     width: 120px;
     height: 120px;
+    opacity: 1;
 }
 
 #left-top-fin {
@@ -871,4 +896,55 @@ fieldset button {
     white-space: nowrap;
     margin: 0 auto;
 
+}
+
+/* Faq Section */
+
+.faq {
+    display: none;
+}
+
+.faq-inner {
+
+    height: 520px;
+    max-height: 420px;
+    width: 100%;
+    padding: var(--space-sm);
+    overflow-y: auto;
+    text-align: center;
+    overflow: hidden;
+    overflow-y: auto;
+    font-family: var(--fs-base);
+    margin-top: var(--space-xxl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-color) transparent;
+    line-height: var(--line-height-lg);
+}
+
+
+h3 {
+    position: relative;
+    inset: 0;
+    z-index: 1;
+}
+
+.faq-inner h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 0%;
+    height: 2px;
+    transform: scaleX(0);
+    transition: transform, width 0.8s ease-in;
+    z-index: -1;
+}
+
+.faq-inner h3.add-line::after {
+    width: 100%;
+    transform: scaleX(1);
+    background: #f1eeee;
 }
