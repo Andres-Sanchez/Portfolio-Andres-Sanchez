@@ -905,16 +905,13 @@ fieldset button {
 }
 
 .faq-inner {
-
-    height: 520px;
     max-height: 420px;
     width: 100%;
     padding: var(--space-sm);
-    overflow-y: auto;
     text-align: center;
     overflow: hidden;
     overflow-y: auto;
-    font-family: var(--fs-base);
+    font-family: var(--f-family);
     margin-top: var(--space-xxl);
     display: flex;
     flex-direction: column;
@@ -930,7 +927,7 @@ h3 {
     margin: 0 auto;
     position: relative;
     inset: 0;
-    z-index: 1;
+
 }
 
 .faq-inner h3::after {
@@ -941,12 +938,12 @@ h3 {
     width: 0%;
     height: 2px;
     transform: scaleX(0);
-    transition: transform, width 0.8s ease-in;
-    z-index: -1;
+    transition: transform 0.8s ease-in;
+
 }
 
 .faq-inner h3.add-line::after {
     width: 100%;
     transform: scaleX(1);
-    background: #f1eeee;
+    background: var(--text-color);
 }

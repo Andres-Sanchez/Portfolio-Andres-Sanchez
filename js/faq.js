@@ -57,6 +57,7 @@ const options = {
     threshold: 0.5
 }
 
+
 const observer = new IntersectionObserver((entries) => {
 
     entries.forEach(entry => {
@@ -68,6 +69,9 @@ const observer = new IntersectionObserver((entries) => {
         }
     })
 }, options);
+
+
+
 
 
 h3Faq.forEach(h3 => {
