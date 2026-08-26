@@ -150,6 +150,10 @@ export const initTurtleLogo = () => {
             logoBox.classList.toggle("faq-section");
         }
 
+        /* component di projects */
+        if (page.includes("projects")) {
+            main.classList.toggle("maindvh");
+        }
     })
 
 }
@@ -275,6 +279,7 @@ const translations = {
         mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri.Attraverso il
         mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.`,
         Popup: `clica per conoscermi meglio`,
+        PopupRojects: `Clicami per vedere i progetti`,
         PopupContacts: `Cliccami per vedere i contatti`,
         PopupFaq: `Cliccami per vedere le FAQ`,
         contactsDescriptionWatsapp: `Se desiderei un contatto diretto, per
@@ -409,6 +414,7 @@ const translations = {
         fascinating because it allows me to bring my ideas to life. Through my portfolio and my projects, I want to share
          and bring my ideas to life.`,
         Popup: `Click to get to know me better`,
+        PopupRojects: `Click to see the projects`,
         PopupContacts: `Click to see contacts`,
         PopupFaq: `Click me to see the FAQ`,
         contactsDescriptionWatsapp: `If you would like to get in touch directly to ask a question or make a request, click the link below.`,
@@ -498,9 +504,10 @@ const translations = {
         mainBio: `Hola, soy Andres, nací en Cuba en 1999 y posteriormente crecí en Italia. Encuentro fascinante el mundo 
     de la programación porque me permite dar forma concreta a mis pensamientos. A través de mi portafolio y mis proyectos, 
     quiero compartir y dar vida a mis ideas.`,
-        Popup: `Haz clic para conocerme mejor`,
+        Popup: `Clicame para conocerme mejor`,
+        PopupRojects: `Clicame para ver los projectos`,
         PopupContacts: `Clicame para ver los contactos.`,
-        PopupFaq: `clicame para ver las preguntas frecuentes.`,
+        PopupFaq: `Clicame para ver las preguntas frecuentes.`,
         contactsDescriptionWatsapp: `Si desea ponerse en contacto conmigo directamente 
                             para responder a su pregunta o solicitud, haga clic en el enlace que aparece a continuación.`,
         contactsDescriptionEmail: `Desde aquí puedes escribirme un correo electrónico, a través de los enlaces que aparecen más abajo,

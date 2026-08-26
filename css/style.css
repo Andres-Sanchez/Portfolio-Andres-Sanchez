@@ -190,6 +190,15 @@
     --mouveX: 50%;
     --mouveY: 50%;
     --base-color: rgba(153, 153, 153, 0.582);
+
+    /* project prova */
+    --mx: 50px;
+    --my: 50px;
+    --mx-circle: 50px;
+    --solid-circle: 50px;
+    --gradient-x: 50px;
+    --gradient-y: 50px;
+
 }
 
 html {
@@ -306,7 +315,7 @@ a {
     z-index: 1;
     min-height: 100dvh;
     width: 100%;
-    max-width: 520px;
+    max-width: 1280px;
     display: grid;
     grid-template-columns: 30px 1fr;
     grid-template-areas: "panel container"
@@ -358,6 +367,9 @@ a {
     display: inline-block;
 
 }
+
+/* componente project */
+
 
 /*componente sendEmail.html */
 .container-inner.emailSection {
@@ -421,12 +433,20 @@ a {
 /* Main */
 
 .main {
+
+    position: relative;
+    /*  z-index: -1; */
     grid-area: main;
     display: flex;
     flex-direction: row;
     align-items: flex-start;
     justify-content: flex-end;
     gap: var(--space-sm);
+    border: 1px solid red;
+}
+
+.main.maindvh {
+    min-height: 80dvh;
 }
 
 .bio-container {
@@ -946,4 +966,38 @@ h3 {
     width: 100%;
     transform: scaleX(1);
     background: var(--text-color);
+}
+
+/* Project Section */
+
+
+/* .projectProva::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx) var(--my), rgba(153, 153, 153, 0.582), transparent 10%);
+    z-index: -1;
+ 
+}
+ */
+/* .projectProva {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background-color: rgba(153, 153, 153, 0.582);
+    z-index: 1;
+} */
+
+.cricle-mouse {
+    position: absolute;
+    inset: 0;
+    transform: translate(var(--mx), var(--my));
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    /*     background: radial-gradient(circle at var(--gradient-x) var(--gradient-y), rgba(95, 93, 93, 0.582), rgba(47, 47, 48, 0.582), transparent 100%); */
+    opacity: 0.30;
+    box-shadow: 0px 0px 30px var(--mx-circle) var(--text-color);
+    z-index: -1;
+
 }
