@@ -61,7 +61,7 @@ console.log(espanzione); */
 
 /* Prova cerchio che segue il mouse  */
 
-let isOk = true;
+/* let isOk = true;
 let shadow = 0;
 const shadowColor = ["rgb(176,176,176)", "rgb(144,144,144)", "rgb(88,88,88)", "rgb(48,48,48)"];
 
@@ -95,11 +95,96 @@ const movimento = (e) => {
 
 }
 
-main.addEventListener("mousemove", movimento);
+main.addEventListener("mousemove", movimento); */
 
 
 /* Prova cerchio che segue il mouse END */
 
 
+/* Prova due bg mobile */
+
+const firstWave = document.querySelector(".first-wave");
+const firstInner = document.querySelector(".first-inner");
+const oppositeWave = document.querySelector(".opposite-wave");
+const oppositeInner = document.querySelector(".opposite-inner");
 
 
+const addCalss = () => {
+    firstWave.classList.add("move");
+    firstInner.classList.add("move2");
+
+}
+
+
+addCalss();
+
+let conta = 0;
+
+firstInner.addEventListener("animationiteration", () => {
+    conta++;
+    if (conta === 1) {
+        oppositeWave.classList.add("opp-move");
+        oppositeInner.classList.add("opp-move2");
+
+        firstWave.classList.remove("move");
+        firstInner.classList.remove("move2");
+        conta--;
+
+
+        return;
+    }
+
+
+})
+
+
+
+oppositeInner.addEventListener("animationiteration", () => {
+    conta++;
+    if (conta === 1) {
+        oppositeWave.classList.remove("opp-move");
+        oppositeInner.classList.remove("opp-move2");
+
+        firstWave.classList.add("move");
+        firstInner.classList.add("move2");
+        conta--;
+        return;
+    }
+})
+
+
+/* Creare una funzione Range per top e bottom il range va da 20 a  massimo 500 e poi 
+torna fino a dov'era per ripetere il ciclo   */
+/* Prova due bg mobile END*/
+
+let isReady = true;
+let range = 20;
+
+const verticalMove = () => {
+
+    if (isReady) {
+        firstWave.style.top = `${range}px`;
+        oppositeWave.style.bottom = `${range}px`;
+        range++;
+
+
+        if (range > 640)
+            isReady = false;
+        return;
+    } else {
+        firstWave.style.top = `${range}px`;
+        oppositeWave.style.bottom = `${range}px`;
+        range--;
+
+        if (range <= 20) {
+            isReady = true;
+            return;
+        }
+    }
+
+}
+
+
+setInterval(() => {
+    verticalMove();
+}, 100)

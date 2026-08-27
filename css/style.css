@@ -198,7 +198,8 @@
     --solid-circle: 50px;
     --gradient-x: 50px;
     --gradient-y: 50px;
-
+    --shadow-colors: rgba(139, 137, 137, 0.582);
+    --shadow-colors2: rgba(153, 153, 153, 0.582);
 }
 
 html {
@@ -217,11 +218,14 @@ body[data-theme="light"] {
     --logo-shadow: none;
     --theme-shadow: drop-shadow(0 0 0 rgba(243, 237, 237, 0.582));
     --bgImage-Cursor: url('../img/cursor-dot-black-32.svg');
+    --shadow-colors: rgba(139, 137, 137, 0.582);
+    --shadow-colors2: rgba(153, 153, 153, 0.582);
 }
 
 body[data-theme="light"]::selection {
     color: var(--text-color);
     background-color: var(--bg-color);
+
 }
 
 body[data-theme="dark"] {
@@ -234,6 +238,8 @@ body[data-theme="dark"] {
     --logo-shadow: drop-shadow(0 0 5px #fff);
     --theme-shadow: drop-shadow(0 0 1px #fff) brightness(5);
     --bgImage-Cursor: url('../img/cursor-dot-white-32.svg');
+    --shadow-colors: rgba(39, 37, 37, 0.582);
+    --shadow-colors2: rgba(10, 10, 10, 0.603);
 }
 
 body[data-theme="dark"]::selection {
@@ -323,6 +329,22 @@ a {
     padding: var(--space-md);
 }
 
+/* .app-container.projects::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    opacity: 0.10;
+    transition: all 0.6s ease-in-out;
+    z-index: -2;
+}
+
+.app-container.projects {
+    position: relative;
+    inset: 0;
+
+} */
+
 .app-container.emailSend {
     grid-template-columns: repeat(1, auto);
     grid-template-areas: "container"
@@ -347,11 +369,22 @@ a {
     grid-template-columns: 1fr 150px;
     grid-template-areas: "h1 ."
         "header main ";
+
 }
 
 /* componente generale  */
 .container-inner.setting-gridArea {
     grid-template-columns: 0px 2fr;
+}
+
+
+
+.container-inner.setting-gridArea .first-wave {
+    display: block;
+}
+
+.container-inner.setting-gridArea .opposite-wave {
+    display: block;
 }
 
 .container-inner.visibility .navbar {
@@ -442,7 +475,8 @@ a {
     align-items: flex-start;
     justify-content: flex-end;
     gap: var(--space-sm);
-    border: 1px solid red;
+    /* border: 1px solid red; */
+
 }
 
 .main.maindvh {
@@ -970,7 +1004,7 @@ h3 {
 
 /* Project Section */
 
-
+/* prova 1 */
 /* .projectProva::before {
     content: "";
     position: absolute;
@@ -988,7 +1022,7 @@ h3 {
     z-index: 1;
 } */
 
-.cricle-mouse {
+/* .cricle-mouse {
     position: absolute;
     inset: 0;
     transform: translate(var(--mx), var(--my));
@@ -996,8 +1030,242 @@ h3 {
     height: 50px;
     border-radius: 100%;
     /*     background: radial-gradient(circle at var(--gradient-x) var(--gradient-y), rgba(95, 93, 93, 0.582), rgba(47, 47, 48, 0.582), transparent 100%); */
-    opacity: 0.30;
-    box-shadow: 0px 0px 30px var(--mx-circle) var(--text-color);
-    z-index: -1;
+/* opacity: 0.30;
+box-shadow: 0px 0px 30px var(--mx-circle) var(--text-color);
+z-index: -1; */
+
+/* } */
+
+
+/* prova 1 End */
+
+/* prova 2 */
+
+
+@keyframes shadows {
+    0% {
+        box-shadow: 0px 0px 30px 150px var(--shadows-colors);
+
+    }
+
+    5% {
+        box-shadow: 0px 0px 30px 150px var(--shadow-colors);
+
+    }
+
+    15% {
+        box-shadow: 0px 0px 30px 300px var(--shadow-colors);
+
+    }
+
+
+    30% {
+        box-shadow: 0px 0px 30px 400px var(--shadow-colors);
+
+    }
+
+    45% {
+        box-shadow: 0px 0px 30px 500px var(--shadow-colors);
+
+    }
+
+    60% {
+        box-shadow: 0px 0px 30px 650px var(--shadow-colors);
+
+
+    }
+
+    75% {
+        box-shadow: 0px 0px 30px 750px var(--shadow-colors);
+
+    }
+
+
+    85% {
+        box-shadow: 0px 0px 30px 850px var(--shadow-colors);
+
+    }
+
+    95% {
+        box-shadow: 0px 0px 30px 950px var(--shadow-colors);
+
+    }
+
+    100% {
+        box-shadow: 0px 0px 30px 950px var(--shadow-colors);
+
+
+    }
 
 }
+
+@keyframes shadows2 {
+    0% {
+        box-shadow: 0px 0px 30px 150px var(--shadow-colors2);
+
+    }
+
+    5% {
+        box-shadow: 0px 0px 30px 150px var(--shadow-colors2);
+
+    }
+
+    15% {
+        box-shadow: 0px 0px 30px 300px var(--shadow-colors2);
+
+    }
+
+
+    30% {
+        box-shadow: 0px 0px 30px 400px var(--shadow-colors2);
+
+    }
+
+    45% {
+        box-shadow: 0px 0px 30px 500px var(--shadow-colors2);
+
+
+    }
+
+    60% {
+        box-shadow: 0px 0px 30px 650px var(--shadow-colors2);
+
+
+    }
+
+    75% {
+        box-shadow: 0px 0px 30px 750px var(--shadow-colors2);
+
+
+    }
+
+
+    85% {
+        box-shadow: 0px 0px 30px 850px var(--shadow-colors2);
+
+
+    }
+
+    95% {
+        box-shadow: 0px 0px 30px 950px var(--shadow-colors2);
+
+
+    }
+
+    100% {
+        box-shadow: 0px 0px 30px 1000px var(--shadow-colors2);
+        transition: box-shadow 0.6s linear;
+
+    }
+
+}
+
+
+
+
+/* .container-waves {
+    position: absolute;
+    inset: 0;
+} */
+
+.first-wave {
+    display: none;
+    position: absolute;
+    top: 20px;
+    left: -200px;
+    width: 1px;
+    height: 1px;
+    border-radius: 100%;
+    background-color: transparent;
+    z-index: -1;
+    box-shadow: 0px 0px 30px 0px rgba(153, 153, 153, 0.582);
+    pointer-events: none;
+    color: transparent;
+    border-color: transparent;
+
+}
+
+.first-wave.move {
+    animation-name: shadows;
+    animation-duration: 4s;
+    animation-delay: 0.9s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+
+}
+
+.first-inner {
+    position: absolute;
+    inset: 0;
+    width: 1px;
+    height: 1px;
+    border-radius: 100%;
+    z-index: -1;
+    box-shadow: 0px 0px 30px 0px hsla(0, 0%, 100%, 0.582);
+    background-color: transparent;
+    pointer-events: none;
+    color: transparent;
+    border-color: transparent;
+
+}
+
+.first-inner.move2 {
+    animation-name: shadows2;
+    animation-duration: 3.5s;
+    animation-delay: 0.6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+
+
+.opposite-wave {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    right: -200px;
+    width: 1px;
+    height: 1px;
+    border-radius: 100%;
+    z-index: -1;
+    box-shadow: 0px 0px 30px 0px rgba(180, 176, 176, 0.671);
+    background-color: transparent;
+    pointer-events: none;
+    color: transparent;
+    border-color: transparent;
+}
+
+.opposite-wave.opp-move {
+    animation-name: shadows;
+    animation-duration: 4s;
+    animation-delay: 0.9s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.opposite-inner {
+    position: absolute;
+    inset: 0;
+    width: 1px;
+    height: 1px;
+    border-radius: 100%;
+    background-color: transparent;
+    z-index: -1;
+    box-shadow: 0px 0px 30px 0px rgba(224, 221, 221, 0.582);
+    pointer-events: none;
+
+    color: transparent;
+    border-color: transparent;
+
+}
+
+.opposite-inner.opp-move2 {
+    animation-name: shadows2;
+    animation-duration: 3.5s;
+    animation-delay: 0.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+
+/* prova 2 End*/
