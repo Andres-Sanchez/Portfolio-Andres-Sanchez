@@ -1,2 +1,2 @@
-Definire la home migliorare l'interazione e aggiungere la barra di sccorriemnto laterale alla bio 
+ Definire la home migliorare l'interazione e aggiungere la barra di sccorriemnto laterale alla bio 
 controllare perché il colore bianco a volte persiste al cambio bg
