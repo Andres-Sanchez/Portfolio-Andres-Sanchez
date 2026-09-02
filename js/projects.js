@@ -122,7 +122,7 @@ let conta = 0;
 
 firstInner.addEventListener("animationiteration", () => {
     conta++;
-    if (conta === 1) {
+    if (conta >= 1) {
         oppositeWave.classList.add("opp-move");
         oppositeInner.classList.add("opp-move2");
 
@@ -141,7 +141,7 @@ firstInner.addEventListener("animationiteration", () => {
 
 oppositeInner.addEventListener("animationiteration", () => {
     conta++;
-    if (conta === 1) {
+    if (conta >= 1) {
         oppositeWave.classList.remove("opp-move");
         oppositeInner.classList.remove("opp-move2");
 
@@ -155,29 +155,35 @@ oppositeInner.addEventListener("animationiteration", () => {
 
 /* Creare una funzione Range per top e bottom il range va da 20 a  massimo 500 e poi 
 torna fino a dov'era per ripetere il ciclo   */
-/* Prova due bg mobile END*/
+
 
 let isReady = true;
-let range = 20;
+let range = 1;
+let rangeop = 90;
 
 const verticalMove = () => {
 
     if (isReady) {
-        firstWave.style.top = `${range}px`;
-        oppositeWave.style.bottom = `${range}px`;
         range++;
+        rangeop--;
+        firstWave.style.setProperty("--move-tY", `${range}vh`);
+        oppositeWave.style.setProperty("--move-topY", `${rangeop}vh`);
 
 
-        if (range > 640)
+
+        if (range > 100 && rangeop < 1) {
             isReady = false;
-        return;
+            return;
+        }
     } else {
-        firstWave.style.top = `${range}px`;
-        oppositeWave.style.bottom = `${range}px`;
         range--;
+        rangeop++;
+        firstWave.style.setProperty("--move-tY", `${range}vh`);
+        oppositeWave.style.setProperty("--move-topY", `${rangeop}vh`);
 
-        if (range <= 20) {
+        if (range < 1 && rangeop > 100) {
             isReady = true;
+
             return;
         }
     }
@@ -187,4 +193,102 @@ const verticalMove = () => {
 
 setInterval(() => {
     verticalMove();
-}, 100)
+}, 500)
+
+
+/* Prova due bg mobile END */
+
+/* prova n 3 */
+
+const bgMoviment = document.querySelector(".bg-moviment");
+
+let count = 50;
+let countX = 0;
+let countY = 0;
+let isReadi = true;
+
+setInterval(() => {
+
+    bgMoviment.style.setProperty("--size", `${count}px`);
+
+    if (isReadi) {
+        countX = 5;
+        countY = 5;
+        bgMoviment.style.setProperty("--mx", `${countX}px`);
+        bgMoviment.style.setProperty("--my", `${countY}px`);
+
+        bgMoviment.style.setProperty("--color-bg1", "rgba(255, 255, 255, 0.788)");
+        bgMoviment.style.setProperty("--color-bg2", "rgba(75, 74, 74, 0.75)");
+
+        count++;
+        if (count > 720) {
+            isReadi = false;
+            count = 0;
+
+        }
+    } else {
+        countX = 350;
+        countY = 600;
+        bgMoviment.style.setProperty("--mx", `${countX}px`);
+        bgMoviment.style.setProperty("--my", `${countY}px`);
+
+        bgMoviment.style.setProperty("--color-bg1", "rgba(235, 232, 232, 1)");
+        bgMoviment.style.setProperty("--color-bg2", "rgba(182, 182, 182, 1)");
+
+        count++;
+        if (count > 720) {
+            isReadi = true;
+            count = 0;
+
+        }
+    }
+
+}, 0.5)
+/* prova n 3 END*/
+
+/* prova n 4 */
+
+/* let bubbleX = 0;
+let bubbleY = 0;
+
+let isReadyBubble = true;
+const bubbles = document.querySelectorAll(".bubble");
+
+const bubbleMove = () => {
+
+
+    bubbles.forEach((b) => {
+        const bubbleOne = document.querySelector(".bubble.one");
+
+
+        if (isReadyBubble) {
+            b.style.setProperty("--bubble-positionX", `${bubbleX}px`);
+            b.style.setProperty("--bubble-positionY", `${bubbleY}px`);
+            bubbleX++;
+            bubbleY++;
+            if (bubbleX >= 280 && bubbleY >= 130) {
+                isReadyBubble = false;
+                bubbleX = 280;
+                bubbleY = 130;
+                return;
+            }
+        } else {
+            b.style.setProperty("--bubble-positionX", `${bubbleX}px`);
+            b.style.setProperty("--bubble-positionY", `${bubbleY}px`);
+            bubbleX--;
+            bubbleY--;
+            if (bubbleX <= 0 && bubbleY <= -20) {
+                isReadyBubble = true;
+                bubbleX = 0;
+                bubbleY = -20;
+                return;
+            }
+        }
+
+    });
+}
+
+setInterval(() => {
+    bubbleMove();
+}, 65) */
+/* prova n 4 End*/

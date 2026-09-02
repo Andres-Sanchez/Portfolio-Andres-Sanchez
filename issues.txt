@@ -1,2 +1,10 @@
  Definire la home migliorare l'interazione e aggiungere la barra di sccorriemnto laterale alla bio 
 controllare perché il colore bianco a volte persiste al cambio bg
+
+.Aggiungere l'animazione per lo scoppio della bolla 
+
+Correggere traiettorie bolle 
+
+aggiungere un comando per fare in modo che quando le bolle si toccahino si respingano
+
+coreggere il codice completo eliminado codice duplicato 
