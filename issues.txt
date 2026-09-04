@@ -8,3 +8,4 @@ Correggere traiettorie bolle
 aggiungere un comando per fare in modo che quando le bolle si toccahino si respingano
 
 coreggere il codice completo eliminado codice duplicato 
+

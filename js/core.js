@@ -1,3 +1,5 @@
+
+
 const appContainer = document.querySelector(".app-container");
 const turtleLog = document.getElementById("turtle-log");
 const containerInner = document.querySelector(".container-inner");
@@ -9,6 +11,7 @@ const imgTheme = document.querySelector(".btn-theme > img");
 const dataTranslations = document.querySelectorAll("[data-i18n-html]");
 const settingsPanel = document.querySelector(".settings-panel");
 const language = document.getElementById("language");
+
 
 let colorsLightMode = [
 
@@ -128,6 +131,7 @@ per fare spazio ad un altro contenuto */
 
 const menuContatcs = document.querySelector(".menuContatcs");
 const main = document.querySelector(".main")
+let isCheckingCollision = false;
 
 export const initTurtleLogo = () => {
 
@@ -138,6 +142,7 @@ export const initTurtleLogo = () => {
 
     turtleLog.addEventListener("click", () => {
         containerInner.classList.toggle("visibility");
+
 
         if (containerInner.classList.contains("visibility")) {
             containerInner.classList.add("setting-gridArea");
@@ -153,6 +158,9 @@ export const initTurtleLogo = () => {
         /* component di projects */
         if (page.includes("projects")) {
             main.classList.toggle("maindvh");
+
+            window.dispatchEvent(new Event("projectsOpened"));
+
         }
     })
 

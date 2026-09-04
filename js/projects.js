@@ -243,52 +243,110 @@ setInterval(() => {
         }
     }
 
-}, 0.5)
+
+
+}, 5)
 /* prova n 3 END*/
 
 /* prova n 4 */
 
-/* let bubbleX = 0;
-let bubbleY = 0;
+const bubble = document.querySelectorAll(".bubble");
+const bubbleT = document.querySelector(".bubble.one");
+const bubbleTw = document.querySelector(".bubble.two");
+let wasColliding = true;
 
-let isReadyBubble = true;
-const bubbles = document.querySelectorAll(".bubble");
-
-const bubbleMove = () => {
-
-
-    bubbles.forEach((b) => {
-        const bubbleOne = document.querySelector(".bubble.one");
+const whereBubbles = () => {
+    const rect = bubbleT.getBoundingClientRect();
+    const rect2 = bubbleTw.getBoundingClientRect();
 
 
-        if (isReadyBubble) {
-            b.style.setProperty("--bubble-positionX", `${bubbleX}px`);
-            b.style.setProperty("--bubble-positionY", `${bubbleY}px`);
-            bubbleX++;
-            bubbleY++;
-            if (bubbleX >= 280 && bubbleY >= 130) {
-                isReadyBubble = false;
-                bubbleX = 280;
-                bubbleY = 130;
-                return;
-            }
-        } else {
-            b.style.setProperty("--bubble-positionX", `${bubbleX}px`);
-            b.style.setProperty("--bubble-positionY", `${bubbleY}px`);
-            bubbleX--;
-            bubbleY--;
-            if (bubbleX <= 0 && bubbleY <= -20) {
-                isReadyBubble = true;
-                bubbleX = 0;
-                bubbleY = -20;
-                return;
-            }
-        }
 
-    });
+    /* trovo il centro della bolla cosi posso capire se i due raggi
+    delle bolle sono abbastanza vicini da toccarsi */
+    const centerOfBubblesX = rect.x + rect.width / 2;
+    const centerOfBubblesY = rect.y + rect.height / 2;
+
+    const centerOfBubbles2X = rect2.x + rect2.width / 2;
+    const centerOfBubbles2Y = rect2.y + rect2.height / 2;
+
+    /* calcolo la distanza orizzontale e verticale tra le due bolle */
+    const distX = centerOfBubblesX - centerOfBubbles2X;
+    const distY = centerOfBubblesY - centerOfBubbles2Y;
+
+    /* distanza reale tra i due centri
+    ci viene data da hypot il valore sopra non basta */
+    const distance = Math.hypot(distX, distY)
+
+    /* trovo il raggio della bolla che è meta della larghezza della bolla
+    rappresenta la distanza minima tra i centri alla quale le due bolle si toccano.*/
+    const radius = rect.width / 2;
+    const radius2 = rect2.width / 2;
+
+    const isColliding = distance <= radius + radius2;
+
+
+
+
+    if (isColliding && !wasColliding) {
+
+
+        const styleT = getComputedStyle(bubbleT);
+        const matrixT = new DOMMatrix(styleT.transform);
+
+
+        const styleTw = getComputedStyle(bubbleTw);
+        const matrixTw = new DOMMatrix(styleTw.transform);
+
+        bubbleT.style.setProperty("--collision-x", `${matrixT.m41}px`);
+        bubbleT.style.setProperty("--collision-y", `${matrixT.m42}px`);
+
+        bubbleTw.style.setProperty("--collision-x", `${matrixTw.m41}px`);
+        bubbleTw.style.setProperty("--collision-y", `${matrixTw.m42}px`);
+
+        bubbleT.style.animation = "rejectSpace 8s ease forwards";
+        bubbleTw.style.animation = "rejectSpace2 8s ease forwards";
+
+
+    }
+
+
+    wasColliding = isColliding;
+
+
 }
 
-setInterval(() => {
-    bubbleMove();
-}, 65) */
+bubbleT.addEventListener("animationend", (e) => {
+    if (e.animationName === "rejectSpace") {
+        bubbleT.style.animation = "bubbleTopLeft 20s ease-in-out infinite";
+    }
+});
+
+bubbleTw.addEventListener("animationend", (e) => {
+    if (e.animationName === "rejectSpace2") {
+        bubbleTw.style.animation = "bubbleBottomLeft 24s ease-in-out infinite";
+    }
+});
+
+const checkCollision = () => {
+    whereBubbles();
+
+    requestAnimationFrame(checkCollision);
+};
+
+window.addEventListener("projectsOpened", () => {
+    requestAnimationFrame(checkCollision);
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* prova n 4 End*/
