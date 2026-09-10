@@ -1,0 +1,284 @@
+@charset "UTF-8";
+
+/* Animazioni tourtle */
+
+@keyframes swim {
+    0% {
+        transform: translate(0);
+    }
+
+    15% {
+        transform: translate(-20px, -220px) rotate(-60deg);
+    }
+
+    25% {
+        transform: translate(-150px, -150px) rotate(-160deg);
+    }
+
+    50% {
+        transform: translate(-180px, 150px) rotate(-180deg);
+    }
+
+    75% {
+        transform: translate(-90px, 230px) rotate(-280deg);
+    }
+
+    100% {
+        transform: translate(0) rotate(-360deg);
+    }
+}
+
+@keyframes finMoveRight {
+    from {
+        transform: rotate(6deg) translateY(-4px);
+    }
+
+    to {
+        transform: rotate(-6deg) translateY(4px);
+    }
+}
+
+@keyframes finMoveLeft {
+    from {
+        transform: rotate(-6deg) translateY(4px);
+    }
+
+    to {
+        transform: rotate(6deg) translateY(-4px);
+    }
+}
+
+@keyframes tail {
+    from {
+        transform: skew(20deg);
+
+    }
+
+    to {
+        transform: skew(-20deg);
+
+    }
+}
+
+
+@keyframes messageAnimation {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.75;
+    }
+
+    100% {
+        opacity: 0;
+        display: none;
+    }
+}
+
+
+/* Animazioni tourtle End*/
+
+
+/* Animazione delle card in contact */
+
+@keyframes bgBox {
+    from {
+        height: 0%;
+    }
+
+    to {
+        height: 100%;
+    }
+}
+
+/* Animazione delle card in contact END */
+
+/* Animazione della box Shadow in Project
+ sono le onde che si muovono
+laterali */
+
+@keyframes shadows {
+    0% {
+        box-shadow: 0px 0px 30px 50px var(--shadow-colors2);
+
+    }
+
+    5% {
+        box-shadow: 0px 0px 30px 150px var(--shadow-colors2);
+
+    }
+
+    15% {
+        box-shadow: 0px 0px 30px 300px var(--shadow-colors2);
+
+    }
+
+
+    30% {
+        box-shadow: 0px 0px 30px 400px var(--shadow-colors2);
+
+    }
+
+    45% {
+        box-shadow: 0px 0px 30px 500px var(--shadow-colors2);
+
+    }
+
+    60% {
+        box-shadow: 0px 0px 30px 650px var(--shadow-colors2);
+
+
+    }
+
+    75% {
+        box-shadow: 0px 0px 30px 750px var(--shadow-colors2);
+
+    }
+
+
+    85% {
+        box-shadow: 0px 0px 30px 850px var(--shadow-colors2);
+
+    }
+
+    95% {
+        box-shadow: 0px 0px 30px 950px var(--shadow-colors2);
+
+    }
+
+    100% {
+        box-shadow: 0px 0px 30px 950px var(--shadow-colors2);
+
+
+    }
+
+}
+
+
+/* Movimento bolle  */
+@keyframes bubbleTopLeft {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(20vw, 35vh);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes bubbleBottomLeft {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(25vw, -35vh);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes bubbleTopRight {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-10vw, 15vh);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes bubbleBottomRight {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-10vw, -12vh);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+/* Apparizione Bolle */
+
+@keyframes apparizioneBolle {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+
+    }
+}
+
+
+/* Impatto quando le bolle si tocano */
+
+@keyframes rejectSpace {
+
+    0% {
+        border-top-left-radius: 90%;
+        transform: translate(var(--collision-x),
+                var(--collision-y)) scale(0.95);
+    }
+
+
+    10% {
+        border-top-right-radius: 90%;
+    }
+
+    15% {
+        border-bottom-right-radius: 90%;
+
+    }
+
+    30% {
+        border-bottom-left-radius: 90%;
+
+    }
+
+    45% {
+        border-top-right-radius: 70%;
+    }
+
+
+    60% {
+        border-top-left-radius: 75%;
+    }
+
+    75% {
+
+        border-bottom-right-radius: 85%;
+
+    }
+
+    90% {
+        border-bottom-left-radius: 80%;
+    }
+
+    100% {
+
+
+        transform: translate(0, 0) scale(1);
+    }
+}

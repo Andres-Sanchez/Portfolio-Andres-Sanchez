@@ -43,23 +43,23 @@ document.addEventListener("DOMContentLoaded", () => {
     initThemeListener();
     initFontListener();
     initLanguageListener();
-
+    touchBubble();
 
 });
 
 
 /* prova  */
 
-const projectProva = document.querySelector(".projectProva");
+/* const projectProva = document.querySelector(".projectProva");
 const cricleMouse = document.querySelector(".cricle-mouse");
 const main = document.querySelector(".main")
 const appContainer = document.querySelector(".app-container");
-const containerInner = document.querySelector(".container-inner");
+const containerInner = document.querySelector(".container-inner"); */
 /* const espanzione = Math.floor(Math.random() * 100);
 console.log(espanzione); */
 
 
-/* Prova cerchio che segue il mouse  */
+/* Prova cerchio che segue il mouse pj 1 prova da tenere solo per il desktop?  */
 
 /* let isOk = true;
 let shadow = 0;
@@ -95,7 +95,7 @@ const movimento = (e) => {
 
 }
 
-main.addEventListener("mousemove", movimento); */
+main.addEventListener("mousemove", movimento); 
 
 
 /* Prova cerchio che segue il mouse END */
@@ -206,10 +206,25 @@ let count = 50;
 let countX = 0;
 let countY = 0;
 let isReadi = true;
+let lastTime = 0;
+const speed = 150;
 
-setInterval(() => {
+
+
+
+
+
+
+const animateBg = (timestamp) => {
 
     bgMoviment.style.setProperty("--size", `${count}px`);
+
+    if (!lastTime) {
+        lastTime = timestamp;
+    }
+
+    const deltaTime = timestamp - lastTime;
+    lastTime = timestamp;
 
     if (isReadi) {
         countX = 5;
@@ -217,17 +232,18 @@ setInterval(() => {
         bgMoviment.style.setProperty("--mx", `${countX}px`);
         bgMoviment.style.setProperty("--my", `${countY}px`);
 
-        bgMoviment.style.setProperty("--color-bg1", "rgba(255, 255, 255, 0.788)");
+        bgMoviment.style.setProperty("--color-bg1", "rgb(255, 255, 255)");
         bgMoviment.style.setProperty("--color-bg2", "rgba(75, 74, 74, 0.75)");
 
-        count++;
-        if (count > 720) {
+        count += speed * (deltaTime / 1000);
+
+        if (count > 950) {
             isReadi = false;
             count = 0;
 
         }
     } else {
-        countX = 350;
+        countX = 500;
         countY = 600;
         bgMoviment.style.setProperty("--mx", `${countX}px`);
         bgMoviment.style.setProperty("--my", `${countY}px`);
@@ -235,17 +251,18 @@ setInterval(() => {
         bgMoviment.style.setProperty("--color-bg1", "rgba(235, 232, 232, 1)");
         bgMoviment.style.setProperty("--color-bg2", "rgba(182, 182, 182, 1)");
 
-        count++;
-        if (count > 720) {
+        count += speed * (deltaTime / 1000);
+        if (count > 950) {
             isReadi = true;
             count = 0;
 
         }
     }
 
+    requestAnimationFrame(animateBg);
+}
+requestAnimationFrame(animateBg);
 
-
-}, 5)
 /* prova n 3 END*/
 
 /* prova n 4 */
@@ -254,11 +271,11 @@ const bubble = document.querySelectorAll(".bubble");
 const bubbleT = document.querySelector(".bubble.one");
 const bubbleTw = document.querySelector(".bubble.two");
 let wasColliding = true;
+let isCheckingCollision = false;
 
 const whereBubbles = () => {
     const rect = bubbleT.getBoundingClientRect();
     const rect2 = bubbleTw.getBoundingClientRect();
-
 
 
     /* trovo il centro della bolla cosi posso capire se i due raggi
@@ -289,9 +306,12 @@ const whereBubbles = () => {
 
     if (isColliding && !wasColliding) {
 
-
+        /* vogliamo sapere:
+        A che punto del translate() si trova veramente la bolla nel momento della collisione? */
         const styleT = getComputedStyle(bubbleT);
+
         const matrixT = new DOMMatrix(styleT.transform);
+
 
 
         const styleTw = getComputedStyle(bubbleTw);
@@ -303,14 +323,18 @@ const whereBubbles = () => {
         bubbleTw.style.setProperty("--collision-x", `${matrixTw.m41}px`);
         bubbleTw.style.setProperty("--collision-y", `${matrixTw.m42}px`);
 
-        bubbleT.style.animation = "rejectSpace 8s ease forwards";
-        bubbleTw.style.animation = "rejectSpace2 8s ease forwards";
+        bubbleT.style.animation = "rejectSpace 4s ease forwards";
+        bubbleTw.style.animation = "rejectSpace 4s ease forwards";
 
 
     }
-
+    /* 
+    isColliding  → situazione ADESSO
+    wasColliding → situazione PRIMA
+    */
 
     wasColliding = isColliding;
+    /* Salva la situazione attuale, perché al prossimo giro diventerà la situazione precedente. */
 
 
 }
@@ -322,7 +346,7 @@ bubbleT.addEventListener("animationend", (e) => {
 });
 
 bubbleTw.addEventListener("animationend", (e) => {
-    if (e.animationName === "rejectSpace2") {
+    if (e.animationName === "rejectSpace") {
         bubbleTw.style.animation = "bubbleBottomLeft 24s ease-in-out infinite";
     }
 });
@@ -334,19 +358,38 @@ const checkCollision = () => {
 };
 
 window.addEventListener("projectsOpened", () => {
-    requestAnimationFrame(checkCollision);
+    if (!isCheckingCollision) {
+        isCheckingCollision = true;
+        requestAnimationFrame(checkCollision);
+    }
+
 });
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* prova n 4 End*/
+
+/* prova n 5 Aggiungo il click sulla bolla  a mobile e tablet*/
+const MQ = {
+    sm: matchMedia('(max-width:528px)'),
+    md: matchMedia('(max-width:768px)'),
+    lg: matchMedia('(max-width:1280px)')
+}
+
+const touchBubble = () => {
+    if (MQ.md.matches) {
+        bubble.forEach(bu => {
+            bu.addEventListener("click", (e) => {
+                const bubbles = e.currentTarget;
+                bubbles.classList.toggle("hovered");
+
+            })
+        })
+    }
+}
+
+
+
+
+
+
+
+/* prova n 5  END*/

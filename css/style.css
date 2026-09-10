@@ -5,88 +5,6 @@
 
 
 
-/* Animazioni tourtle */
-
-@keyframes swim {
-    0% {
-        transform: translate(0);
-    }
-
-    15% {
-        transform: translate(-20px, -220px) rotate(-60deg);
-    }
-
-    25% {
-        transform: translate(-150px, -150px) rotate(-160deg);
-    }
-
-    50% {
-        transform: translate(-180px, 150px) rotate(-180deg);
-    }
-
-    75% {
-        transform: translate(-90px, 230px) rotate(-280deg);
-    }
-
-    100% {
-        transform: translate(0) rotate(-360deg);
-    }
-}
-
-@keyframes finMoveRight {
-    from {
-        transform: rotate(6deg) translateY(-4px);
-    }
-
-    to {
-        transform: rotate(-6deg) translateY(4px);
-    }
-}
-
-@keyframes finMoveLeft {
-    from {
-        transform: rotate(-6deg) translateY(4px);
-    }
-
-    to {
-        transform: rotate(6deg) translateY(-4px);
-    }
-}
-
-@keyframes tail {
-    from {
-        transform: skew(20deg);
-
-    }
-
-    to {
-        transform: skew(-20deg);
-
-    }
-}
-
-
-@keyframes messageAnimation {
-    0% {
-        opacity: 0;
-    }
-
-    50% {
-        opacity: 1;
-    }
-
-    75% {
-        opacity: 0.75;
-    }
-
-    100% {
-        opacity: 0;
-        display: none;
-    }
-}
-
-
-/* Animazioni tourtle End*/
 
 * {
     box-sizing: border-box;
@@ -228,6 +146,7 @@ body[data-theme="light"] {
     --shadow-colors: rgba(139, 137, 137, 0.582);
     --shadow-colors2: rgba(153, 153, 153, 0.582);
     --opcaity-bubbles: 0.20;
+    --opcaity-bubbles2: 0.10;
 }
 
 body[data-theme="light"]::selection {
@@ -249,6 +168,7 @@ body[data-theme="dark"] {
     --shadow-colors: rgba(39, 37, 37, 0.582);
     --shadow-colors2: rgba(10, 10, 10, 0.603);
     --opcaity-bubbles: 0.50;
+    --opcaity-bubbles2: 0.30;
 }
 
 body[data-theme="dark"]::selection {
@@ -769,15 +689,6 @@ body[data-theme="dark"] .containerAS {
 }
 
 
-@keyframes bgBox {
-    from {
-        height: 0%;
-    }
-
-    to {
-        height: 100%;
-    }
-}
 
 .boxContatc.is-open {
     position: relative;
@@ -1028,7 +939,10 @@ h3 {
     background: var(--text-color);
 }
 
-/* Project Section */
+/* Project Section  */
+
+
+/* Project Section pj 1 prova da tenere solo per il desktop?*/
 
 /* prova 1 */
 /* .projectProva::before {
@@ -1065,70 +979,8 @@ z-index: -1; */
 
 /* prova 1 End */
 
-/* prova 2 */
 
-
-@keyframes shadows {
-    0% {
-        box-shadow: 0px 0px 30px 50px var(--shadow-colors2);
-
-    }
-
-    5% {
-        box-shadow: 0px 0px 30px 150px var(--shadow-colors2);
-
-    }
-
-    15% {
-        box-shadow: 0px 0px 30px 300px var(--shadow-colors2);
-
-    }
-
-
-    30% {
-        box-shadow: 0px 0px 30px 400px var(--shadow-colors2);
-
-    }
-
-    45% {
-        box-shadow: 0px 0px 30px 500px var(--shadow-colors2);
-
-    }
-
-    60% {
-        box-shadow: 0px 0px 30px 650px var(--shadow-colors2);
-
-
-    }
-
-    75% {
-        box-shadow: 0px 0px 30px 750px var(--shadow-colors2);
-
-    }
-
-
-    85% {
-        box-shadow: 0px 0px 30px 850px var(--shadow-colors2);
-
-    }
-
-    95% {
-        box-shadow: 0px 0px 30px 950px var(--shadow-colors2);
-
-    }
-
-    100% {
-        box-shadow: 0px 0px 30px 950px var(--shadow-colors2);
-
-
-    }
-
-}
-
-
-
-
-
+/* Parte delle Waves  */
 
 .container-waves {
     width: 100%;
@@ -1193,7 +1045,8 @@ z-index: -1; */
     animation-timing-function: linear;
 }
 
-/* prova 3 */
+/* un background che espande si interseca con le waves
+dando un effeto di onde continue che passano da una parte al altra */
 .bg-moviment {
     visibility: hidden;
     position: absolute;
@@ -1201,12 +1054,12 @@ z-index: -1; */
     margin: 0 auto;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle var(--size) at var(--mx) var(--my), var(--color-bg1)10%, var(--color-bg2)90%, transparent 100%);
+    background: radial-gradient(circle var(--size) at var(--mx) var(--my), var(--color-bg1)70%, var(--color-bg2)30%, transparent 100%);
     opacity: 0.15;
 
 }
 
-/* prova 3 END */
+/* da qui inizia la wave opposta */
 
 .opposite-wave {
     display: none;
@@ -1259,106 +1112,9 @@ z-index: -1; */
 }
 
 
-/* prova 2 End*/
+/* waves End*/
 
-/* prova 4 */
-/* Bolle  */
-@keyframes bubbleTopLeft {
-    0% {
-        transform: translate(0, 0);
-    }
-
-    50% {
-        transform: translate(20vw, 35vh);
-    }
-
-    100% {
-        transform: translate(0, 0);
-    }
-}
-
-@keyframes bubbleBottomLeft {
-    0% {
-        transform: translate(0, 0);
-    }
-
-    50% {
-        transform: translate(25vw, -35vh);
-    }
-
-    100% {
-        transform: translate(0, 0);
-    }
-}
-
-@keyframes bubbleTopRight {
-    0% {
-        transform: translate(0, 0);
-    }
-
-    50% {
-        transform: translate(-10vw, 15vh);
-    }
-
-    100% {
-        transform: translate(0, 0);
-    }
-}
-
-@keyframes bubbleBottomRight {
-    0% {
-        transform: translate(0, 0);
-    }
-
-    50% {
-        transform: translate(-10vw, -12vh);
-    }
-
-    100% {
-        transform: translate(0, 0);
-    }
-}
-
-@keyframes apparizioneBolle {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-        /* Oppure 0.70 se preferisci mantenerle semitrasparenti */
-    }
-}
-
-
-/* prova spazio tra le bolle  */
-
-@keyframes rejectSpace {
-    from {
-        transform: translate(var(--collision-x),
-                var(--collision-y));
-    }
-
-    to {
-        transform: translate(0, 0);
-    }
-}
-
-
-
-@keyframes rejectSpace2 {
-    from {
-        transform: translate(var(--collision-x),
-                var(--collision-y));
-    }
-
-    to {
-        transform: translate(0, 0);
-    }
-
-}
-
-/* prova spazio tra le bolle  End*/
+/* Parte delle Bolle*/
 
 
 .container-bubbles {
@@ -1371,6 +1127,7 @@ z-index: -1; */
 
 }
 
+/* effetto bolla a un normale cerchio */
 .bubble::before {
     content: "";
     position: absolute;
@@ -1406,26 +1163,73 @@ z-index: -1; */
         width 0.9s ease,
         height 0.9s ease;
 
-
 }
 
+/* è una classe che simula un hover per mobile e tablet */
+.bubble.hovered {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 190px;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 100%;
+    background-color: transparent;
+    padding: 10px;
+    opacity: 0.70;
+    box-shadow: 0px 0px 2px 2px rgba(255, 255, 255, 0.3);
+    z-index: 2;
+    text-align: center;
+    transition:
+        width 0.9s ease,
+        height 0.9s ease;
+}
+
+.bubble.hovered .title-bubbles {
+    font-size: var(--fs-xl);
+}
+
+/*
+componente desktop
+andra nella at rule
 .bubble:hover {
     width: 190px;
     height: 190px;
     overflow: hidden;
-}
+} 
+    
 
 .bubble:hover .title-bubbles {
     font-size: var(--fs-xl);
 }
+*/
+
 
 .bubble.one::before {
+    content: "";
+    position: absolute;
     background: radial-gradient(circle 100px at 50px 20px,
             rgba(255, 255, 255, 0.65) 30%,
             rgba(155, 175, 220, 0.30) 5%,
             rgba(105, 155, 210, 0.32) 65%,
             transparent 100%);
+
 }
+
+/* Decidere se tenere o no l'immagine xk senza la bolla si vede meglio anche al
+movimento il before non segue l'animazione dello scontro */
+.bubble.one.hovered::before {
+    background-image: url('../img/previw-website.png');
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: blur(0px) opacity(var(--opcaity-bubbles));
+
+}
+
+/* 
+componente desktop 
 
 .bubble.one:hover::before {
     background-image: url('../img/previw-website.png');
@@ -1435,32 +1239,21 @@ z-index: -1; */
     filter: blur(0px) opacity(var(--opcaity-bubbles));
 
 }
-
-/* .rejected-space {
-    animation: rejectSpace 10s ease-in-out infinite;
-}
-
-.rejectSpace2 {
-    animation: rejectSpace2 10s ease-in-out infinite;
-}
  */
+
 .bubble.one {
     animation: bubbleTopLeft 20s ease-in-out infinite;
     position: absolute;
     inset: 0;
 
-
 }
 
 .title-bubbles {
-    font-size: var(--fs-md);
+    font-size: var(--fs-base);
+    pointer-events: none;
 }
 
-
-
-
-
-.bubble.one:hover .info-bubble {
+.bubble.hovered.one .info-bubble {
     display: flex;
 }
 
@@ -1468,24 +1261,57 @@ z-index: -1; */
     display: none;
 }
 
+/*
+componente desktop
+.bubble.one:hover .info-bubble {
+    display: flex;
+}
+
+.info-bubble {
+    display: none;
+} */
+
 .info-bubble>a {
     font-size: var(--fs-sm);
     text-align: center;
     transition: scale 0.4s ease;
+    text-decoration: underline;
 }
 
-.info-bubble>a:hover {
+/* 
+.bubble.hovered .info-bubble>a {
     scale: 1.2;
     color: #ffffff;
-}
+} */
 
 .bubble.two::before {
+    content: "";
+    position: absolute;
     background: radial-gradient(circle 100px at 50px 20px,
             rgba(245, 245, 250, 0.62) 30%,
             rgba(170, 155, 195, 0.28) 5%,
             rgba(125, 140, 180, 0.30) 65%,
             transparent 100%);
+    transition: all 1s ease-in-out;
+    /* transizione aggiunta per capire se tenere o no 
+    l'img di bg o lasciarla semplice sneza sfondo img che si vede 
+    molto bene  */
 }
+
+/* qui commento x fare un confronto se si vede meglio con o sneza img */
+.bubble.hovered.two::before {
+
+    /* animation: rejectSpaceBefore 1.6s linear 1; */
+    /*     background-image: url('../img/preview-wbsite-events.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; */
+    /*  filter: blur(0px) opacity(var(--opcaity-bubbles)); */
+
+}
+
+/* 
+componente desktop
 
 .bubble.two:hover::before {
     background-image: url('../img/preview-wbsite-events.png');
@@ -1494,7 +1320,7 @@ z-index: -1; */
     background-size: cover;
     filter: blur(0px) opacity(var(--opcaity-bubbles));
 
-}
+} */
 
 .bubble.two {
     position: absolute;
@@ -1506,9 +1332,15 @@ z-index: -1; */
 }
 
 
-.bubble.two:hover .info-bubble {
+.bubble.two.hovered .info-bubble {
     display: flex;
 }
+
+/*
+componente desktop
+.bubble.two:hover .info-bubble {
+    display: flex;
+} */
 
 
 
@@ -1526,6 +1358,7 @@ z-index: -1; */
     bottom: 1px;
     right: 1px;
     animation: bubbleBottomRight 20s ease-in-out infinite;
+
 }
 
 .bubble.four {
