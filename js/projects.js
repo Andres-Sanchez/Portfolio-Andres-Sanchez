@@ -267,7 +267,7 @@ requestAnimationFrame(animateBg);
 
 /* prova n 4 */
 
-const bubble = document.querySelectorAll(".bubble");
+const bubbles = document.querySelectorAll(".bubble");
 const bubbleT = document.querySelector(".bubble.one");
 const bubbleTw = document.querySelector(".bubble.two");
 let wasColliding = true;
@@ -376,10 +376,10 @@ const MQ = {
 
 const touchBubble = () => {
     if (MQ.md.matches) {
-        bubble.forEach(bu => {
+        bubbles.forEach(bu => {
             bu.addEventListener("click", (e) => {
-                const bubbles = e.currentTarget;
-                bubbles.classList.toggle("hovered");
+                const bubble = e.currentTarget;
+                bubble.classList.toggle("hovered");
 
             })
         })
