@@ -1220,6 +1220,7 @@ andra nella at rule
 /* Decidere se tenere o no l'immagine xk senza la bolla si vede meglio anche al
 movimento il before non segue l'animazione dello scontro */
 .bubble.one.hovered::before {
+    border-radius: inherit;
     background-image: url('../img/previw-website.png');
     background-position: top center;
     background-repeat: no-repeat;
@@ -1301,12 +1302,12 @@ componente desktop
 /* qui commento x fare un confronto se si vede meglio con o sneza img */
 .bubble.hovered.two::before {
 
-    /* animation: rejectSpaceBefore 1.6s linear 1; */
-    /*     background-image: url('../img/preview-wbsite-events.png');
+    border-radius: inherit;
+    background-image: url('../img/preview-wbsite-events.png');
     background-position: center;
     background-repeat: no-repeat;
-    background-size: cover; */
-    /*  filter: blur(0px) opacity(var(--opcaity-bubbles)); */
+    background-size: cover;
+    filter: blur(0px) opacity(var(--opcaity-bubbles2));
 
 }
 
