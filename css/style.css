@@ -1299,16 +1299,16 @@ componente desktop
 }
 
 /* qui commento x fare un confronto se si vede meglio con o sneza img */
-.bubble.hovered.two::before {
+/* .bubble.hovered.two::before { */
 
-    /* animation: rejectSpaceBefore 1.6s linear 1; */
-    /*     background-image: url('../img/preview-wbsite-events.png');
+/* animation: rejectSpaceBefore 1.6s linear 1; */
+/*     background-image: url('../img/preview-wbsite-events.png');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover; */
-    /*  filter: blur(0px) opacity(var(--opcaity-bubbles)); */
+/*  filter: blur(0px) opacity(var(--opcaity-bubbles)); */
 
-}
+/* } */
 
 /* 
 componente desktop
