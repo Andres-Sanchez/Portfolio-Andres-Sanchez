@@ -987,7 +987,6 @@ z-index: -1; */
     height: 100%;
     position: absolute;
     inset: 0;
-    /* overflow: hidden; */
     z-index: -1;
     overflow: clip;
 
@@ -998,8 +997,6 @@ z-index: -1; */
     position: absolute;
     inset: 0;
     transform: translate(var(--move-tX), var(--move-tY));
-    /* top: 20px;
-    left: -200px; */
     width: 5px;
     height: 5px;
     border-radius: 100%;
@@ -1065,8 +1062,6 @@ dando un effeto di onde continue che passano da una parte al altra */
     display: none;
     position: absolute;
     inset: 0;
-    /* bottom: 20px;
-    right: -200px; */
     transform: translate(var(--move-topX), var(--move-topY));
     width: 5px;
     height: 5px;
@@ -1294,14 +1289,11 @@ componente desktop
             rgba(125, 140, 180, 0.30) 65%,
             transparent 100%);
     transition: all 1s ease-in-out;
-    /* transizione aggiunta per capire se tenere o no 
-    l'img di bg o lasciarla semplice sneza sfondo img che si vede 
-    molto bene  */
+
 }
 
-/* qui commento x fare un confronto se si vede meglio con o sneza img */
-.bubble.hovered.two::before {
 
+.bubble.hovered.two::before {
     border-radius: inherit;
     background-image: url('../img/preview-wbsite-events.png');
     background-position: center;
@@ -1378,9 +1370,6 @@ componente desktop
             transparent 100%);
 }
 
-/* .title-bubbles {
-    font-weight: 600;
-    opacity: 0.70;
-} */
+
 
 /* prova 4 ENd */
