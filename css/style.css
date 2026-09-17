@@ -1302,9 +1302,9 @@ componente desktop
     filter: blur(0px) opacity(var(--opcaity-bubbles2));
 
 
-    /* } */
+}
 
-    /* 
+/* 
 componente desktop
 
 .bubble.two:hover::before {
@@ -1316,21 +1316,21 @@ componente desktop
 
 } */
 
-    .bubble.two {
-        position: absolute;
-        bottom: 1px;
-        left: 1px;
-        animation: bubbleBottomLeft 24s ease-in-out infinite;
+.bubble.two {
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+    animation: bubbleBottomLeft 24s ease-in-out infinite;
 
 
-    }
+}
 
 
-    .bubble.two.hovered .info-bubble {
-        display: flex;
-    }
+.bubble.two.hovered .info-bubble {
+    display: flex;
+}
 
-    /*
+/*
 componente desktop
 .bubble.two:hover .info-bubble {
     display: flex;
@@ -1338,39 +1338,39 @@ componente desktop
 
 
 
-    .bubble.three::before {
-        background: radial-gradient(circle 100px at 50px 20px,
-                rgba(245, 250, 250, 0.62) 30%,
-                rgba(145, 195, 205, 0.28) 5%,
-                rgba(115, 155, 190, 0.30) 65%,
-                transparent 100%);
-    }
+.bubble.three::before {
+    background: radial-gradient(circle 100px at 50px 20px,
+            rgba(245, 250, 250, 0.62) 30%,
+            rgba(145, 195, 205, 0.28) 5%,
+            rgba(115, 155, 190, 0.30) 65%,
+            transparent 100%);
+}
 
 
-    .bubble.three {
-        position: absolute;
-        bottom: 1px;
-        right: 1px;
-        animation: bubbleBottomRight 20s ease-in-out infinite;
+.bubble.three {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    animation: bubbleBottomRight 20s ease-in-out infinite;
 
-    }
+}
 
-    .bubble.four {
-        position: absolute;
-        top: 1px;
-        right: 1px;
-        animation: bubbleTopRight 24s ease-in-out infinite;
-    }
-
-
-    .bubble.four::before {
-        background: radial-gradient(circle 100px at 50px 20px,
-                rgba(255, 255, 255, 0.65) 30%,
-                rgba(185, 145, 215, 0.30) 5%,
-                rgba(125, 145, 205, 0.32) 65%,
-                transparent 100%);
-    }
+.bubble.four {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    animation: bubbleTopRight 24s ease-in-out infinite;
+}
 
 
+.bubble.four::before {
+    background: radial-gradient(circle 100px at 50px 20px,
+            rgba(255, 255, 255, 0.65) 30%,
+            rgba(185, 145, 215, 0.30) 5%,
+            rgba(125, 145, 205, 0.32) 65%,
+            transparent 100%);
+}
 
-    /* prova 4 ENd */
+
+
+/* prova 4 ENd */
