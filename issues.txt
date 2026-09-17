@@ -9,3 +9,16 @@ aggiungere un comando per fare in modo che quando le bolle si toccahino si respi
 
 coreggere il codice completo eliminado codice duplicato 
 
+aggiungere alla nav service
+
+aggiungere una transizione alle card in faq in modo che si aprano un pò più fluidamente
+Capire il centramento delle card quando sono aperte
+aggiustare il logo della tartaruga quando si clica la faq
+
+Coreggere il fatto che la macchia di colore lasci un bordino quando finsice in certi punti
+
+.Aggiungere la stessa mecanica di hovered alla faq per togliere il click a desktop e lasciarlo
+solo a mobile
+
+.Ultime verifiche e correzioni delle varie sezioni a livello di html css e js poi passare alla
+responsivness per tablet e desktop separe già le varie componenti del desktop da quelle mobile e tablet 
