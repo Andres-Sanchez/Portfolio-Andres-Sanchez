@@ -7,4 +7,6 @@ anche un metodo non per forza una funzione
 
 .vedere transalte 3d e 0 sul core chiedere spiegazioni
 
+fare il preloader
+
 
