@@ -10,12 +10,13 @@
         content="copyright&AndresSanchez copiare o usare questo materiale senza autorizzazione porta a una querela giuridica" />
     <title>Andres Sanchez Send Email</title>
 
+
     <!-- ICONE DELLA PAGINA -->
-    <link rel="shortcut icon" href="img/favicon-05.ico" />
-    <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
-    <link rel="manifest" href="img/site.webmanifest" />
+    <link rel="shortcut icon" href="img/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="img/favicon/site.webmanifest" />
 
     <!-- CDN FONT AWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
@@ -28,7 +29,7 @@
 
 <body data-theme="light" data-font="Indie" data-lang="it">
 
-    <img id="turtle-cursor" src="img/cursor-turtle.png" alt="cursor-turtle">
+
 
     <div class="app-container emailSend">
 
@@ -58,12 +59,14 @@
                         <textarea name="textarea" id="bodyMessage" placeholder="example..." rows="8" cols="40"
                             maxlength="3000"></textarea>
 
-                        <button type="submit" data-i18n-html="btnForm">Invia</button>
+                        <button type="submit" data-i18n-html="btnForm" class="btn-send">Invia</button>
                         <output class="outputSend" data-i18n-html="sendConfirm"></output>
-                        <button type="reset" class="btn-reset">Reset</button>
+                        <button type="reset" class="btn-reset btn-send">Reset</button>
                     </fieldset>
                 </form>
-                <a class="btn-back" href="home.html" target="_self" data-i18n-html="btnBack">Torna alla Home</a>
+
+                <a class="btn-back btn-send" href="home.html" target="_self" data-i18n-html="btnBack">Torna alla
+                    Home</a>
             </div>
 
 

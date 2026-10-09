@@ -11,13 +11,156 @@ const imgTheme = document.querySelector(".btn-theme > img");
 const dataTranslations = document.querySelectorAll("[data-i18n-html]");
 const settingsPanel = document.querySelector(".settings-panel");
 const language = document.getElementById("language");
+const h1 = document.querySelector("h1");
+const turtleCursor = document.getElementById("turtle-cursor");
+const containerCursor = document.querySelector(".container-cursor-img")
+
+export const MQ = {
+    sm: matchMedia('(max-width:528px)'),
+    mdBg: matchMedia('(max-width:768px)'),
+    md: matchMedia('(max-width:1023px)'),
+    lg: matchMedia('(min-width:1280px)')
+}
+/* 
+const changeTitle = ()=>{
+    switch(page){
+        case "contact":
+            h1.textContent =
+
+    }
+} */
 
 
+
+
+
+
+/* Prova cerchio che segue il mouse pj 1 prova da tenere solo per il desktop?  */
+
+/* logica al clicl sul contenitore aggiungo una classe sia al contenitore
+che al logo che segue il mouse cosi so che si sta muovendo,
+quando riclico sul contenitore e ha la classe presente allora il logo 
+torna alla sua posizione  */
+
+/* 
+export const addMovimentCursor = () => {
+    containerCursor.addEventListener("click", () => {
+        containerCursor.classList.toggle("cursor-move");
+    })
+}
+
+
+
+const movimento = (e) => {
+
+
+
+    if (MQ.lg.matches) {
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+
+
+        if (containerCursor.classList.contains("cursor-move")) {
+            turtleCursor.style.setProperty("--mx-cursor", `${mouseX}px`);
+            turtleCursor.style.setProperty("--my-cursor", `${mouseY}px`);
+        }
+
+    }
+
+
+
+}
+
+export const followMouse = () => {
+    containerInner.addEventListener("mousemove", movimento);
+}
+
+ */
+
+export const showCurosrTurtle = () => {
+    if (MQ.lg.matches) {
+        containerCursor.style.display = "inline-block";
+    }
+}
+
+
+export const addMovimentCursor = () => {
+    containerCursor.addEventListener("click", () => {
+        containerCursor.classList.toggle("cursor-move");
+    })
+}
+
+let mouseX = 0;
+let mouseY = 0;
+let turtleX = 0;
+let turtleY = 0;
+let currentAngle = 0;
+
+const speed = 0.1; // Fluidità dello spostamento vale un 10% 
+const rotationSpeed = 0.15; // Fluidità della rotazione
+
+window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+export const renderCursor = () => {
+    if (containerCursor.classList.contains("cursor-move")) {
+        // 1. Calcola lo spostamento fluido (Lerp)
+        /* troviamo quanto manca alla tartaruga per raggiungere il mouse:
+        la tartaruga si avvicina progressivamnete al mouse */
+        turtleX += (mouseX - turtleX) * speed;
+        turtleY += (mouseY - turtleY) * speed;
+
+        // 2. Calcola la distanza/velocità vettoriale attuale
+        // ci dice quanto separa attualmente la tartaruga dal mouse sui due assi.
+        /* Questi due valori insieme vx/vy descrivono anche la direzione verso c
+        ui la tartaruga deve andare. */
+        const vx = mouseX - turtleX;
+        const vy = mouseY - turtleY;
+
+        const distance = Math.sqrt(vx * vx + vy * vy);
+
+        // 3. Calcola l'angolo verso cui si sta muovendo il mouse
+        // Aggiungiamo 90 gradi (Math.PI / 2) perché la freccia di testo di base guarda in alto (0° in matematica è a destra)
+        // Se mouse e tartaruga distano più di 1 pixel, aggiorna la direzione verso cui guarda la tartaruga.
+        if (distance > 1) {
+            /* Angolo verso cui dovrebbe ruotare */
+            const targetAngle = Math.atan2(vy, vx) + Math.PI / 2;
+
+            // Gestione del passaggio fluido dell'angolo per evitare scatti a 360 gradi
+            //quanto manca dall'angolo attuale all'angolo desiderato. diff = differenza 
+            // tra angolo desiderato e angolo attuale.
+            let diff = targetAngle - currentAngle;
+            /* Se la differenza supera -180°, correggila aggiungendo un giro completo. */
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            // Se supera + 180°, correggila sottraendo un giro completo.
+            while (diff > Math.PI) diff -= Math.PI * 2;
+
+            currentAngle += diff * rotationSpeed;
+        }
+
+        // 4. Converte l'angolo in gradi per il CSS
+        const angleDegrees = currentAngle * (180 / Math.PI);
+
+        // 5. Applica movimento e rotazione insieme
+        // Nota: l'ordine dei transform è fondamentale! Prima sposti, poi ruoti.
+        turtleCursor.style.transform = `translate3d(${turtleX}px, ${turtleY}px, 0) translate(-50%, -50%) rotate(${angleDegrees}deg)`;
+    } else {
+        turtleCursor.style.transform = `translate(var(--mx-cursor), var(--my-cursor))`;
+    }
+    requestAnimationFrame(renderCursor);
+
+}
+
+
+
+
+
+/* Prova cerchio che segue il mouse END */
 let colorsLightMode = [
 
-
     `rgba(69,69,69,0.8)`,
-
     `#005A9C`,
     `#FEBE10`,
     `#B22222`,
@@ -132,22 +275,27 @@ per fare spazio ad un altro contenuto */
 const menuContatcs = document.querySelector(".menuContatcs");
 const main = document.querySelector(".main")
 let isCheckingCollision = false;
-
+const page = window.location.pathname;
 export const initTurtleLogo = () => {
 
     if (!turtleLog) return;
 
-    const page = window.location.pathname;
+
     const pageTitle = document.title;
 
     turtleLog.addEventListener("click", () => {
         containerInner.classList.toggle("visibility");
-
+        main.classList.toggle("maindvh");
 
         if (containerInner.classList.contains("visibility")) {
             containerInner.classList.add("setting-gridArea");
+
         } else {
             containerInner.classList.remove("setting-gridArea");
+        }
+
+        if (page.includes("contacts") || page.includes("home")) {
+            logoBox.classList.toggle("contact-section")
         }
 
         /* component di faq */
@@ -157,8 +305,7 @@ export const initTurtleLogo = () => {
 
         /* component di projects */
         if (page.includes("projects")) {
-            main.classList.toggle("maindvh");
-
+            logoBox.classList.toggle("project-section")
             window.dispatchEvent(new Event("projectsOpened"));
 
         }
@@ -283,9 +430,17 @@ const translations = {
         home: `HOME`,
         navProject: `PROGETTI`,
         navContacts: `CONTATTI`,
-        mainBio: `Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in Italia. Trovo affascinante il
-        mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri.Attraverso il
-        mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.`,
+        service: `SERVIZI`,
+        mainBio: `Ciao, sono Andres, sono nato nel 1999 a Cuba e sono cresciuto in Italia.
+
+Trovo affascinante il mondo della programmazione perché mi permette di trasformare pensieri e idee in progetti concreti, creativi e accessibili a tutti.
+
+Mi piace sperimentare, imparare nuove tecnologie e costruire soluzioni che siano semplici, funzionali e piacevoli da utilizzare. In ogni progetto cerco di metterci l’anima, lasciando emergere il mio stile, la mia creatività e una parte della mia personalità.
+
+Attraverso questo portfolio voglio raccontare il mio percorso, mostrare ciò che ho realizzato e condividere il modo in cui trasformo un’idea iniziale in qualcosa di reale.
+
+Ogni progetto rappresenta per me una nuova sfida e un’occasione per crescere, migliorare le mie competenze e realizzare soluzioni sempre più complete e personali.
+`,
         Popup: `clica per conoscermi meglio`,
         PopupRojects: `Clicami per vedere i progetti`,
         PopupContacts: `Cliccami per vedere i contatti`,
@@ -412,15 +567,24 @@ const translations = {
                             scrivermi direttamente dal sito. Nella stessa sezione è disponibile anche il link al mio
                             profilo LinkedIn, dove puoi conoscere meglio il mio percorso e le mie esperienze.
                             Rispondo generalmente entro 24 ore e sono sempre disponibile a discutere nuove idee,
-                            progetti, collaborazioni o opportunità professionali.`
+                            progetti, collaborazioni o opportunità professionali.`,
+        seeProject: `vedi proggetto`
     },
     eng: {
         home: `HOME`,
         navProject: `PROJECTS`,
         navContacts: `CONTACTS`,
-        mainBio: `Hello, I'm Andres, born in Cuba in 1999 and later raised in Italy. I find the world of programming 
-        fascinating because it allows me to bring my ideas to life. Through my portfolio and my projects, I want to share
-         and bring my ideas to life.`,
+        service: `SERVICE`,
+        mainBio: `Hi, I’m Andres. I was born in Cuba in 1999 and grew up in Italy.
+
+I find the world of programming fascinating because it allows me to transform thoughts and ideas into real, creative projects that are accessible to everyone.
+
+I enjoy experimenting, learning new technologies and building solutions that are simple, functional and enjoyable to use. I put my heart and soul into every project, allowing my style, creativity and personality to become part of what I create.
+
+Through this portfolio, I want to share my journey, showcase my work and explain how I turn an initial idea into something real.
+
+Every project represents a new challenge and an opportunity to grow, improve my skills and create increasingly complete and personal solutions.
+`,
         Popup: `Click to get to know me better`,
         PopupRojects: `Click to see the projects`,
         PopupContacts: `Click to see contacts`,
@@ -503,15 +667,24 @@ const translations = {
         You'll also find a link to my LinkedIn profile if you'd like
          to learn more about my professional background. I usually reply within 24 hours
           and I'm always happy to discuss new ideas, projects, collaborations,
-           or career opportunities.`
+           or career opportunities.`,
+        seeProject: `see project`
     },
     esp: {
         home: `INIZIO`,
         navProject: `PROYECTOS`,
         navContacts: `CONTACTOS`,
-        mainBio: `Hola, soy Andres, nací en Cuba en 1999 y posteriormente crecí en Italia. Encuentro fascinante el mundo 
-    de la programación porque me permite dar forma concreta a mis pensamientos. A través de mi portafolio y mis proyectos, 
-    quiero compartir y dar vida a mis ideas.`,
+        service: `SERVISIOS`,
+        mainBio: `Hola, soy Andres. Nací en Cuba en 1999 y crecí en Italia.
+
+El mundo de la programación me parece fascinante porque me permite transformar pensamientos e ideas en proyectos concretos, creativos y accesibles para todos.
+
+Me gusta experimentar, aprender nuevas tecnologías y construir soluciones que sean sencillas, funcionales y agradables de utilizar. En cada proyecto intento poner el alma, dejando que mi estilo, mi creatividad y una parte de mi personalidad formen parte de lo que creo.
+
+A través de este portafolio quiero contar mi trayectoria, mostrar lo que he realizado y compartir la manera en la que transformo una idea inicial en algo real.
+
+Cada proyecto representa para mí un nuevo desafío y una oportunidad para crecer, mejorar mis habilidades y crear soluciones cada vez más completas y personales.
+`,
         Popup: `Clicame para conocerme mejor`,
         PopupRojects: `Clicame para ver los projectos`,
         PopupContacts: `Clicame para ver los contactos.`,
@@ -607,7 +780,8 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
           para enviar un correo electrónico desde tu dispositivo y un formulario de contacto para 
           escribirme directamente desde la web. También encontrarás un enlace a mi perfil de LinkedIn
            para conocer mejor mi trayectoria profesional. Normalmente respondo en un plazo máximo de 24 horas 
-           y siempre estoy disponible para hablar sobre nuevas ideas, proyectos, colaboraciones u oportunidades profesionales.`
+           y siempre estoy disponible para hablar sobre nuevas ideas, proyectos, colaboraciones u oportunidades profesionales.`,
+        seeProject: `ver projecto`
     }
 }
 
@@ -648,5 +822,56 @@ export const initLanguageListener = () => {
         bodyData.lang = language.value
         showTranslations();
     })
+}
+
+/* Funzione che controlla i click su mobile queste
+funzionalità sono esclusive mobile o tablet   */
+const boxContatc = document.querySelectorAll(".boxContatc");
+const bubbles = document.querySelectorAll(".bubble");
+
+export const isMobile = () => {
+    if (MQ.mdBg.matches) {
+
+        /*funzione che si occpua di apirire le card 
+        al click su contact  */
+        if (page.includes("contact")) {
+            boxContatc.forEach(boxC => {
+
+                boxC.addEventListener("click", () => {
+
+
+
+                    const description = boxC.closest(".boxContatc");
+
+
+                    if (description.classList.contains("is-open")) {
+                        description.classList.remove("is-open");
+                    } else {
+                        description.classList.add("is-open");
+                    }
+
+
+                    boxContatc.forEach(box => {
+                        if (description !== box) {
+                            box.classList.remove("is-open");
+                        }
+                    })
+                })
+
+
+            })
+        }
+        /* funzione che si occuppa di  aprire
+        una bolla per volta in project  */
+        if (page.includes("project")) {
+            bubbles.forEach(bu => {
+                bu.addEventListener("click", (e) => {
+                    const bubble = e.currentTarget;
+                    bubble.classList.toggle("hovered");
+                })
+            })
+        }
+
+    }
 }
 

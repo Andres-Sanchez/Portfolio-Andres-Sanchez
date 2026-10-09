@@ -10,27 +10,63 @@
         content="copyright&AndresSanchez copiare o usare questo materiale senza autorizzazione porta a una querela giuridica" />
     <title>Andres Sanchez</title>
 
+    <!-- Theme Color -->
+    <meta name="theme-color" content="rgba(153, 153, 153, 0.582)">
+
+    <!-- Social Preview (Open Graph & Twitter Cards) -->
+    <!--   <meta property="og:type" content="website">
+    <meta property="og:title" content="Interactive Event Flyer Template">
+    <meta property="og:description"
+        content="Modern responsive event flyer with music preview, animations and event information.">
+    <meta property="og:url" content="https://andressdev.com/">
+    <meta property="og:image" content="https://andressdev.com/img/social-preview.jpg">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="AndresDev">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Interactive Event Flyer Template">
+    <meta name="twitter:description"
+        content="Modern responsive event flyer with music preview, animations and event information.">
+    <meta name="twitter:image" content="https://andressdev.com/img/social-preview.jpg">
+ -->
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://andressdev.com/">
+
+
+    <!-- Google Search Console -->
+    <!--   <meta name="google-site-verification" content="0S0alk8cTR9IIpUY8EQyQexJy7p9qwHmj_klSqKJzrY" /> -->
+
+
     <!-- ICONE DELLA PAGINA -->
-    <link rel="shortcut icon" href="img/favicon-05.ico" />
-    <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
-    <link rel="manifest" href="img/site.webmanifest" />
+    <link rel="shortcut icon" href="img/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="img/favicon/site.webmanifest" />
 
     <!-- CDN FONT AWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
         integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- CDN FONT AWESOME END -->
+
+    <!-- My Css -->
     <link rel="stylesheet" href="css/animactions.css?v=1" />
-    <link rel="stylesheet" href="css/style.css?v=1.4" />
+    <link rel="stylesheet" href="css/style.css?v=1.5" />
 </head>
 
 <body data-theme="light" data-font="Indie" data-lang="it">
 
-    <img id="turtle-cursor" src="img/cursor-turtle.png" alt="cursor-turtle">
+
 
     <div class="app-container">
+        <div class="container-cursor-img">
+
+            <img id="turtle-cursor" src="img/turtle.svg" alt="cursor-turtle">
+
+        </div>
+
 
         <div class="container-inner">
             <div class="h1Container">
@@ -40,7 +76,7 @@
 
                 <nav class="navbar">
                     <ul class="navbar-inner">
-                        <li> <a href="#" title="HOME" target="_self"><span class="dot"></span></a></li>
+                        <li> <span class="dot"></span></li>
                         <li> <a href="projects.html" title="PROJECTS" target="_self"><span
                                     data-i18n-html="navProject">PROGETTI</span><i
                                     class="fa-solid fa-folder-open"></i></a>
@@ -50,6 +86,8 @@
                         </li>
                         <li><a href="faq.html" title="Frequently Asked Questions" target="_self">FAQ<i
                                     class="fa-solid fa-circle-question"></i></a></li>
+                        <li><a href="#" title="Service" target="_self"><span data-i18n-html="service">SERVIZI</span><img
+                                    src="img/servizi-afro.svg" alt="service"></a></li>
                     </ul>
                 </nav>
             </header>
@@ -58,12 +96,21 @@
 
 
                 <section class="bio-container">
-                    <p data-i18n-html="mainBio">Ciao, sono Andres, nato nel 1999 a Cuba e successivamente cresciuto in
-                        Italia. Trovo affascinante
-                        il
-                        mondo della programmazione perché mi permette di dare forma concreta ai miei pensieri.
-                        Attraverso il
-                        mio portfolio e i miei progetti, voglio condividere e dare vita alle mie idee.</p>
+                    <p data-i18n-html="mainBio">Ciao, sono Andres, sono nato nel 1999 a Cuba e sono cresciuto in Italia.
+
+                        Trovo affascinante il mondo della programmazione perché mi permette di trasformare pensieri e
+                        idee in progetti concreti, creativi e accessibili a tutti.
+
+                        Mi piace sperimentare, imparare nuove tecnologie e costruire soluzioni che siano semplici,
+                        funzionali e piacevoli da utilizzare. In ogni progetto cerco di metterci l’anima, lasciando
+                        emergere il mio stile, la mia creatività e una parte della mia personalità.
+
+                        Attraverso questo portfolio voglio raccontare il mio percorso, mostrare ciò che ho realizzato e
+                        condividere il modo in cui trasformo un’idea iniziale in qualcosa di reale.
+
+                        Ogni progetto rappresenta per me una nuova sfida e un’occasione per crescere, migliorare le mie
+                        competenze e realizzare soluzioni sempre più complete e personali.
+                    </p>
                 </section>
 
                 <div class="logo-box">

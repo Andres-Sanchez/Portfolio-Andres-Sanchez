@@ -11,11 +11,11 @@
     <title>Andres Sanchez Faq</title>
 
     <!-- ICONE DELLA PAGINA -->
-    <link rel="shortcut icon" href="img/favicon-05.ico" />
-    <link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
-    <link rel="manifest" href="img/site.webmanifest" />
+    <link rel="shortcut icon" href="img/favicon/favicon.ico" />
+    <link rel="icon" type="image/png" href="img/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="img/favicon/site.webmanifest" />
 
     <!-- CDN FONT AWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
@@ -28,9 +28,15 @@
 
 <body data-theme="light" data-font="Indie" data-lang="it">
 
-    <img id="turtle-cursor" src="img/cursor-turtle.png" alt="cursor-turtle">
+
 
     <div class="app-container">
+
+        <div class="container-cursor-img">
+            <img id="turtle-cursor" src="img/turtle.svg" alt="cursor-turtle">
+
+        </div>
+
 
         <div class="container-inner">
             <div class="h1Container">
@@ -55,8 +61,10 @@
                                     data-i18n-html="navContacts">CONTATTI</span><i class="fa-solid fa-envelope"></i></a>
                         </li>
 
-                        <li><a href="#" title="Frequently Asked Questions" target="_self"><span class="dot"></span></a>
+                        <li><span class="dot"></span></a>
                         </li>
+                        <li><a href="#" title="Service" target="_self"><span data-i18n-html="service">SERVIZI</span><img
+                                    src="img/servizi-afro.svg" alt="service"></a></li>
                     </ul>
                 </nav>
             </header>

@@ -1,7 +1,8 @@
 import {
-    moveColor, initLogoBox,
+    moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
     initTurtleLogo, initThemeListener, initFontListener,
-    initSelect, initLanguageListener, showTranslations
+    initSelect, initLanguageListener, showTranslations,
+    isMobile
 } from './core.js'
 
 
@@ -42,10 +43,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showTranslations();
     moveColor();
+    showCurosrTurtle();
+    addMovimentCursor();
+    renderCursor();
     initLogoBox();
     initTurtleLogo();
     initSelect();
-
+    isMobile();
     initThemeListener();
     initFontListener();
     initLanguageListener();
@@ -54,31 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* sezione Contatti*/
 
 
-const containerBoxContact = document.querySelector(".containerBoxContact");
-const boxContatc = document.querySelectorAll(".boxContatc");
-const contactsDescription = document.querySelectorAll(".contactsDescription");
 
 
-boxContatc.forEach(boxC => {
 
 
-    boxC.addEventListener("click", () => {
-        const description = boxC.closest(".boxContatc");
-
-
-        if (description.classList.contains("is-open")) {
-            description.classList.remove("is-open");
-        } else {
-            description.classList.add("is-open");
-        }
-
-
-        boxContatc.forEach(box => {
-            if (box !== description) {
-                box.classList.remove("is-open");
-            }
-        })
-    })
-
-
-})

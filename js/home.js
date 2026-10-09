@@ -1,6 +1,6 @@
 
 import {
-    moveColor, initLogoBox,
+    moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
     initTurtleLogo, initThemeListener, initFontListener,
     initSelect, initLanguageListener, showTranslations
 } from './core.js'
@@ -41,6 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showTranslations();
     moveColor();
+    showCurosrTurtle();
+    addMovimentCursor();
+    renderCursor();
     initLogoBox();
     initTurtleLogo();
     initSelect();

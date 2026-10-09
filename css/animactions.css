@@ -5,26 +5,32 @@
 @keyframes swim {
     0% {
         transform: translate(0);
+        pointer-events: none;
+    }
+
+    7% {
+        transform: translate(-20px, -150px) rotate(-30deg);
     }
 
     15% {
-        transform: translate(-20px, -220px) rotate(-60deg);
+        transform: translate(-80px, -350px) rotate(-90deg);
     }
 
     25% {
-        transform: translate(-150px, -150px) rotate(-160deg);
+        transform: translate(-220px, -280px) rotate(-160deg);
     }
 
     50% {
-        transform: translate(-180px, 150px) rotate(-180deg);
+        transform: translate(-190px, 150px) rotate(-180deg);
     }
 
     75% {
-        transform: translate(-90px, 230px) rotate(-280deg);
+        transform: translate(-80px, 350px) rotate(-280deg);
     }
 
     100% {
         transform: translate(0) rotate(-360deg);
+        pointer-events: none;
     }
 }
 
@@ -159,6 +165,97 @@ laterali */
 
 }
 
+@media screen and (width >=768px) {
+
+
+    @keyframes swim {
+        0% {
+            transform: translate(0);
+            pointer-events: none;
+        }
+
+        15% {
+            transform: translate(-120px, -440px) rotate(-60deg);
+        }
+
+        25% {
+            transform: translate(-440px, -350px) rotate(-180deg);
+        }
+
+        50% {
+            transform: translate(-400px, 350px) rotate(-190deg);
+        }
+
+        75% {
+            transform: translate(-180px, 330px) rotate(-320deg);
+        }
+
+        100% {
+            transform: translate(0) rotate(-360deg);
+            pointer-events: none;
+        }
+    }
+
+
+    @keyframes shadows {
+        0% {
+            box-shadow: 0px 0px 30px 200px var(--shadow-colors2);
+
+        }
+
+        5% {
+            box-shadow: 0px 0px 30px 400px var(--shadow-colors2);
+
+        }
+
+        15% {
+            box-shadow: 0px 0px 30px 550px var(--shadow-colors2);
+
+        }
+
+
+        30% {
+            box-shadow: 0px 0px 30px 650px var(--shadow-colors2);
+
+        }
+
+        45% {
+            box-shadow: 0px 0px 30px 750px var(--shadow-colors2);
+
+        }
+
+        60% {
+            box-shadow: 0px 0px 30px 850px var(--shadow-colors2);
+
+
+        }
+
+        75% {
+            box-shadow: 0px 0px 30px 950px var(--shadow-colors2);
+
+        }
+
+
+        85% {
+            box-shadow: 0px 0px 30px 1050px var(--shadow-colors2);
+
+        }
+
+        95% {
+            box-shadow: 0px 0px 30px 1150px var(--shadow-colors2);
+
+        }
+
+        100% {
+            box-shadow: 0px 0px 30px 1250px var(--shadow-colors2);
+
+
+        }
+
+    }
+}
+
+
 
 /* Movimento bolle  */
 @keyframes bubbleTopLeft {
@@ -195,7 +292,7 @@ laterali */
     }
 
     50% {
-        transform: translate(-23vw, 28vh);
+        transform: translate(-18vw, 30vh);
     }
 
     100% {
@@ -209,7 +306,7 @@ laterali */
     }
 
     50% {
-        transform: translate(-23vw, -28vh);
+        transform: translate(-14vw, -28vh);
     }
 
     100% {
@@ -281,4 +378,154 @@ laterali */
 
         transform: translate(0, 0) scale(1);
     }
+}
+
+/* desk */
+@media screen and (width >=1280px) {
+
+
+    @keyframes swim {
+        0% {
+            transform: translate(0);
+            pointer-events: none;
+        }
+
+        15% {
+            transform: translate(-120px, -440px) rotate(-60deg);
+        }
+
+        25% {
+            transform: translate(-640px, -350px) rotate(-180deg);
+        }
+
+        50% {
+            transform: translate(-600px, 250px) rotate(-190deg);
+        }
+
+        75% {
+            transform: translate(-180px, 300px) rotate(-320deg);
+        }
+
+        100% {
+            transform: translate(0) rotate(-360deg);
+            pointer-events: none;
+        }
+    }
+
+
+    @keyframes shadows {
+        0% {
+            box-shadow: 0px 0px 30px 150px var(--shadow-colors2);
+
+        }
+
+        5% {
+            box-shadow: 0px 0px 30px 250px var(--shadow-colors2);
+
+        }
+
+        15% {
+            box-shadow: 0px 0px 30px 350px var(--shadow-colors2);
+
+        }
+
+
+        30% {
+            box-shadow: 0px 0px 30px 450px var(--shadow-colors2);
+
+        }
+
+        45% {
+            box-shadow: 0px 0px 30px 550px var(--shadow-colors2);
+
+        }
+
+        60% {
+            box-shadow: 0px 0px 30px 650px var(--shadow-colors2);
+
+
+        }
+
+        75% {
+            box-shadow: 0px 0px 30px 750px var(--shadow-colors2);
+
+        }
+
+
+        85% {
+            box-shadow: 0px 0px 30px 950px var(--shadow-colors2);
+
+        }
+
+        95% {
+            box-shadow: 0px 0px 30px 1250px var(--shadow-colors2);
+
+        }
+
+        100% {
+            box-shadow: 0px 0px 30px 1480px var(--shadow-colors2);
+
+
+        }
+
+    }
+
+
+    /* Movimento bolle  */
+    @keyframes bubbleTopLeft {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(50vw, 40vh);
+        }
+
+        100% {
+            transform: translate(0, 0);
+        }
+    }
+
+    @keyframes bubbleBottomLeft {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(60vw, -15vh);
+        }
+
+        100% {
+            transform: translate(0, 0);
+        }
+    }
+
+    @keyframes bubbleTopRight {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(-50vw, 30vh);
+        }
+
+        100% {
+            transform: translate(0, 0);
+        }
+    }
+
+    @keyframes bubbleBottomRight {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(-58vw, -60vh);
+        }
+
+        100% {
+            transform: translate(0, 0);
+        }
+    }
+
 }

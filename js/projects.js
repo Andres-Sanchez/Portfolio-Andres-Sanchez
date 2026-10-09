@@ -1,7 +1,7 @@
 import {
-    moveColor, initLogoBox,
+    moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
     initTurtleLogo, initThemeListener, initFontListener,
-    initSelect, initLanguageListener, showTranslations
+    initSelect, initLanguageListener, showTranslations, isMobile, MQ
 } from './core.js'
 
 
@@ -36,69 +36,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showTranslations();
     moveColor();
+    showCurosrTurtle();
+    addMovimentCursor();
+    renderCursor();
     initLogoBox();
     initTurtleLogo();
     initSelect();
-
+    isMobile();
     initThemeListener();
     initFontListener();
     initLanguageListener();
-    touchBubble();
+
 
 });
 
 
 /* prova  */
 
-/* const projectProva = document.querySelector(".projectProva");
-const cricleMouse = document.querySelector(".cricle-mouse");
-const main = document.querySelector(".main")
-const appContainer = document.querySelector(".app-container");
-const containerInner = document.querySelector(".container-inner"); */
-/* const espanzione = Math.floor(Math.random() * 100);
-console.log(espanzione); */
 
 
-/* Prova cerchio che segue il mouse pj 1 prova da tenere solo per il desktop?  */
-
-/* let isOk = true;
-let shadow = 0;
-const shadowColor = ["rgb(176,176,176)", "rgb(144,144,144)", "rgb(88,88,88)", "rgb(48,48,48)"];
-
-const movimento = (e) => {
-
-    const mouseX = e.clientX;
-    const mouseY = e.clientY;
-
-    const shadowRandom = Math.floor(Math.random() * shadowColor.length);
-
-    cricleMouse.style.setProperty("--mx", `${mouseX}px`);
-    cricleMouse.style.setProperty("--my", `${mouseY}px`);
-
-    cricleMouse.style.setProperty("--mx-circle", `${shadow}px`);
-
-    if (isOk) {
-        shadow++;
-        if (shadow > 200) {
-            cricleMouse.style.setProperty("--text-color", shadowColor[shadowRandom]);
-            isOk = false;
-            return;
-        }
-    } else {
-        shadow--;
-        if (shadow <= 0) {
-            cricleMouse.style.setProperty("--text-color", shadowColor[shadowRandom]);
-            isOk = true;
-            return
-        }
-    }
-
-}
-
-main.addEventListener("mousemove", movimento); 
-
-
-/* Prova cerchio che segue il mouse END */
 
 
 /* bg-dinamico */
@@ -150,13 +106,19 @@ oppositeInner.addEventListener("animationiteration", () => {
         conta--;
         return;
     }
+
 })
 
 
 /* Creare una funzione Range per top e bottom delle waves il range va da 20 a  massimo 100 e poi 
 torna fino a dov'era per ripetere il ciclo   */
 
+/* Questa funzione rimane commentata xk penso 
+che dia dei problemi alla visualizazione del render
+un moviemnto alto basso , può creare problemi almeno su
+desktop in caso la tenessi rimane solo per mobile */
 
+/* 
 let isReady = true;
 let range = 1;
 let rangeop = 90;
@@ -194,7 +156,7 @@ const verticalMove = () => {
 setInterval(() => {
     verticalMove();
 }, 500)
-
+ */
 
 /* bg  END */
 
@@ -232,14 +194,39 @@ const animateBg = (timestamp) => {
 
         count += speed * (deltaTime / 1000);
 
-        if (count > 950) {
-            isReadi = false;
-            count = 0;
+        if (MQ.sm.matches) {
+            if (count > 950) {
+                isReadi = false;
+                count = 0;
 
+            }
+        } if (MQ.md.matches) {
+            if (count > 1650) {
+                isReadi = false;
+                count = 0;
+
+            }
+        } if (MQ.lg.matches) {
+            if (count > 2050) {
+                isReadi = false;
+                count = 0;
+
+            }
         }
+
     } else {
-        countX = 500;
-        countY = 600;
+        if (MQ.sm.matches) {
+            countX = 500;
+            countY = 600;
+        }
+        if (MQ.md.matches) {
+            countX = 700;
+            countY = 900;
+        }
+        if (MQ.lg.matches) {
+            countX = 1200;
+            countY = 580;
+        }
         bgMoviment.style.setProperty("--mx", `${countX}px`);
         bgMoviment.style.setProperty("--my", `${countY}px`);
 
@@ -247,11 +234,28 @@ const animateBg = (timestamp) => {
         bgMoviment.style.setProperty("--color-bg2", "rgba(182, 182, 182, 1)");
 
         count += speed * (deltaTime / 1000);
-        if (count > 950) {
-            isReadi = true;
-            count = 0;
 
+        if (MQ.sm.matches) {
+            if (count > 950) {
+                isReadi = true;
+                count = 0;
+
+            }
         }
+        if (MQ.md.matches) {
+            if (count > 1650) {
+                isReadi = true;
+                count = 0;
+
+            }
+        } if (MQ.lg.matches) {
+            if (count > 2050) {
+                isReadi = true;
+                count = 0;
+
+            }
+        }
+
     }
 
     requestAnimationFrame(animateBg);
@@ -377,23 +381,3 @@ window.addEventListener("projectsOpened", () => {
 
 /* collisione bolle End*/
 
-/* click sulla bolla  a mobile e tablet*/
-const MQ = {
-    sm: matchMedia('(max-width:528px)'),
-    md: matchMedia('(max-width:768px)'),
-    lg: matchMedia('(max-width:1280px)')
-}
-
-const touchBubble = () => {
-    if (MQ.md.matches) {
-        bubbles.forEach(bu => {
-            bu.addEventListener("click", (e) => {
-                const bubble = e.currentTarget;
-                bubble.classList.toggle("hovered");
-
-            })
-        })
-    }
-}
-
-/* prova n 5  END*/
