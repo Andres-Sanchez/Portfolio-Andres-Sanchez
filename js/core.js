@@ -17,9 +17,9 @@ const containerCursor = document.querySelector(".container-cursor-img")
 
 export const MQ = {
     sm: matchMedia('(max-width:528px)'),
-    mdBg: matchMedia('(max-width:768px)'),
+    mdBg: matchMedia('(max-width:1022px)'),
     md: matchMedia('(max-width:1023px)'),
-    lg: matchMedia('(min-width:1280px)')
+    lg: matchMedia('(min-width:1023px)')
 }
 /* 
 const changeTitle = ()=>{
@@ -276,6 +276,7 @@ const menuContatcs = document.querySelector(".menuContatcs");
 const main = document.querySelector(".main")
 let isCheckingCollision = false;
 const page = window.location.pathname;
+
 export const initTurtleLogo = () => {
 
     if (!turtleLog) return;
@@ -284,6 +285,7 @@ export const initTurtleLogo = () => {
     const pageTitle = document.title;
 
     turtleLog.addEventListener("click", () => {
+
         containerInner.classList.toggle("visibility");
         main.classList.toggle("maindvh");
 

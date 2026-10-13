@@ -1773,7 +1773,7 @@ movimento il before non segue l'animazione dello scontro */
 
 /* Media Desktop */
 
-@media screen and (width >=1280px) {
+@media screen and (width >=1023px) {
 
     /* Typography*/
 
@@ -1911,7 +1911,7 @@ movimento il before non segue l'animazione dello scontro */
 
     /* mod qui */
     .bio-container p {
-        width: 900px;
+        width: 750px;
         line-height: var(--line-height-lg);
         margin-left: var(--space-xs);
         padding: var(--space-md);
@@ -2339,6 +2339,10 @@ andra nella at rule
         transition: none !important;
         scroll-behavior: auto !important;
 
+    }
+
+    .main.maindvh .container-bubbles {
+        opacity: 1;
     }
 
 }

@@ -10,3 +10,5 @@ anche un metodo non per forza una funzione
 fare il preloader
 
 
+
+
