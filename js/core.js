@@ -32,51 +32,6 @@ const changeTitle = ()=>{
 
 
 
-
-
-
-/* Prova cerchio che segue il mouse pj 1 prova da tenere solo per il desktop?  */
-
-/* logica al clicl sul contenitore aggiungo una classe sia al contenitore
-che al logo che segue il mouse cosi so che si sta muovendo,
-quando riclico sul contenitore e ha la classe presente allora il logo 
-torna alla sua posizione  */
-
-/* 
-export const addMovimentCursor = () => {
-    containerCursor.addEventListener("click", () => {
-        containerCursor.classList.toggle("cursor-move");
-    })
-}
-
-
-
-const movimento = (e) => {
-
-
-
-    if (MQ.lg.matches) {
-        const mouseX = e.clientX;
-        const mouseY = e.clientY;
-
-
-        if (containerCursor.classList.contains("cursor-move")) {
-            turtleCursor.style.setProperty("--mx-cursor", `${mouseX}px`);
-            turtleCursor.style.setProperty("--my-cursor", `${mouseY}px`);
-        }
-
-    }
-
-
-
-}
-
-export const followMouse = () => {
-    containerInner.addEventListener("mousemove", movimento);
-}
-
- */
-
 export const showCurosrTurtle = () => {
     if (MQ.lg.matches) {
         containerCursor.style.display = "inline-block";
@@ -261,8 +216,19 @@ della navigazione del logo */
 
 export const initLogoBox = () => {
 
-    logoBox.addEventListener("animationend", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
         popup.classList.add("message-visible");
+
+
+        setTimeout(() => {
+            popup.classList.remove("message-visible");
+        }, 4000);
+    }
+
+    logoBox.addEventListener("animationend", (e) => {
+        if (e.target === logoBox && e.animationName === "swim") {
+            popup.classList.add("message-visible");
+        }
     })
 
 }
@@ -272,6 +238,7 @@ export const initLogoBox = () => {
 /* Funzione che gestisce la sparizione della nav 
 per fare spazio ad un altro contenuto */
 
+const turtleButton = document.getElementById("turtle-button");
 const menuContatcs = document.querySelector(".menuContatcs");
 const main = document.querySelector(".main")
 let isCheckingCollision = false;
@@ -279,12 +246,12 @@ const page = window.location.pathname;
 
 export const initTurtleLogo = () => {
 
-    if (!turtleLog) return;
+    if (!turtleButton) return;
 
 
     const pageTitle = document.title;
 
-    turtleLog.addEventListener("click", () => {
+    turtleButton.addEventListener("click", () => {
 
         containerInner.classList.toggle("visibility");
         main.classList.toggle("maindvh");
@@ -473,6 +440,7 @@ Ogni progetto rappresenta per me una nuova sfida e un’occasione per crescere, 
         senderErr: `Email non valida`,
         objLabel: `Oggetto`,
         objErr: `Senza un Oggetto il messagio può finire nelle spam`,
+        bodyError: `Scrivi un messaggio`,
         btnForm: `Invia`,
         sendConfirm: `Messaggio inviato Correttamente`,
         btnBack: `Torna alla Home`,
@@ -612,6 +580,7 @@ Every project represents a new challenge and an opportunity to grow, improve my 
         senderErr: `Invalid email`,
         objLabel: `Object`,
         objErr: `Without a subject line, the message may end up in the spam folder`,
+        bodyError: `Write a message`,
         btnForm: `Send`,
         sendConfirm: `Message sent successfully`,
         btnBack: `Back to Home`,
@@ -713,6 +682,7 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         senderErr: `Correo electrónico no válido`,
         objLabel: `Objeto`,
         objErr: `Sin asunto, el mensaje podría acabar en los zona spam`,
+        bodyError: `Escribe un mensaje`,
         btnForm: `Envia`,
         sendConfirm: `Mensaje enviado correctamente`,
         btnBack: `Vuelve al Inicio`,
@@ -804,6 +774,17 @@ export const showTranslations = () => {
 
     const lang = bodyData.lang;
 
+    /* uso un oggetto perché le lingue sul body
+    sono state salvate come it eng esp e non coinciderebbero
+    e html lang richiede en no eng exp */
+    const htmlLanguages = {
+        it: "it",
+        eng: "en",
+        esp: "es"
+    };
+
+    document.documentElement.lang = htmlLanguages[lang];
+
     dataTranslations.forEach(ts => {
 
         const key = ts.dataset.i18nHtml;
@@ -825,7 +806,7 @@ export const initLanguageListener = () => {
         showTranslations();
     })
 }
-
+console.log(document);
 /* Funzione che controlla i click su mobile queste
 funzionalità sono esclusive mobile o tablet   */
 const boxContatc = document.querySelectorAll(".boxContatc");

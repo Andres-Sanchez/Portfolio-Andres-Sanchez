@@ -548,6 +548,24 @@ img[alt="service"] {
     animation-fill-mode: forwards;
 }
 
+#turtle-button {
+    border: none;
+    color: transparent;
+    overflow: hidden;
+    cursor: var(--cursor-dot-black);
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+#turtle-button:focus-visible {
+    outline: 1px solid var(--text-color);
+    outline-offset: -25px;
+}
+
 #turtle-log {
     color: var(--text-color);
     width: 120px;
@@ -560,7 +578,7 @@ img[alt="service"] {
     transform-origin: bottom right;
     transform-box: fill-box;
     animation-duration: 0.8s;
-    animation-iteration-count: 6;
+    animation-iteration-count: 8;
     animation-timing-function: linear;
 }
 
@@ -569,7 +587,7 @@ img[alt="service"] {
     transform-origin: bottom left;
     transform-box: fill-box;
     animation-duration: 0.8s;
-    animation-iteration-count: 6;
+    animation-iteration-count: 8;
     animation-timing-function: linear;
 }
 
@@ -579,7 +597,7 @@ img[alt="service"] {
     transform-origin: bottom;
     transform-box: fill-box;
     animation-duration: 0.8s;
-    animation-iteration-count: 6;
+    animation-iteration-count: 8;
     animation-timing-function: linear;
 }
 
@@ -783,6 +801,10 @@ body[data-theme="dark"] #language {
 }
 
 .btnContact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     font-family: var(--f-family);
     width: var(--btn-sm-w);
     height: var(--btn-sm-h);
@@ -794,12 +816,7 @@ body[data-theme="dark"] #language {
 }
 
 
-.btnContact a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
+
 
 /* Send Email Section */
 
@@ -839,7 +856,8 @@ fieldset input:not(:nth-of-type(4)) {
 
 .outputSender,
 .outputObj,
-.outputSend {
+.outputSend,
+.outputBody {
     display: none;
     max-width: 230px;
     border-radius: var(--btn-border-xs);
@@ -1603,14 +1621,12 @@ movimento il before non segue l'animazione dello scontro */
 
 
     .btnContact {
+        font-size: var(--fs-xl);
         width: var(--btn-xl-w);
         height: var(--btn-lg-h);
         margin: var(--space-sm);
     }
 
-    .btnContact a {
-        font-size: var(--fs-xl);
-    }
 
 
     /* Send Email Section */

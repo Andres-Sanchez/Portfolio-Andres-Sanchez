@@ -110,55 +110,7 @@ oppositeInner.addEventListener("animationiteration", () => {
 })
 
 
-/* Creare una funzione Range per top e bottom delle waves il range va da 20 a  massimo 100 e poi 
-torna fino a dov'era per ripetere il ciclo   */
 
-/* Questa funzione rimane commentata xk penso 
-che dia dei problemi alla visualizazione del render
-un moviemnto alto basso , può creare problemi almeno su
-desktop in caso la tenessi rimane solo per mobile */
-
-/* 
-let isReady = true;
-let range = 1;
-let rangeop = 90;
-
-const verticalMove = () => {
-
-    if (isReady) {
-        range++;
-        rangeop--;
-        firstWave.style.setProperty("--move-tY", `${range}vh`);
-        oppositeWave.style.setProperty("--move-topY", `${rangeop}vh`);
-
-
-
-        if (range > 100 && rangeop < 1) {
-            isReady = false;
-            return;
-        }
-    } else {
-        range--;
-        rangeop++;
-        firstWave.style.setProperty("--move-tY", `${range}vh`);
-        oppositeWave.style.setProperty("--move-topY", `${rangeop}vh`);
-
-        if (range < 1 && rangeop > 100) {
-            isReady = true;
-
-            return;
-        }
-    }
-
-}
-
-
-setInterval(() => {
-    verticalMove();
-}, 500)
- */
-
-/* bg  END */
 
 /* onde doppie come bg  */
 
@@ -173,6 +125,11 @@ const speed = 150;
 
 
 const animateBg = (timestamp) => {
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        lastTime = 0;
+        return;
+    }
 
     bgMoviment.style.setProperty("--size", `${count}px`);
 
@@ -200,13 +157,14 @@ const animateBg = (timestamp) => {
                 count = 0;
 
             }
-        } if (MQ.md.matches) {
+        } else if (MQ.md.matches) {
             if (count > 1650) {
                 isReadi = false;
                 count = 0;
 
             }
-        } if (MQ.lg.matches) {
+        } else {
+
             if (count > 2050) {
                 isReadi = false;
                 count = 0;
@@ -214,16 +172,15 @@ const animateBg = (timestamp) => {
             }
         }
 
+
     } else {
         if (MQ.sm.matches) {
             countX = 500;
             countY = 600;
-        }
-        if (MQ.md.matches) {
+        } else if (MQ.md.matches) {
             countX = 700;
             countY = 900;
-        }
-        if (MQ.lg.matches) {
+        } else {
             countX = 1200;
             countY = 580;
         }
@@ -242,13 +199,13 @@ const animateBg = (timestamp) => {
 
             }
         }
-        if (MQ.md.matches) {
+        else if (MQ.md.matches) {
             if (count > 1650) {
                 isReadi = true;
                 count = 0;
 
             }
-        } if (MQ.lg.matches) {
+        } else {
             if (count > 2050) {
                 isReadi = true;
                 count = 0;
@@ -363,15 +320,25 @@ bubbles.forEach((b => {
         }
     })
 }))
-
+const main = document.querySelector(".main")
 
 const checkCollision = () => {
-    whereBubbles();
+    /* fermo il loop quando la sezione è chiusa */
+    if (!main.classList.contains("maindvh")) {
+        isCheckingCollision = false;
+        return;
+    }
 
+    whereBubbles();
     requestAnimationFrame(checkCollision);
 };
 
 window.addEventListener("projectsOpened", () => {
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
     if (!isCheckingCollision) {
         isCheckingCollision = true;
         requestAnimationFrame(checkCollision);

@@ -12,8 +12,7 @@ senza anche con value e lang non può stampare ,
 document.addEventListener("DOMContentLoaded", () => {
 
     const bodyData = document.body.dataset;
-    const imgTheme = document.querySelector(".btn-theme > img");
-    const language = document.getElementById("language");
+
 
     const saveLightMode = JSON.parse(localStorage.getItem("lightMode"));
     const saveDarkMode = JSON.parse(localStorage.getItem("darkMode"));
@@ -51,12 +50,19 @@ const choseFile = document.getElementById("chose-file");
 const fileVisible = document.querySelector(".fileVisible");
 
 const bodyMessage = document.getElementById("bodyMessage");
+const outputBody = document.querySelector(".outputBody");
 const outputSend = document.querySelector(".outputSend");
-const btnReset = document.querySelector(".btn-reset");
 
-btnReset.addEventListener("click", () => {
-    form.reset();
-})
+
+form.addEventListener("reset", () => {
+    fileVisible.textContent = "";
+
+    outputSender.classList.remove("visibleMessage-err");
+    outputObj.classList.remove("visibleMessage-err");
+    outputSend.classList.remove("visibleMessage-success");
+    outputBody.classList.remove("visibleMessage-err");
+});
+
 
 choseFile.addEventListener("input", () => {
 
@@ -94,10 +100,12 @@ const okForm = () => {
 
         let confirmEmail = false;
         let confirmObj = false;
+        let confirmBody = false;
         addressee.value = "hello@andressdev.com";
         const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         const inputEmail = sender.value.trim();
-        const inputObj = object.value;
+        const inputObj = object.value.trim();
+        const inputBody = bodyMessage.value.trim();
 
         if (inputEmail === "" || !okEmail.test(inputEmail)) {
             outputSender.classList.add("visibleMessage-err");
@@ -112,7 +120,14 @@ const okForm = () => {
             outputObj.classList.remove("visibleMessage-err");
             confirmObj = true;
         }
-        return confirmEmail && confirmObj;
+
+        if (inputBody === "") {
+            outputBody.classList.add("visibleMessage-err");
+        } else {
+            outputBody.classList.remove("visibleMessage-err");
+            confirmBody = true;
+        }
+        return confirmEmail && confirmObj && confirmBody;
 
     } catch (err) {
         console.log(err.stack)
