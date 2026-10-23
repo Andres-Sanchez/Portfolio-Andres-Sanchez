@@ -11,4 +11,6 @@ fare il preloader
 
 decidere il logo finale per tutte le pagine 
 
+Adattare le ripetizioni di swim-top/right ecc alla @media 
+
 

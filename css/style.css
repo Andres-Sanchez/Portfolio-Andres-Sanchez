@@ -809,12 +809,16 @@ body[data-theme="dark"] #language {
     width: var(--btn-sm-w);
     height: var(--btn-sm-h);
     border-radius: var(--btn-border-md);
-    outline: none;
+
     border: 1px solid var(--text-color);
     background-color: transparent;
 
 }
 
+.btnContact:focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 3px;
+}
 
 
 
@@ -2046,7 +2050,8 @@ movimento il before non segue l'animazione dello scontro */
 
 
     /* mod qui */
-    .boxContatc:hover::before {
+    .boxContatc:hover::before,
+    .boxContatc:focus-within::before {
         content: "";
         position: absolute;
         bottom: 0;
@@ -2074,7 +2079,8 @@ movimento il before non segue l'animazione dello scontro */
     }
 
     /* mod qui */
-    .boxContatc:hover {
+    .boxContatc:hover,
+    .boxContatc:focus-within {
         width: 370px;
         height: 300px;
         display: flex;
@@ -2087,7 +2093,8 @@ movimento il before non segue l'animazione dello scontro */
     }
 
     /* mod qui */
-    .boxContatc:hover .contactsDescription {
+    .boxContatc:hover .contactsDescription,
+    .boxContatc:focus-within .contactsDescription {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -2097,7 +2104,8 @@ movimento il before non segue l'animazione dello scontro */
     }
 
     /* mod qui */
-    .boxContatc:hover .contactsDescription p {
+    .boxContatc:hover .contactsDescription p,
+    .boxContatc:focus-within .contactsDescription p {
         font-size: var(--fs-xl);
 
     }

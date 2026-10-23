@@ -440,6 +440,7 @@ Ogni progetto rappresenta per me una nuova sfida e un’occasione per crescere, 
         senderErr: `Email non valida`,
         objLabel: `Oggetto`,
         objErr: `Senza un Oggetto il messagio può finire nelle spam`,
+        bodyLabel: "Messaggio",
         bodyError: `Scrivi un messaggio`,
         btnForm: `Invia`,
         sendConfirm: `Messaggio inviato Correttamente`,
@@ -580,6 +581,7 @@ Every project represents a new challenge and an opportunity to grow, improve my 
         senderErr: `Invalid email`,
         objLabel: `Object`,
         objErr: `Without a subject line, the message may end up in the spam folder`,
+        bodyLabel: "Message",
         bodyError: `Write a message`,
         btnForm: `Send`,
         sendConfirm: `Message sent successfully`,
@@ -682,6 +684,7 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         senderErr: `Correo electrónico no válido`,
         objLabel: `Objeto`,
         objErr: `Sin asunto, el mensaje podría acabar en los zona spam`,
+        bodyLabel: "Mensaje",
         bodyError: `Escribe un mensaje`,
         btnForm: `Envia`,
         sendConfirm: `Mensaje enviado correctamente`,
@@ -829,6 +832,10 @@ export const isMobile = () => {
 
                     if (description.classList.contains("is-open")) {
                         description.classList.remove("is-open");
+
+                        if (description.contains(document.activeElement)) {
+                            document.activeElement.blur();
+                        }
                     } else {
                         description.classList.add("is-open");
                     }
@@ -840,6 +847,22 @@ export const isMobile = () => {
                         }
                     })
                 })
+
+                /* Tab per selezionare la card e Invio o Spazio per aprirla e richiuderla */
+
+
+
+                boxC.addEventListener("keydown", (e) => {
+                    if (e.target !== boxC || e.repeat) return;
+                    /* e.target !== boxC: lascia funzionare normalmente Invio sui link interni.
+                     e.repeat: evita aperture e chiusure ripetute tenendo premuto il tasto. */
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        boxC.click();
+                        /* preventDefault(): impedisce soprattutto che Spazio faccia scorrere la pagina.
+            boxC.click(): esegue la tua logica già esistente, che alterna .is-open e chiude le altre card. */
+                    }
+                });
 
 
             })
