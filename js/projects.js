@@ -4,7 +4,7 @@ import {
     initSelect, initLanguageListener, showTranslations, isMobile, MQ
 } from './core.js'
 
-
+/* Ripristina tema, font e lingua salvati e inizializza le interazioni della pagina. */
 document.addEventListener("DOMContentLoaded", () => {
 
     const bodyData = document.body.dataset;
@@ -137,7 +137,12 @@ const animateBg = (timestamp) => {
         lastTime = timestamp;
     }
 
-    const deltaTime = timestamp - lastTime;
+    // Limita il tempo calcolato per evitare salti dopo una pausa. su un altra pagina
+    //Math.min() prende il valore più piccolo se sono passati 10 secondi usa al massimo 50 millisecondi.
+    /* Passano 16 ms → usa 16.
+Passano 40 ms → usa 40.
+Passano 5.000 ms, perché eri su un’altra scheda → usa solo 50. */
+    const deltaTime = Math.min(timestamp - lastTime, 50);
     lastTime = timestamp;
 
     if (isReadi) {
@@ -347,4 +352,5 @@ window.addEventListener("projectsOpened", () => {
 });
 
 /* collisione bolle End*/
+sessionStorage.setItem("preloaderSeen", "true");
 

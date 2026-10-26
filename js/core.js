@@ -1,7 +1,7 @@
 
 
 const appContainer = document.querySelector(".app-container");
-const turtleLog = document.getElementById("turtle-log");
+
 const containerInner = document.querySelector(".container-inner");
 const popup = document.getElementById("popup-message");
 const logoBox = document.querySelector(".logo-box");
@@ -11,14 +11,14 @@ const imgTheme = document.querySelector(".btn-theme > img");
 const dataTranslations = document.querySelectorAll("[data-i18n-html]");
 const settingsPanel = document.querySelector(".settings-panel");
 const language = document.getElementById("language");
-const h1 = document.querySelector("h1");
+
 const turtleCursor = document.getElementById("turtle-cursor");
 const containerCursor = document.querySelector(".container-cursor-img")
 
+
 export const MQ = {
     sm: matchMedia('(max-width:528px)'),
-    mdBg: matchMedia('(max-width:1022px)'),
-    md: matchMedia('(max-width:1023px)'),
+    md: matchMedia('(max-width:1022px)'),
     lg: matchMedia('(min-width:1023px)')
 }
 /* 
@@ -50,7 +50,7 @@ let mouseY = 0;
 let turtleX = 0;
 let turtleY = 0;
 let currentAngle = 0;
-
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const speed = 0.1; // Fluidità dello spostamento vale un 10% 
 const rotationSpeed = 0.15; // Fluidità della rotazione
 
@@ -60,7 +60,8 @@ window.addEventListener('mousemove', (e) => {
 });
 
 export const renderCursor = () => {
-    if (containerCursor.classList.contains("cursor-move")) {
+    if (containerCursor.classList.contains("cursor-move") &&
+        !reducedMotion.matches) {
         // 1. Calcola lo spostamento fluido (Lerp)
         /* troviamo quanto manca alla tartaruga per raggiungere il mouse:
         la tartaruga si avvicina progressivamnete al mouse */
@@ -177,10 +178,12 @@ const bodyData = document.body.dataset;
 /* Funzione che fa muovere il colore 
 chiamta al avvio della pagina */
 export const moveColor = () => {
-    const height = appContainer.offsetHeight;
-    const width = appContainer.offsetWidth;
+
 
     setInterval(() => {
+        const height = appContainer.offsetHeight;
+        const width = appContainer.offsetWidth;
+
         const moveGradientX = Math.round(Math.random() * width);
         const moveGradientY = Math.round(Math.random() * height);
         appContainer.style.setProperty("--mouveX", moveGradientX + "px");
@@ -241,7 +244,7 @@ per fare spazio ad un altro contenuto */
 const turtleButton = document.getElementById("turtle-button");
 const menuContatcs = document.querySelector(".menuContatcs");
 const main = document.querySelector(".main")
-let isCheckingCollision = false;
+
 const page = window.location.pathname;
 
 export const initTurtleLogo = () => {
@@ -249,7 +252,6 @@ export const initTurtleLogo = () => {
     if (!turtleButton) return;
 
 
-    const pageTitle = document.title;
 
     turtleButton.addEventListener("click", () => {
 
@@ -432,6 +434,8 @@ Ogni progetto rappresenta per me una nuova sfida e un’occasione per crescere, 
                                             obbi e i miei interessi o semplicemnte il mio aspetto
                                             puoi visitare il mio profilo instagram.`,
         btnLang: `IT`,
+        changeTheme: "Cambia tema",
+        selectLanguage: "Seleziona lingua",
         valueIt: `Italiano`,
         valueEng: `Inglese`,
         valueEsp: `Spagnolo`,
@@ -573,6 +577,8 @@ Every project represents a new challenge and an opportunity to grow, improve my 
         contactsDescriptionInstagram: `If you're interested in the kind of person I am, my hobbies and interests, or 
         simply what I look like, you can visit my Instagram profile.`,
         btnLang: `EN`,
+        changeTheme: "Change theme",
+        selectLanguage: "Select language",
         valueIt: `Italian`,
         valueEng: `English`,
         valueEsp: `Spanish`,
@@ -676,6 +682,8 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         contactsDescriptionInstagram: `Si te interesa saber qué clase de persona soy, conocer mis aficiones e intereses o simplemente ver cómo soy físicamente,
          puedes visitar mi perfil de Instagram.`,
         btnLang: `ES`,
+        changeTheme: "Cambiar tema",
+        selectLanguage: "Seleccionar idioma",
         valueIt: `Italiano`,
         valueEng: `Ingles`,
         valueEsp: `Español`,
@@ -800,6 +808,11 @@ export const showTranslations = () => {
     })
 
 
+    document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+        const key = element.dataset.i18nAria;
+        element.setAttribute("aria-label", translations[lang][key]);
+    });
+
     saveAll();
 }
 
@@ -816,7 +829,7 @@ const boxContatc = document.querySelectorAll(".boxContatc");
 const bubbles = document.querySelectorAll(".bubble");
 
 export const isMobile = () => {
-    if (MQ.mdBg.matches) {
+    if (MQ.md.matches) {
 
         /*funzione che si occpua di apirire le card 
         al click su contact  */
@@ -833,9 +846,6 @@ export const isMobile = () => {
                     if (description.classList.contains("is-open")) {
                         description.classList.remove("is-open");
 
-                        if (description.contains(document.activeElement)) {
-                            document.activeElement.blur();
-                        }
                     } else {
                         description.classList.add("is-open");
                     }
@@ -875,9 +885,21 @@ export const isMobile = () => {
                     const bubble = e.currentTarget;
                     bubble.classList.toggle("hovered");
                 })
+
+                bu.addEventListener("keydown", (e) => {
+                    if (e.target !== bu || e.repeat) return;
+
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        bu.click();
+                    }
+                });
             })
         }
 
     }
 }
 
+MQ.md.addEventListener("change", () => {
+    window.location.reload();
+});

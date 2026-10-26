@@ -5,11 +5,7 @@ import {
     initSelect, initLanguageListener, showTranslations
 } from './core.js'
 
-
-/* Funzione Generale contiene i salvataggi chiama 
-la funzione di traduzione(showTranslations)
-senza anche con value e lang non può stampare ,
- qui si chiama anche la funzione di moviemnto dei colori  */
+/* Ripristina tema, font e lingua salvati e inizializza le interazioni della pagina. */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -54,6 +50,67 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+const wrapperSquare = document.querySelector(".wrapper-square");
+const sqaureRotate = document.querySelector(".sqaure-rotate");
+const html = document.documentElement;
+
+if (html.classList.contains("preloading")) {
 
 
+
+    let pageReady = document.readyState === "complete";
+    let animationReady = false;
+    let closing = false;
+
+    const containerInner = document.querySelector(".container-inner");
+    containerInner.classList.add("is-ready");
+
+    const finishPreloader = () => {
+        wrapperSquare.style.display = "none";
+        html.classList.remove("preloading");
+
+        containerInner.classList.add("is-visible");
+
+        sessionStorage.setItem("preloaderSeen", "true");
+    };
+
+    const closeAnimation = () => {
+        if (!pageReady || !animationReady || closing) return;
+
+        closing = true;
+
+        wrapperSquare.addEventListener("transitionend", (e) => {
+            if (
+                e.target !== wrapperSquare ||
+                e.propertyName !== "opacity"
+            ) return;
+
+            finishPreloader();
+        });
+
+        wrapperSquare.classList.add("is-invisible");
+    };
+
+    window.addEventListener("load", () => {
+        pageReady = true;
+        closeAnimation();
+    }, { once: true });
+
+    sqaureRotate.addEventListener("animationend", (e) => {
+        if (
+            e.target !== sqaureRotate ||
+            e.animationName !== "rotateSquare"
+        ) return;
+
+        animationReady = true;
+        closeAnimation();
+    });
+
+    // Se il movimento ridotto viene attivato durante il caricamento,
+    // chiude senza aspettare eventi di animazioni ormai disattivate.
+    matchMedia("(prefers-reduced-motion: reduce)")
+        .addEventListener("change", (e) => {
+            if (e.matches) finishPreloader();
+        });
+}
 

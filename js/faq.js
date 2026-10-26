@@ -4,11 +4,7 @@ import {
     initSelect, initLanguageListener, showTranslations
 } from './core.js'
 
-
-/* Funzione Generale contiene i salvataggi chiama 
-la funzione di traduzione(showTranslations)
-senza anche con value e lang non può stampare ,
- qui si chiama anche la funzione di moviemnto dei colori  */
+/* Ripristina tema, font e lingua salvati e inizializza le interazioni della pagina. */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -80,3 +76,5 @@ const observer = new IntersectionObserver((entries) => {
 h3Faq.forEach(h3 => {
     observer.observe(h3);
 })
+
+sessionStorage.setItem("preloaderSeen", "true");

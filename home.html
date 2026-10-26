@@ -30,6 +30,19 @@
     <meta name="twitter:image" content="https://andressdev.com/img/social-preview.jpg">
  -->
 
+    <!-- codice da eseguire prima che venga mostrata la pagina: decide subito se attivare 
+ il preloader, evitando che compaia brevemente quando è già stato visto.
+ In alternativa puoi metterlo su un file js proprio  -->
+    <script>
+        const preloaderSeen = sessionStorage.getItem("preloaderSeen");
+        const reduceMotion = matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (preloaderSeen !== "true" && !reduceMotion) {
+            document.documentElement.classList.add("preloading");
+        }
+    </script>
     <!-- Canonical -->
     <link rel="canonical" href="https://andressdev.com/">
 
@@ -61,6 +74,22 @@
 
 
     <div class="app-container">
+
+        <!-- Pre-Loaders -->
+        <div class="wrapper-square">
+            <div class="container-square">
+
+                <div class="sqaure-rotate">
+                    <img src="img/logo-nero01-noBg.png" alt="" class="logoAs">
+                </div>
+
+                <div class="container-loading">
+                    <div class="circleLoading"></div>
+                    <p>Loading</p>
+                </div>
+            </div>
+        </div>
+
         <div class="container-cursor-img">
 
             <img id="turtle-cursor" src="img/turtle.svg" alt="cursor-turtle">
@@ -209,10 +238,11 @@
 
         <div class="settings-panel">
 
-            <button class="btn btn-theme"><img src="img/moon-1-svgrepo-com.svg" alt="thme"></button>
+            <button class="btn btn-theme" aria-label="Cambia tema" data-i18n-aria="changeTheme"><img
+                    src="img/moon-1-svgrepo-com.svg" alt=""></button>
             <button class="btn btn-font">Font</button>
             <button class="btn btn-lang" data-i18n-html="btnLang">IT</button>
-            <select name="lang" id="language">
+            <select name="lang" id="language" aria-label="Seleziona lingua" data-i18n-aria="selectLanguage">
                 <option value="it" data-i18n-html="valueIt">Italiano</option>
                 <option value="eng" data-i18n-html="valueEng">Inglese</option>
                 <option value="esp" data-i18n-html="valueEsp">Spagnolo</option>

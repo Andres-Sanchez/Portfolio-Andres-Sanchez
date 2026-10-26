@@ -69,7 +69,7 @@
     --fs-xl: 1.25rem;
     --fs-xxl: 1.50rem;
     --fs-2xxl: 1.5rem;
-    --fs-3xxl: 1.7rem;
+
     --fs-3xxl: 2rem;
     --f-family: "Indie Flower", "cursive";
     /* LINE  */
@@ -142,6 +142,13 @@
     --bubble-positionX: 0px;
     --bubble-positionY: 0px;
 
+    /* Preloaders */
+    --bg-potfolio: #f3f5f7;
+    --border-potfolio: #d3d8de;
+    --fill-potfolio: #9aaabd;
+    --accent-potfolio: #b6c2cf;
+    --container-bg-potfolio: linear-gradient(135deg, #eef1f5, #dce1e7);
+
 }
 
 /* Generali */
@@ -152,6 +159,24 @@ html {
 
 
 
+html.preloading .wrapper-square {
+    display: block;
+}
+
+html.preloading {
+    overflow: hidden;
+}
+
+html.preloading .container-inner {
+    visibility: hidden;
+}
+
+
+/* Fermo sia la nuotata sia le animazioni interne della tartaruga. */
+html.preloading .logo-box,
+html.preloading .logo-box * {
+    animation-play-state: paused;
+}
 
 body[data-theme="light"] {
     --bg-color: rgba(153, 153, 153, 0.582);
@@ -166,8 +191,8 @@ body[data-theme="light"] {
     --shadow-colors2: rgba(153, 153, 153, 0.582);
     --opcaity-bubbles: 0.50;
     --opcaity-bubbles2: 0.40;
-    --cursor-shadow: drop-shadow(none);
-    --container-cursor-shadow: drop-shadow(none);
+    --cursor-shadow: none;
+    --container-cursor-shadow: none;
 }
 
 body[data-theme="light"]::selection {
@@ -261,6 +286,108 @@ a {
 /* Typography END*/
 
 
+/* PreLoader */
+.wrapper-square {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--container-bg-potfolio);
+    opacity: 1;
+    z-index: 1;
+}
+
+.wrapper-square.is-invisible {
+    opacity: 0;
+    transition: opacity 1s ease-out;
+}
+
+
+
+.container-square {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.logoAs {
+    width: 40px;
+    height: 40px;
+    align-self: center;
+
+}
+
+
+
+
+.sqaure-rotate::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    z-index: 0;
+    background-color: var(--accent-potfolio);
+    opacity: 0.95;
+    animation-name: rotateFilling;
+    animation-duration: 1.6s;
+    animation-iteration-count: 4;
+    animation-timing-function: ease-in-out;
+    z-index: -1;
+}
+
+.sqaure-rotate {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background-color: var(--bg-potfolio);
+    border: 1px solid var(--border-potfolio);
+    border-radius: 4px;
+    box-shadow: 0px 0px 10px var(--fill-potfolio);
+    overflow: hidden;
+    z-index: 1;
+    animation-name: rotateSquare;
+    animation-duration: 3s;
+    animation-iteration-count: 1;
+    animation-timing-function: ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container-loading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+
+}
+
+.circleLoading {
+    width: 10px;
+    height: 10px;
+    border-radius: 100%;
+    border: 1px solid #9aaabd;
+    animation-name: mouveCircleLoading;
+    animation-duration: 1.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    /* box-shadow: 0px 0px 7px 3px #7a90aa; */
+
+}
+
+.container-loading p {
+    text-shadow: -3px 4px 5px #7a90aa;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+
+}
+
 /* container principali */
 
 .container-cursor-img {
@@ -332,6 +459,7 @@ a {
 
 
 .container-inner {
+
     position: relative;
     grid-area: container;
     min-height: 90dvh;
@@ -343,6 +471,21 @@ a {
         "header main ";
     overflow: hidden;
 
+}
+
+
+.container-inner.is-ready {
+    opacity: 0;
+    transform: scale(0.95);
+    transform-origin: top;
+
+}
+
+
+.container-inner.is-visible {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.6s ease-in, transform 0.6s ease-in;
 }
 
 /* componente di tutte le sezioni*/
@@ -2139,7 +2282,7 @@ movimento il before non segue l'animazione dello scontro */
         gap: var(--space-lg);
         overflow-y: auto;
         scrollbar-width: thin;
-        scrollbar-color: var(--bg-color);
+        scrollbar-color: var(--bg-color) transparent;
         margin-top: 0px;
         display: inline-block;
     }
@@ -2293,7 +2436,8 @@ componente desktop
 andra nella at rule
 */
 
-    .bubble:hover {
+    .bubble:hover,
+    .bubble:focus-within {
         width: 230px;
         height: 230px;
         overflow: hidden;
@@ -2301,17 +2445,20 @@ andra nella at rule
 
 
     /* mod qui */
-    .bubble:hover .title-bubbles {
+    .bubble:hover .title-bubbles,
+    .bubble:focus-within .title-bubbles {
         font-size: var(--fs-xxl);
     }
 
 
 
-    .bubble:hover .info-bubble {
+    .bubble:hover .info-bubble,
+    .bubble:focus-within .info-bubble {
         display: flex;
     }
 
-    .bubble:hover .info-bubble span {
+    .bubble:hover .info-bubble span,
+    .bubble:focus-within .info-bubble span {
         font-size: var(--fs-xl);
     }
 

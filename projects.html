@@ -88,7 +88,7 @@
 
 
                 <div class="container-bubbles">
-                    <div class="bubble one flex-center">
+                    <div class="bubble one flex-center" tabindex="0">
                         <h3 class="title-bubbles">flyer Ristorant</h3>
                         <div class="info-bubble flex-center">
                             <span class="technologize">HTML . CSS . JS</span>
@@ -97,7 +97,7 @@
                         </div>
 
                     </div>
-                    <div class="bubble two flex-center">
+                    <div class="bubble two flex-center" tabindex="0">
                         <h3 class="title-bubbles">flyer Events</h3>
                         <div class="info-bubble flex-center">
                             <span class="technologize">HTML . CSS . JS</span>
@@ -105,10 +105,10 @@
                                 Proggetto</a>
                         </div>
                     </div>
-                    <div class="bubble three">
+                    <div class="bubble three" tabindex="0">
 
                     </div>
-                    <div class="bubble four">
+                    <div class="bubble four" tabindex="0">
 
                     </div>
                 </div>
@@ -214,10 +214,11 @@
 
         <div class="settings-panel">
 
-            <button class="btn btn-theme"><img src="img/moon-1-svgrepo-com.svg" alt="thme"></button>
+            <button class="btn btn-theme" aria-label="Cambia tema" data-i18n-aria="changeTheme"><img
+                    src="img/moon-1-svgrepo-com.svg" alt=""></button>
             <button class="btn btn-font">Font</button>
             <button class="btn btn-lang" data-i18n-html="btnLang">IT</button>
-            <select name="lang" id="language">
+            <select name="lang" id="language" aria-label="Seleziona lingua" data-i18n-aria="selectLanguage">
                 <option value="it" data-i18n-html="valueIt">Italiano</option>
                 <option value="eng" data-i18n-html="valueEng">Inglese</option>
                 <option value="esp" data-i18n-html="valueEsp">Spagnolo</option>

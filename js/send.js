@@ -4,10 +4,7 @@ import {
     showTranslations
 } from './core.js'
 
-/* Funzione Generale contiene i salvataggi chiama 
-la funzione di traduzione(showTranslations)
-senza anche con value e lang non può stampare ,
- qui si chiama anche la funzione di moviemnto dei colori  */
+/* Ripristina tema, font e lingua salvati e applica le traduzioni al form. */
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -61,6 +58,10 @@ form.addEventListener("reset", () => {
     outputObj.classList.remove("visibleMessage-err");
     outputSend.classList.remove("visibleMessage-success");
     outputBody.classList.remove("visibleMessage-err");
+
+    sender.removeAttribute("aria-invalid");
+    object.removeAttribute("aria-invalid");
+    bodyMessage.removeAttribute("aria-invalid");
 });
 
 
@@ -81,7 +82,7 @@ choseFile.addEventListener("input", () => {
     closeX.forEach(x => {
 
         x.addEventListener("click", () => {
-            console.log(choseFile.value);
+
             const removeFile = x.closest(".fileVisible p");
             removeFile.remove();
 
@@ -115,17 +116,30 @@ const okForm = () => {
         }
 
         if (inputObj === "") {
-            outputObj.classList.add("visibleMessage-err");
+            outputObj.classList.add("visibleMessage-err"); ù
+            object.setAttribute("aria-invalid", "true");
+
         } else {
             outputObj.classList.remove("visibleMessage-err");
+            object.removeAttribute("aria-invalid");
             confirmObj = true;
         }
 
         if (inputBody === "") {
             outputBody.classList.add("visibleMessage-err");
+            bodyMessage.setAttribute("aria-invalid", "true");
         } else {
             outputBody.classList.remove("visibleMessage-err");
+            bodyMessage.removeAttribute("aria-invalid");
             confirmBody = true;
+        }
+        /* Focus sul primo campo di errore trovato */
+        if (!confirmEmail) {
+            sender.focus();
+        } else if (!confirmObj) {
+            object.focus();
+        } else if (!confirmBody) {
+            bodyMessage.focus();
         }
         return confirmEmail && confirmObj && confirmBody;
 
@@ -152,3 +166,4 @@ form.addEventListener("submit", (e) => {
     }
 })
 
+sessionStorage.setItem("preloaderSeen", "true");

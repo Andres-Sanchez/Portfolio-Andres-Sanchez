@@ -13,4 +13,19 @@ decidere il logo finale per tutte le pagine
 
 Adattare le ripetizioni di swim-top/right ecc alla @media 
 
+Session Storage Per il preloader
+
+const preloaderSeen = sessionStorage.getItem("preloaderSeen");
+
+if (preloaderSeen === "true") {
+    // Salta il preloader e mostra la Home.
+} else {
+    // Avvia il preloader.
+    // Quando termina, salva:
+    sessionStorage.setItem("preloaderSeen", "true");
+}
+
+Quello che manca per finire il preloader : fermare la tartaruga finché non non finsce 
+l'anmimazione del preloader alla fine del animazione inzia il nuoto, la mia pagina princiaple deve
+partire da opacity 0 e quanco finsce il preloader passa a uno insieme ad uno scale 
 
