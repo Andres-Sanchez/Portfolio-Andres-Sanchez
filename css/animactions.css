@@ -446,11 +446,11 @@ laterali */
         }
 
         15% {
-            transform: translate(-120px, -440px) rotate(-60deg);
+            transform: translate(-120px, -460px) rotate(-60deg);
         }
 
         25% {
-            transform: translate(-640px, -350px) rotate(-180deg);
+            transform: translate(-640px, -380px) rotate(-180deg);
         }
 
         50% {

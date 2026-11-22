@@ -4,11 +4,41 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio Web Dev, di Andres Sanchez " />
-    <meta name="Author" content="Andres Sanchez" />
-    <meta name="Copyright"
-        content="copyright&AndresSanchez copiare o usare questo materiale senza autorizzazione porta a una querela giuridica" />
-    <title>Andres Sanchez Contatcts</title>
+    <meta name="description"
+        content="Contatta Andres Sanchez per opportunità di lavoro, progetti web e collaborazioni. Trova email, profili social e curriculum.">
+    <meta name="author" content="Andres Sanchez">
+    <meta name="copyright" content="© 2026 Andres Sanchez. Tutti i diritti riservati.">
+    <title data-i18n-html="titleContacts">Contatti | Andres Sanchez</title>
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="rgba(153, 153, 153, 0.582)">
+
+    <!-- Anteprima social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Andres Sanchez" />
+    <meta property="og:title" content="Contatti | Andres Sanchez" />
+    <meta property="og:description"
+        content="Contatta Andres Sanchez per opportunità di lavoro, progetti web e collaborazioni. Trova email, profili social e curriculum." />
+    <meta property="og:url" content="https://andressdev.com/contacts" />
+    <meta property="og:image" content="https://andressdev.com/img/social-preview.png" />
+    <meta property="og:image:alt"
+        content="Portfolio di Andres Sanchez, sviluppatore web front-end: illustrazione con logo AS sul portatile." />
+
+    <!-- Anteprima X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contatti | Andres Sanchez" />
+    <meta name="twitter:description"
+        content="Contatta Andres Sanchez per opportunità di lavoro, progetti web e collaborazioni. Trova email, profili social e curriculum." />
+    <meta name="twitter:image" content="https://andressdev.com/img/social-preview.png" />
+    <meta name="twitter:image:alt"
+        content="Portfolio di Andres Sanchez, sviluppatore web front-end: illustrazione con logo AS sul portatile." />
+
+    <!-- preloader -->
+    <script src="js/preloader.js"></script>
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://andressdev.com/contacts">
 
     <!-- ICONE DELLA PAGINA -->
     <link rel="shortcut icon" href="img/icone/favicon.ico" />
@@ -23,7 +53,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- CDN FONT AWESOME END -->
     <link rel="stylesheet" href="css/animactions.css?v=1" />
-    <link rel="stylesheet" href="css/style.css?v=1.5" />
+    <link rel="stylesheet" href="css/style.css?v=1.6" />
 </head>
 
 <body data-theme="light" data-font="Indie" data-lang="it">
@@ -31,6 +61,22 @@
 
 
     <div class="app-container">
+
+        <!-- Pre-Loaders -->
+        <div class="wrapper-square">
+            <div class="container-square">
+
+                <div class="sqaure-rotate">
+                    <img src="img/logo-nero01-noBg.png" alt="" class="logoAs">
+                </div>
+
+                <div class="container-loading">
+                    <div class="circleLoading"></div>
+                    <p>Loading</p>
+                </div>
+            </div>
+        </div>
+
         <div class="container-cursor-img">
             <img id="turtle-cursor" src="img/turtle.svg" alt="cursor-turtle">
 
@@ -39,7 +85,7 @@
 
         <div class="container-inner">
             <div class="h1Container">
-                <h1>Andres Sanchez</h1>
+                <h1 data-i18n-html="h1contacts">Contatti</h1>
             </div>
 
             <header class="header">
@@ -49,7 +95,7 @@
 
                 <nav class="navbar">
                     <ul class="navbar-inner">
-                        <li> <a href="home.html" title="HOME" target="_self"><span data-i18n-html="home">HOME</span><i
+                        <li> <a href="index.html" title="HOME" target="_self"><span data-i18n-html="home">HOME</span><i
                                     class="fa-solid fa-house-chimney"></i></a></li>
 
                         <li> <a href="projects.html" title="PROJECTS" target="_self"><span
@@ -62,8 +108,9 @@
                         <li><a href="faq.html" title="Frequently Asked Questions" target="_self">FAQ<i
                                     class="fa-solid fa-circle-question"></i></a></li>
 
-                        <li><a href="#" title="Service" target="_self"><span data-i18n-html="service">SERVIZI</span><img
-                                    src="img/servizi-afro.svg" alt="service"></a></li>
+                        <li hidden><a href="#" title="Service" target="_self"><span
+                                    data-i18n-html="service">SERVIZI</span><img src="img/servizi-afro.svg"
+                                    alt="service"></a></li>
                     </ul>
                 </nav>
             </header>
@@ -79,8 +126,8 @@
                             <div class="contactsDescription">
 
                                 <p data-i18n-html="contactsDescriptionWatsapp">
-                                    Se desiderei un contatto diretto, per
-                                    farmi qualche doamanda o richiesta clicca il
+                                    Se desideri un contatto diretto, per
+                                    farmi qualche domanda o richiesta clicca il
                                     link qua sotto.
                                 </p>
                                 <a href="https://wa.me/393772587600" class="btnContact">whatsapp</a>
@@ -92,9 +139,9 @@
                             <div class="contactsDescription">
 
                                 <p data-i18n-html="contactsDescriptionEmail">
-                                    Da qui puoi scrivermi un mail,
+                                    Da qui puoi scrivermi un'email,
                                     ai link qua sotto, compilandola qui oppure
-                                    direttamente alla tua casella di posta
+                                    direttamente dalla tua casella di posta
                                 </p>
                                 <div class="containerBtnContact">
                                     <a href="mailto:hello@andressdev.com" class="btnContact">email</a>
@@ -109,15 +156,15 @@
                             <div class="contactsDescription">
 
                                 <p data-i18n-html="contactsDescriptionLinkedin">
-                                    Qui puoi dare un occhiata al mio profiolo Linkedin,
+                                    Qui puoi dare un' occhiata al mio profilo LinkedIn,
                                     e vedere le mie esperienze e i miei diplomi o qualifiche,
-                                    al link Linkedin, oppure dare un occhaita al mio CV fatto
+                                    al link LinkedIn, oppure dare un'occhiata al mio CV fatto
                                     da me.
                                 </p>
                                 <div class="containerBtnContact">
                                     <a class="btnContact"
-                                        href="https://www.linkedin.com/in/andresmiguelsanchez">Linkedin</a>
-                                    <a href="" class="btnContact">CV</a>
+                                        href="https://www.linkedin.com/in/andresmiguelsanchez">LinkedIn</a>
+                                    <a href="Cv/AndresCV.pdf" class="btnContact">CV</a>
                                 </div>
 
                             </div>
@@ -127,7 +174,7 @@
                             <div class="contactsDescription">
 
                                 <p data-i18n-html="contactsDescriptionGit">
-                                    Qui puoi dare un occhiata ai miei progetti,
+                                    Qui puoi dare un' occhiata ai miei progetti,
                                     al loro funzionamento, al mio modo di lavorare
                                     e di scrivere codice.
                                 </p>
@@ -140,10 +187,10 @@
 
                                 <p data-i18n-html="contactsDescriptionInstagram">
                                     Se ti interessa che tipo di persona sono, i miei
-                                    obbi e i miei interessi o semplicemnte il mio aspetto
-                                    puoi visitare il mio profilo instagram.
+                                    hobby e i miei interessi o semplicemente il mio aspetto
+                                    puoi visitare il mio profilo Instagram.
                                 </p>
-                                <a class="btnContact" href="https://www.instagram.com/andres_._sanchez">instagram</a>
+                                <a class="btnContact" href="https://www.instagram.com/andres_._sanchez">Instagram</a>
                             </div>
                         </div>
                     </div>
@@ -263,7 +310,7 @@
 
     </div>
 
-    <script type="module" src="js/contact.js?v=1.1"></script>
+    <script type="module" src="js/contact.js?v=1.2"></script>
 </body>
 
 </html>

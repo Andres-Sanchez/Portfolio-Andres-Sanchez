@@ -1,5 +1,5 @@
 import {
-    moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
+    initPreloader, moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
     initTurtleLogo, initThemeListener, initFontListener,
     initSelect, initLanguageListener, showTranslations, isMobile, MQ
 } from './core.js'
@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    initPreloader();
     showTranslations();
     moveColor();
     showCurosrTurtle();
@@ -352,5 +353,5 @@ window.addEventListener("projectsOpened", () => {
 });
 
 /* collisione bolle End*/
-sessionStorage.setItem("preloaderSeen", "true");
+
 

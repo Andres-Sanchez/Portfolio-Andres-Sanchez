@@ -116,7 +116,7 @@ const okForm = () => {
         }
 
         if (inputObj === "") {
-            outputObj.classList.add("visibleMessage-err"); ù
+            outputObj.classList.add("visibleMessage-err");
             object.setAttribute("aria-invalid", "true");
 
         } else {
@@ -166,4 +166,7 @@ form.addEventListener("submit", (e) => {
     }
 })
 
+
+/*  preloader appaia solo quando la Home è la prima pagina visitata, 
+basta segnare la sessione anche quando entri dalle altre pagine. */
 sessionStorage.setItem("preloaderSeen", "true");

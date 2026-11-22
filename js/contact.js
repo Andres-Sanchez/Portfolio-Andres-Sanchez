@@ -1,5 +1,5 @@
 import {
-    moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
+    initPreloader, moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
     initTurtleLogo, initThemeListener, initFontListener,
     initSelect, initLanguageListener, showTranslations,
     isMobile
@@ -35,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         language.value = saveLang;
     }
 
+    initPreloader();
     showTranslations();
     moveColor();
     showCurosrTurtle();
@@ -51,7 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* sezione Contatti*/
 
-
+/*  preloader appaia solo quando la Home è la prima pagina visitata, 
+basta segnare la sessione anche quando entri dalle altre pagine. */
 sessionStorage.setItem("preloaderSeen", "true");
 
 

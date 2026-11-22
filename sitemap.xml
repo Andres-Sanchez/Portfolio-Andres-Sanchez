@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-<url>
-
-<loc>https://andressdev.com/</loc>
-
-<lastmod>2026-07-16</lastmod>
-
-<changefreq>monthly</changefreq>
-
-<priority>1.0</priority>
-
-</url>
-
+    <url>
+        <loc>https://andressdev.com/</loc>
+    </url>
+    <url>
+        <loc>https://andressdev.com/projects</loc>
+    </url>
+    <url>
+        <loc>https://andressdev.com/contacts</loc>
+    </url>
+    <url>
+        <loc>https://andressdev.com/faq</loc>
+    </url>
 </urlset>

@@ -4,45 +4,37 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio Web Dev, di Andres Sanchez " />
-    <meta name="Author" content="Andres Sanchez" />
-    <meta name="Copyright"
-        content="copyright&AndresSanchez copiare o usare questo materiale senza autorizzazione porta a una querela giuridica" />
+    <meta name="description"
+        content="Portfolio di Andres Sanchez, sviluppatore web front-end. Scopri progetti interattivi realizzati con HTML, CSS e JavaScript e i modi per contattarmi.">
+    <meta name="author" content="Andres Sanchez">
+    <meta name="copyright" content="© 2026 Andres Sanchez. Tutti i diritti riservati.">
     <title>Andres Sanchez</title>
 
     <!-- Theme Color -->
     <meta name="theme-color" content="rgba(153, 153, 153, 0.582)">
 
-    <!-- Social Preview (Open Graph & Twitter Cards) -->
-    <!--   <meta property="og:type" content="website">
-    <meta property="og:title" content="Interactive Event Flyer Template">
-    <meta property="og:description"
-        content="Modern responsive event flyer with music preview, animations and event information.">
-    <meta property="og:url" content="https://andressdev.com/">
-    <meta property="og:image" content="https://andressdev.com/img/social-preview.jpg">
-    <meta property="og:locale" content="it_IT">
-    <meta property="og:site_name" content="AndresDev">
+    <!-- Anteprima social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Andres Sanchez" />
+    <meta property="og:title" content="Andres Sanchez | Sviluppatore web front-end" />
+    <meta property="og:description" content="Scopri il mio portfolio, i miei progetti web e i modi per contattarmi." />
+    <meta property="og:url" content="https://andressdev.com/" />
+    <meta property="og:image" content="https://andressdev.com/img/social-preview.png" />
+    <meta property="og:image:alt"
+        content="Portfolio di Andres Sanchez, sviluppatore web front-end: illustrazione con logo AS sul portatile." />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Interactive Event Flyer Template">
-    <meta name="twitter:description"
-        content="Modern responsive event flyer with music preview, animations and event information.">
-    <meta name="twitter:image" content="https://andressdev.com/img/social-preview.jpg">
- -->
+    <!-- Anteprima X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Andres Sanchez | Sviluppatore web front-end" />
+    <meta name="twitter:description" content="Scopri il mio portfolio, i miei progetti web e i modi per contattarmi." />
+    <meta name="twitter:image" content="https://andressdev.com/img/social-preview.png" />
+    <meta name="twitter:image:alt"
+        content="Portfolio di Andres Sanchez, sviluppatore web front-end: illustrazione con logo AS sul portatile." />
 
-    <!-- codice da eseguire prima che venga mostrata la pagina: decide subito se attivare 
- il preloader, evitando che compaia brevemente quando è già stato visto.
- In alternativa puoi metterlo su un file js proprio  -->
-    <script>
-        const preloaderSeen = sessionStorage.getItem("preloaderSeen");
-        const reduceMotion = matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
+    <!-- preloader -->
+    <script src="js/preloader.js"></script>
 
-        if (preloaderSeen !== "true" && !reduceMotion) {
-            document.documentElement.classList.add("preloading");
-        }
-    </script>
     <!-- Canonical -->
     <link rel="canonical" href="https://andressdev.com/">
 
@@ -66,7 +58,7 @@
 
     <!-- My Css -->
     <link rel="stylesheet" href="css/animactions.css?v=1" />
-    <link rel="stylesheet" href="css/style.css?v=1.5" />
+    <link rel="stylesheet" href="css/style.css?v=1.7" />
 </head>
 
 <body data-theme="light" data-font="Indie" data-lang="it">
@@ -115,8 +107,9 @@
                         </li>
                         <li><a href="faq.html" title="Frequently Asked Questions" target="_self">FAQ<i
                                     class="fa-solid fa-circle-question"></i></a></li>
-                        <li><a href="#" title="Service" target="_self"><span data-i18n-html="service">SERVIZI</span><img
-                                    src="img/servizi-afro.svg" alt="service"></a></li>
+                        <li hidden><a href="#" title="Service" target="_self"><span
+                                    data-i18n-html="service">SERVIZI</span><img src="img/servizi-afro.svg"
+                                    alt="service"></a></li>
                     </ul>
                 </nav>
             </header>
@@ -145,7 +138,7 @@
                 <div class="logo-box">
 
                     <div id="popup-message">
-                        <p data-i18n-html="Popup">clica per conoscermi meglio</p>
+                        <p data-i18n-html="Popup">Clicca per conoscermi meglio</p>
                     </div>
 
                     <button type="button" id="turtle-button" aria-labelledby="popup-message">
@@ -256,7 +249,7 @@
 
     </div>
 
-    <script type="module" src="js/home.js?v=1.1"></script>
+    <script type="module" src="js/home.js?v=1.2"></script>
 </body>
 
 </html>

@@ -43,6 +43,7 @@
     --h4-size-xxl: 1.4rem;
 
     --protrait-t-size: 18px;
+
     /*SPACE */
     --space-xxs: 2px;
     --space-xs: 4px;
@@ -69,9 +70,9 @@
     --fs-xl: 1.25rem;
     --fs-xxl: 1.50rem;
     --fs-2xxl: 1.5rem;
-
     --fs-3xxl: 2rem;
     --f-family: "Indie Flower", "cursive";
+
     /* LINE  */
     --line-height-base: 1.6;
     --line-height-lg: 2;
@@ -493,6 +494,7 @@ a {
     grid-template-columns: 0px 2fr;
 }
 
+/* Classe per centrare elementi */
 .flex-center {
     display: flex;
     flex-direction: column;
@@ -531,16 +533,11 @@ a {
 
 }
 
-
-
-
 /*componente sendEmail */
 .container-inner.emailSection {
     grid-template-columns: repeat(1, auto);
     grid-template-areas: "send-email";
 }
-
-
 
 /* componente faq */
 .container-inner.visibility .faq {
@@ -612,7 +609,7 @@ img[alt="service"] {
     min-height: 80dvh;
 }
 
-/* compinente bubbles main section */
+/* componente bubbles main section */
 .main.maindvh .container-bubbles {
     display: block;
     opacity: 0;
@@ -678,6 +675,7 @@ img[alt="service"] {
     border: 1px dotted var(--text-color);
     border-radius: 20px;
     border-bottom-right-radius: 1%;
+
 }
 
 
@@ -763,7 +761,10 @@ img[alt="service"] {
 
 .settings-panel.choseLang #language {
     display: block;
+    cursor: var(--cursor-dot-black);
 }
+
+
 
 .btn {
     cursor: var(--cursor-dot-black);
@@ -811,10 +812,11 @@ img[alt="service"] {
     font-size: var(--fs-sm);
 }
 
+
+
 body[data-theme="dark"] #language {
     background-color: var(--bg-color);
 }
-
 
 /* Setting panel End*/
 
@@ -842,12 +844,9 @@ body[data-theme="dark"] #language {
     background-size: cover;
 }
 
-
-
-
 /* End Footer */
 
-/* Contatct sezion */
+/* Contact section */
 .menuContatcs {
     display: none;
     margin-top: var(--space-sm);
@@ -965,7 +964,7 @@ body[data-theme="dark"] #language {
 
 
 
-/* Send Email Section */
+/* Send Email section */
 
 .send-email {
     grid-area: send-email;
@@ -1087,7 +1086,7 @@ fieldset button {
 
 }
 
-/* Faq Section */
+/* Faq section */
 
 .faq {
     display: none;
@@ -1137,10 +1136,9 @@ h3 {
     background: var(--text-color);
 }
 
-/* Project Section  */
+/* End Faq section */
 
-
-
+/* Project section */
 
 /* Parte delle Waves  */
 
@@ -1364,8 +1362,7 @@ dando un effeto di onde continue che passano da una parte al altra */
 
 }
 
-/* Decidere se tenere o no l'immagine xk senza la bolla si vede meglio anche al
-movimento il before non segue l'animazione dello scontro */
+
 .bubble.one.hovered::before {
     border-radius: inherit;
     background-image: url('../img/previw-website.png');
@@ -1476,8 +1473,47 @@ movimento il before non segue l'animazione dello scontro */
             transparent 100%);
 }
 
-/* Media Tablet */
+/* End Project section */
 
+/* Error Page */
+
+.flexError {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xl);
+}
+
+.error-page {
+
+    margin-top: var(--space-3xl);
+    padding: var(--space-sm);
+}
+
+
+
+.contaner404 h1 {
+    display: inline-block;
+    align-self: center;
+    max-width: 300px;
+    white-space: wrap;
+    font-size: 2rem;
+    text-align: center;
+}
+
+
+
+.error-code {
+    font-family: var(--f-family);
+    font-size: 5.5rem;
+    color: var(--text-color);
+    text-align: center;
+}
+
+/* End Error Page */
+
+/* Media Tablet */
 
 @media screen and (width >=768px) {
 
@@ -1578,11 +1614,6 @@ movimento il before non segue l'animazione dello scontro */
         gap: var(--space-md);
     }
 
-    /*   .main.maindvh {
-        min-height: 80dvh;
-    } */
-
-
     .bio-container {
         display: none;
     }
@@ -1662,18 +1693,13 @@ movimento il before non segue l'animazione dello scontro */
         height: var(--space-lg-xl);
     }
 
-
-
-
     /* Setting panel End*/
-
-
-
 
     /* footer */
 
     .footer p {
         font-size: var(--fs-xl);
+        line-height: 1.2;
     }
 
     .containerAS {
@@ -1692,7 +1718,7 @@ movimento il before non segue l'animazione dello scontro */
 
     /* End Footer */
 
-    /* Contatct sezion */
+    /* Contact section */
 
     .menuContatcs {
         display: none;
@@ -1774,12 +1800,10 @@ movimento il before non segue l'animazione dello scontro */
         margin: var(--space-sm);
     }
 
+    /* End Contact Section */
 
 
     /* Send Email Section */
-
-
-
 
     fieldset {
         gap: var(--space-xl);
@@ -1814,6 +1838,8 @@ movimento il before non segue l'animazione dello scontro */
 
     }
 
+    /* End Send Email Section */
+
     /* Faq */
 
 
@@ -1837,12 +1863,11 @@ movimento il before non segue l'animazione dello scontro */
         font-size: var(--fs-xl);
     }
 
+    /* Faq End*/
+
     /* Project */
 
     /* Parte delle Waves  */
-
-
-
 
     .first-wave.move {
         animation-duration: 5.4s;
@@ -1884,16 +1909,9 @@ movimento il before non segue l'animazione dello scontro */
 
     }
 
-
     /* waves End*/
 
-
     /* Parte delle Bolle*/
-
-
-
-    /* effetto bolla a un normale cerchio */
-
 
     .bubble {
 
@@ -1932,6 +1950,35 @@ movimento il before non segue l'animazione dello scontro */
         font-size: var(--fs-xl);
     }
 
+    /* Project section End*/
+
+
+    /* Error Page */
+
+    .contaner404 h1 {
+        max-width: 100%;
+        font-size: var(--h1-size-desk);
+    }
+
+    .error-page {
+        margin-top: var(--space-4xl);
+    }
+
+    .error-code {
+        font-family: var(--f-family);
+        font-size: 6.5rem;
+        color: var(--text-color);
+        text-align: center;
+    }
+
+    .containerError p {
+        font-size: var(--fs-xxl);
+        max-width: 100%;
+        white-space: wrap;
+    }
+
+    /* Error page End*/
+
 }
 
 /* Media Desktop */
@@ -1940,7 +1987,7 @@ movimento il before non segue l'animazione dello scontro */
 
     /* Typography*/
 
-    /* mod qui */
+
     h1 {
 
         font-size: var(--h1-size-4xl);
@@ -1961,17 +2008,17 @@ movimento il before non segue l'animazione dello scontro */
         font-size: var(--fs-lg);
     }
 
-    /* mod qui */
+
     a[title="Frequently Asked Questions"] {
         font-size: var(--fs-xl);
     }
 
-    /* mod qui */
+
     .navbar-inner span {
         font-size: var(--fs-xl);
     }
 
-    /* mod qui */
+
     .navbar-inner i {
         font-size: var(--fs-xl);
     }
@@ -1988,12 +2035,12 @@ movimento il before non segue l'animazione dello scontro */
         transform: scale(1.1);
     }
 
-    .navbar-inner li:not(:has(.dot, a[href="faq.html"], a[href="home.html"], img)):hover {
+    .navbar-inner li:not(:has(.dot, a[href="faq.html"], a[href="index.html"], img)):hover {
         max-width: 160px;
     }
 
 
-    .navbar-inner li:has(a[href="faq.html"], a[href="home.html"]):hover {
+    .navbar-inner li:has(a[href="faq.html"], a[href="index.html"]):hover {
 
         max-width: 100px;
 
@@ -2006,15 +2053,13 @@ movimento il before non segue l'animazione dello scontro */
 
     /* Typography END*/
 
-
-    /* mod qui */
     .app-container {
 
         grid-template-columns: 30px 1fr;
 
     }
 
-    /* mod qui */
+
     .container-inner {
 
         max-height: 90dvh;
@@ -2029,21 +2074,17 @@ movimento il before non segue l'animazione dello scontro */
     }
 
 
-
-    /* mod qui */
     .navbar-inner {
         gap: var(--space-2xl);
     }
 
 
-
-    /* mod qui */
     .dot {
         width: 15px;
         height: 15px;
     }
 
-    /* mod qui */
+
     img[alt="service"] {
         width: 62px;
         height: 62px;
@@ -2063,16 +2104,12 @@ movimento il before non segue l'animazione dello scontro */
         gap: var(--space-md);
     }
 
-    /*   .main.maindvh {
-        min-height: 80dvh;
-    } */
-
 
     .bio-container {
         display: none;
     }
 
-    /* mod qui */
+
     .bio-container p {
         width: 750px;
         line-height: var(--line-height-lg);
@@ -2081,23 +2118,14 @@ movimento il before non segue l'animazione dello scontro */
 
     }
 
-
     .logo-box {
-
-
-
         animation-duration: 7s;
-
-
     }
 
     .main.maindvh .logo-box.contact-section {
         top: 30%;
         left: 5%;
-
-
     }
-
 
 
     /* component faq  main section */
@@ -2113,18 +2141,12 @@ movimento il before non segue l'animazione dello scontro */
         left: 35%;
     }
 
-
-    /* .logo-box.project-section {
-        transform: translate(15dvh, 25dvh);
-    } */
-
-
-
     #popup-message {
 
-        top: -32%;
-        left: -35%;
-
+        top: -33%;
+        left: -50%;
+        max-width: 160px;
+        max-height: 150px;
     }
 
 
@@ -2134,14 +2156,10 @@ movimento il before non segue l'animazione dello scontro */
 
     }
 
-
     /* End main */
 
+
     /* Setting panel */
-
-
-
-    /* mod qui */
     .btn {
 
         width: var(--btn-sm-w);
@@ -2149,9 +2167,6 @@ movimento il before non segue l'animazione dello scontro */
         font-size: var(--fs-xl);
     }
 
-
-
-    /* mod qui */
     .btn-theme img {
         width: var(--space-lg);
         height: var(--space-lg);
@@ -2159,12 +2174,13 @@ movimento il before non segue l'animazione dello scontro */
 
     /* Setting panel End*/
 
+
     /* footer */
 
-    /* mod qui */
     .footer p {
         font-size: var(--fs-lg);
         margin-left: var(--space-md);
+        line-height: 1.2;
     }
 
     .containerAS {
@@ -2177,13 +2193,8 @@ movimento il before non segue l'animazione dello scontro */
 
     /* End Footer */
 
+
     /* Contatct sezion */
-
-
-
-
-
-    /* mod qui */
     .containerBoxContact {
         justify-content: flex-end;
         align-items: flex-start;
@@ -2191,8 +2202,6 @@ movimento il before non segue l'animazione dello scontro */
 
     }
 
-
-    /* mod qui */
     .boxContatc:hover::before,
     .boxContatc:focus-within::before {
         content: "";
@@ -2210,7 +2219,6 @@ movimento il before non segue l'animazione dello scontro */
         animation-fill-mode: forwards;
     }
 
-    /* mod qui */
     .boxContatc {
         width: 190px;
         position: relative;
@@ -2218,10 +2226,8 @@ movimento il before non segue l'animazione dello scontro */
         z-index: 1;
         transition: all 0.6s ease-in-out;
         gap: var(--space-xxs);
-
     }
 
-    /* mod qui */
     .boxContatc:hover,
     .boxContatc:focus-within {
         width: 370px;
@@ -2230,12 +2236,8 @@ movimento il before non segue l'animazione dello scontro */
         align-items: flex-start;
         gap: var(--space-sm);
         box-shadow: 1px 1px 20px 2px rgb(155, 103, 103);
-
-
-
     }
 
-    /* mod qui */
     .boxContatc:hover .contactsDescription,
     .boxContatc:focus-within .contactsDescription {
         display: flex;
@@ -2246,14 +2248,11 @@ movimento il before non segue l'animazione dello scontro */
         padding: var(--space-xs);
     }
 
-    /* mod qui */
     .boxContatc:hover .contactsDescription p,
     .boxContatc:focus-within .contactsDescription p {
         font-size: var(--fs-xl);
 
     }
-
-
 
     .containerBtnContact {
         display: flex;
@@ -2261,7 +2260,6 @@ movimento il before non segue l'animazione dello scontro */
         gap: var(--space-sm);
     }
 
-    /* mod qui */
     .btnContact {
 
         cursor: var(--cursor-dot-black);
@@ -2274,10 +2272,8 @@ movimento il before non segue l'animazione dello scontro */
 
     }
 
-
-
     /* Send Email Section */
-    /* mod qui */
+
     .send-email {
         gap: var(--space-lg);
         overflow-y: auto;
@@ -2287,15 +2283,11 @@ movimento il before non segue l'animazione dello scontro */
         display: inline-block;
     }
 
-    /* mod qui */
-
     fieldset {
         gap: var(--space-lg);
         font-size: var(--fs-xxl);
 
     }
-
-    /* mod qui */
 
     fieldset input:not(:nth-of-type(4)) {
         width: 250px;
@@ -2303,21 +2295,18 @@ movimento il before non segue l'animazione dello scontro */
         font-size: var(--fs-xl);
     }
 
-    /* mod qui */
-
     #bodyMessage {
         font-size: var(--fs-xxl);
         width: 600px;
     }
 
-    /* mod qui */
     fieldset button {
         width: var(--btn-xl-w);
         height: var(--btn-md-h);
         font-size: var(--fs-xl);
     }
 
-    /* add qui */
+
     .btn-send::before {
         content: "";
         position: absolute;
@@ -2331,7 +2320,7 @@ movimento il before non segue l'animazione dello scontro */
 
     }
 
-    /* add qui */
+
     .btn-send {
         position: relative;
         overflow: hidden;
@@ -2339,48 +2328,37 @@ movimento il before non segue l'animazione dello scontro */
         transition: scale 0.4s ease-in-out;
     }
 
-    /* add qui */
+
     .btn-send:hover {
         scale: 1.1;
     }
 
-    /* add qui */
+
     .btn-send:hover::before {
         height: 100%;
 
     }
 
-    /* mod qui */
     .btn-back {
-
         width: var(--btn-xxl-w);
         height: var(--btn-lg-h);
         font-size: var(--fs-xl);
         margin-top: var(--space-lg);
-
     }
-
 
     /* Faq */
 
-    /* mod qui */
     .faq-inner {
         max-height: 60dvh;
-
         margin-top: var(--space-3xl);
-
         gap: var(--space-xl);
-
     }
 
-    /* mod qui */
     h3 {
         max-width: 550px;
         font-size: var(--h3-size-xxl);
-
     }
 
-    /* mod qui */
     .faq-inner p {
         font-size: var(--fs-xl);
         margin-bottom: var(--space-xxl);
@@ -2389,52 +2367,32 @@ movimento il before non segue l'animazione dello scontro */
 
     /* Project */
 
+
     /* Parte delle Waves  */
 
-    /* mod qui */
     .first-wave {
         --move-tX: 45vw;
         --move-tY: -1vh;
         transform: translate(var(--move-tX), var(--move-tY));
-
-
     }
 
-
-
-
     /* da qui inizia la wave opposta */
-    /* mod qui */
-    .opposite-wave {
 
+    .opposite-wave {
         --move-topX: 45vw;
         --move-topY: 100vh;
     }
-
-
-
 
     /* waves End*/
 
 
     /* Parte delle Bolle*/
 
-
-
-    /* effetto bolla a un normale cerchio */
-
-    /* mod qui */
     .bubble {
-
         width: 120px;
         height: 120px;
 
     }
-
-    /*
-componente desktop
-andra nella at rule
-*/
 
     .bubble:hover,
     .bubble:focus-within {
@@ -2443,14 +2401,10 @@ andra nella at rule
         overflow: hidden;
     }
 
-
-    /* mod qui */
     .bubble:hover .title-bubbles,
     .bubble:focus-within .title-bubbles {
         font-size: var(--fs-xxl);
     }
-
-
 
     .bubble:hover .info-bubble,
     .bubble:focus-within .info-bubble {
@@ -2462,10 +2416,6 @@ andra nella at rule
         font-size: var(--fs-xl);
     }
 
-
-
-
-
     .info-bubble>a {
         font-size: var(--fs-xl);
         text-decoration: none;
@@ -2474,8 +2424,6 @@ andra nella at rule
     .info-bubble>a:hover {
         text-decoration: underline;
     }
-
-
 
     .bubble.one:hover::before {
         border-radius: inherit;
@@ -2487,7 +2435,6 @@ andra nella at rule
 
     }
 
-
     .bubble.two:hover::before {
         border-radius: inherit;
         background-image: url('../img/preview-wbsite-events.png');
@@ -2495,6 +2442,25 @@ andra nella at rule
         background-repeat: no-repeat;
         background-size: cover;
         filter: blur(0px) opacity(var(--opcaity-bubbles));
+    }
+
+    /* Error Page */
+
+    .contaner404 h1 {
+        max-width: 100%;
+        white-space: nowrap;
+        font-size: var(--h1-size-desk);
+    }
+
+    .error-code {
+        font-family: var(--f-family);
+        font-size: 6.5rem;
+        color: var(--text-color);
+        text-align: center;
+    }
+
+    .containerError p {
+        font-size: var(--fs-xl);
     }
 
 }

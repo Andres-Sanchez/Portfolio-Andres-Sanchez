@@ -1,31 +1,20 @@
 .Aggiungere l'animazione per lo scoppio della bolla 
 
-.Funzione che cambia il titolo per sezione adatandosi alla lingua
-anche un metodo non per forza una funzione 
-
-.sistemare l'img che si vede al refresh di service provare ad inserire un img normale
-
 .vedere transalte 3d e 0 sul core chiedere spiegazioni
-
-fare il preloader
-
-decidere il logo finale per tutte le pagine 
 
 Adattare le ripetizioni di swim-top/right ecc alla @media 
 
-Session Storage Per il preloader
 
-const preloaderSeen = sessionStorage.getItem("preloaderSeen");
+Principale :
 
-if (preloaderSeen === "true") {
-    // Salta il preloader e mostra la Home.
-} else {
-    // Avvia il preloader.
-    // Quando termina, salva:
-    sessionStorage.setItem("preloaderSeen", "true");
-}
+1 togliere tutti i commenti non perttineti o utili
 
-Quello che manca per finire il preloader : fermare la tartaruga finché non non finsce 
-l'anmimazione del preloader alla fine del animazione inzia il nuoto, la mia pagina princiaple deve
-partire da opacity 0 e quanco finsce il preloader passa a uno insieme ad uno scale 
+2 Sistemare eventule ordine degli elemnti nel css rispettare l'ordine html
+
+3 fare il merge sul main e pubblicare su git
+
+
+
+
+
 

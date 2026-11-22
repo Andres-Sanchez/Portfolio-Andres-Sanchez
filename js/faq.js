@@ -1,5 +1,5 @@
 import {
-    moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
+    initPreloader, moveColor, showCurosrTurtle, addMovimentCursor, renderCursor, initLogoBox,
     initTurtleLogo, initThemeListener, initFontListener,
     initSelect, initLanguageListener, showTranslations
 } from './core.js'
@@ -34,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
         language.value = saveLang;
     }
 
+    initPreloader();
     showTranslations();
     moveColor();
     showCurosrTurtle();
@@ -77,4 +78,3 @@ h3Faq.forEach(h3 => {
     observer.observe(h3);
 })
 
-sessionStorage.setItem("preloaderSeen", "true");

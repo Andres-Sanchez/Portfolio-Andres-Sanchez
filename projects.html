@@ -4,11 +4,42 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio Web Dev, di Andres Sanchez " />
-    <meta name="Author" content="Andres Sanchez" />
-    <meta name="Copyright"
-        content="copyright&AndresSanchez copiare o usare questo materiale senza autorizzazione porta a una querela giuridica" />
-    <title>Andres Sanchez Projects</title>
+    <meta name="description"
+        content="Esplora i progetti web di Andres Sanchez: un menu digitale, una pagina evento e interfacce interattive realizzate con HTML, CSS e JavaScript.">
+    <meta name="author" content="Andres Sanchez">
+    <meta name="copyright" content="© 2026 Andres Sanchez. Tutti i diritti riservati.">
+    <title data-i18n-html="titleHeadProject">Progetti | Andres Sanchez</title>
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="rgba(153, 153, 153, 0.582)">
+
+    <!-- Anteprima social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Andres Sanchez" />
+    <meta property="og:title" content="Progetti | Andres Sanchez" />
+    <meta property="og:description"
+        content="Esplora i progetti web di Andres Sanchez: un menu digitale, una pagina evento e interfacce interattive realizzate con HTML, CSS e JavaScript." />
+    <meta property="og:url" content="https://andressdev.com/projects" />
+    <meta property="og:image" content="https://andressdev.com/img/social-preview.png" />
+    <meta property="og:image:alt"
+        content="Portfolio di Andres Sanchez, sviluppatore web front-end: illustrazione con logo AS sul portatile." />
+
+    <!-- Anteprima X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Progetti | Andres Sanchez" />
+    <meta name="twitter:description"
+        content="Esplora i progetti web di Andres Sanchez: un menu digitale, una pagina evento e interfacce interattive realizzate con HTML, CSS e JavaScript." />
+    <meta name="twitter:image" content="https://andressdev.com/img/social-preview.png" />
+    <meta name="twitter:image:alt"
+        content="Portfolio di Andres Sanchez, sviluppatore web front-end: illustrazione con logo AS sul portatile." />
+
+    <!-- preloader -->
+    <script src="js/preloader.js"></script>
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://andressdev.com/projects">
+
 
     <!-- ICONE DELLA PAGINA -->
     <link rel="shortcut icon" href="img/icone/favicon.ico" />
@@ -23,8 +54,8 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- CDN FONT AWESOME END -->
 
-    <link rel="stylesheet" href="css/animactions.css?v=1.1" />
-    <link rel="stylesheet" href="css/style.css?v=1.9" />
+    <link rel="stylesheet" href="css/animactions.css?v=1.2" />
+    <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 
 <body data-theme="light" data-font="Indie" data-lang="it">
@@ -32,6 +63,21 @@
 
 
     <div class="app-container projects">
+
+        <!-- Pre-Loaders -->
+        <div class="wrapper-square">
+            <div class="container-square">
+
+                <div class="sqaure-rotate">
+                    <img src="img/logo-nero01-noBg.png" alt="" class="logoAs">
+                </div>
+
+                <div class="container-loading">
+                    <div class="circleLoading"></div>
+                    <p>Loading</p>
+                </div>
+            </div>
+        </div>
 
         <div class="container-cursor-img">
             <img id="turtle-cursor" src="img/turtle.svg" alt="cursor-turtle">
@@ -62,13 +108,13 @@
             <!-- end prjoect prova 2 -->
 
             <div class="h1Container">
-                <h1>Andres Sanchez</h1>
+                <h1 data-i18n-html="h1Project">Progetti</h1>
             </div>
             <header class="header">
 
                 <nav class="navbar">
                     <ul class="navbar-inner">
-                        <li> <a href="home.html" title="HOME" target="_self"><span data-i18n-html="home">HOME</span><i
+                        <li> <a href="index.html" title="HOME" target="_self"><span data-i18n-html="home">HOME</span><i
                                     class="fa-solid fa-house-chimney"></i></a></li>
                         <li><span class="dot"></span></li>
                         <li><a href="contacts.html" title="CONTACTS" target="_self"><span
@@ -76,8 +122,9 @@
                         </li>
                         <li><a href="faq.html" title="Frequently Asked Questions" target="_self">FAQ<i
                                     class="fa-solid fa-circle-question"></i></a></li>
-                        <li><a href="#" title="Service" target="_self"><span data-i18n-html="service">SERVIZI</span><img
-                                    src="img/servizi-afro.svg" alt="service"></a></li>
+                        <li hidden><a href="#" title="Service" target="_self"><span
+                                    data-i18n-html="service">SERVIZI</span><img src="img/servizi-afro.svg"
+                                    alt="service"></a></li>
                     </ul>
                 </nav>
             </header>
@@ -89,7 +136,7 @@
 
                 <div class="container-bubbles">
                     <div class="bubble one flex-center" tabindex="0">
-                        <h3 class="title-bubbles">flyer Ristorant</h3>
+                        <h3 class="title-bubbles">flyer Restaurant</h3>
                         <div class="info-bubble flex-center">
                             <span class="technologize">HTML . CSS . JS</span>
                             <a href="https://menu.andressdev.com/" target="_self" data-i18n-html="seeProject">Vedi
@@ -121,7 +168,7 @@
                 <div class="logo-box">
 
                     <div id="popup-message">
-                        <p data-i18n-html="PopupRojects">Clicami per vedere i progetti</p>
+                        <p data-i18n-html="PopupRojects">Cliccami per vedere i progetti</p>
                     </div>
 
                     <button type="button" id="turtle-button" aria-labelledby="popup-message">
@@ -232,7 +279,7 @@
 
     </div>
 
-    <script type="module" src="js/projects.js?v=1.7"></script>
+    <script type="module" src="js/projects.js?v=1.8"></script>
 </body>
 
 </html>

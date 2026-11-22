@@ -10,3 +10,11 @@ Thumbs.db
 
 codiceDaRiutilizzo.txt
 
+# Credenziali e variabili locali
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# File temporanei di Wrangler (Cloudflare)
+.wrangler/
