@@ -4,9 +4,6 @@ import {
     showTranslations
 } from './core.js'
 
-window.turnstileError = (code) => {
-    alert(`Errore Turnstile: ${code}`);
-};
 
 /* Ripristina tema, font e lingua salvati e applica le traduzioni al form. */
 
@@ -56,6 +53,9 @@ const outputSend = document.querySelector(".outputSend");
 
 
 form.addEventListener("reset", () => {
+
+    selectedFiles = [];
+
     fileVisible.textContent = "";
 
     outputSender.classList.remove("visibleMessage-err");
@@ -69,33 +69,75 @@ form.addEventListener("reset", () => {
 });
 
 
-choseFile.addEventListener("input", () => {
+const MAX_FILES = 5;
+const MAX_TOTAL_SIZE = 5 * 1024 * 1024;
 
+let selectedFiles = [];
 
+function renderFiles() {
+    fileVisible.replaceChildren();
+
+    const transfer = new DataTransfer();
+
+    selectedFiles.forEach((file, index) => {
+        transfer.items.add(file);
+
+        const row = document.createElement("p");
+        const label = document.createElement("span");
+        const removeButton = document.createElement("button");
+
+        label.textContent =
+            `${file.name} (${Math.ceil(file.size / 1024)} KB)`;
+
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute(
+            "aria-label",
+            `Rimuovi ${file.name}`
+        );
+
+        removeButton.addEventListener("click", () => {
+            selectedFiles.splice(index, 1);
+            renderFiles();
+        });
+
+        row.append(label, removeButton);
+        fileVisible.append(row);
+    });
+
+    choseFile.files = transfer.files;
+}
+
+choseFile.addEventListener("change", () => {
+    const nextFiles = [...selectedFiles];
 
     for (const file of choseFile.files) {
+        const alreadySelected = nextFiles.some(existing =>
+            existing.name === file.name &&
+            existing.size === file.size &&
+            existing.lastModified === file.lastModified
+        );
 
-        let size = file.size < 1000 ? file.size : `${Math.round(file.size / 1000)}KB`;
-
-        fileVisible.innerHTML += `<p>${file.name + "   " + `(` + size + `)`}<span class="fa-solid fa-x"></span></p>`;
-
+        if (!alreadySelected) {
+            nextFiles.push(file);
+        }
     }
 
-    const closeX = document.querySelectorAll(".fileVisible p span");
+    const totalSize = nextFiles.reduce(
+        (total, file) => total + file.size,
+        0
+    );
 
-    closeX.forEach(x => {
+    if (nextFiles.length > MAX_FILES) {
+        alert("Puoi allegare al massimo 5 file.");
+    } else if (totalSize > MAX_TOTAL_SIZE) {
+        alert("Gli allegati possono pesare al massimo 5 MB in totale.");
+    } else {
+        selectedFiles = nextFiles;
+    }
 
-        x.addEventListener("click", () => {
-
-            const removeFile = x.closest(".fileVisible p");
-            removeFile.remove();
-
-        })
-
-
-    })
-
-})
+    renderFiles();
+});
 
 
 
@@ -153,6 +195,36 @@ const okForm = () => {
 
 }
 
+function fileToAttachment(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            const result = reader.result;
+
+            if (typeof result !== "string" || !result.includes(",")) {
+                reject(new Error(`Impossibile leggere ${file.name}`));
+                return;
+            }
+
+            resolve({
+                name: file.name,
+                content: result.slice(result.indexOf(",") + 1)
+            });
+        };
+
+        reader.onerror = () => {
+            reject(new Error(`Impossibile leggere ${file.name}`));
+        };
+
+        reader.onabort = () => {
+            reject(new Error(`Lettura annullata: ${file.name}`));
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
 let invioInCorso = false;
 
 form.addEventListener("submit", async (e) => {
@@ -164,11 +236,6 @@ form.addEventListener("submit", async (e) => {
 
     if (!okForm()) return;
 
-    // Gli allegati saranno gestiti nel prossimo passaggio.
-    if (choseFile.files.length > 0) {
-        alert("L'invio degli allegati non è ancora disponibile.");
-        return;
-    }
 
     const turnstileToken = form.querySelector(
         '[name="cf-turnstile-response"]'
@@ -188,6 +255,21 @@ form.addEventListener("submit", async (e) => {
     form.setAttribute("aria-busy", "true");
 
     try {
+
+        const filesToSend = [...selectedFiles];
+
+        if (
+            filesToSend.length > MAX_FILES ||
+            filesToSend.reduce((total, file) => total + file.size, 0)
+            > MAX_TOTAL_SIZE
+        ) {
+            throw new Error("Puoi inviare al massimo 5 file, per un totale di 5 MB.");
+        }
+
+        const attachments = await Promise.all(
+            filesToSend.map(fileToAttachment)
+        );
+
         const response = await fetch(
             "https://portfolio-contact.msalomon1919.workers.dev/",
             {
@@ -199,7 +281,8 @@ form.addEventListener("submit", async (e) => {
                     sender: sender.value.trim(),
                     object: object.value.trim(),
                     bodyMessage: bodyMessage.value.trim(),
-                    turnstileToken
+                    turnstileToken,
+                    attachments
                 })
             }
         );
