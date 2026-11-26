@@ -4,6 +4,10 @@ import {
     showTranslations
 } from './core.js'
 
+window.turnstileError = (code) => {
+    alert(`Errore Turnstile: ${code}`);
+};
+
 /* Ripristina tema, font e lingua salvati e applica le traduzioni al form. */
 
 document.addEventListener("DOMContentLoaded", () => {

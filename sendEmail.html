@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="it" class="snoop">
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
-</script>
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -51,6 +48,10 @@
     <!-- CDN FONT AWESOME END -->
     <link rel="stylesheet" href="css/animactions.css?v=1" />
     <link rel="stylesheet" href="css/style.css?v=1.5" />
+
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
+    </script>
+
 </head>
 
 <body data-theme="light" data-font="Indie" data-lang="it">
@@ -92,7 +93,7 @@
 
                         </output>
                         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUtmy9Ukl2qRWXP" data-action="contact"
-                            data-size="flexible">
+                            data-size="flexible" data-error-callback="turnstileError">
                         </div>
                         <button type="submit" data-i18n-html="btnForm" class="btn-send">Invia</button>
                         <output class="outputSend" data-i18n-html="sendConfirm"></output>
