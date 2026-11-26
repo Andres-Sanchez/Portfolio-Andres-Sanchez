@@ -1046,10 +1046,32 @@ label[for="chose-file"] {
     padding: var(--space-sm);
 }
 
-.fileVisible p span {
-    font-size: var(--fs-sm);
-    margin-left: var(--space-sm);
+/* Nome e dimensione del file */
+.fileVisible>p>span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Pulsante X */
+.fileVisible>p>button {
+    flex: 0 0 auto;
     width: var(--space-lg);
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0 0 0 var(--space-sm);
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    font-size: var(--fs-sm);
+    line-height: 1;
+}
+
+.fileVisible>p>button:focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 3px;
 }
 
 #bodyMessage {
