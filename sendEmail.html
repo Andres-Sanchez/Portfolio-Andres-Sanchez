@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="it" class="snoop">
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>
+</script>
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -88,7 +91,9 @@
                         <output id="body-error" class="outputBody" data-i18n-html="bodyError">
 
                         </output>
-
+                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGUtmy9Ukl2qRWXP" data-action="contact"
+                            data-size="flexible">
+                        </div>
                         <button type="submit" data-i18n-html="btnForm" class="btn-send">Invia</button>
                         <output class="outputSend" data-i18n-html="sendConfirm"></output>
                         <button type="reset" class="btn-reset btn-send">Reset</button>
@@ -111,7 +116,7 @@
 
     </div>
 
-    <script type="module" src="js/send.js?v=1.1"></script>
+    <script type="module" src="js/send.js?v=1.2"></script>
 </body>
 
 </html>
