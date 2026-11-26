@@ -149,22 +149,88 @@ const okForm = () => {
 
 }
 
+let invioInCorso = false;
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const valid = okForm();
+    if (invioInCorso) return;
 
-    if (valid) {
+    outputSend.classList.remove("visibleMessage-success");
+
+    if (!okForm()) return;
+
+    // Gli allegati saranno gestiti nel prossimo passaggio.
+    if (choseFile.files.length > 0) {
+        alert("L'invio degli allegati non è ancora disponibile.");
+        return;
+    }
+
+    const turnstileToken = form.querySelector(
+        '[name="cf-turnstile-response"]'
+    )?.value;
+
+    if (!turnstileToken) {
+        alert("Completa la verifica antispam prima di inviare.");
+        return;
+    }
+
+    const submitButton = form.querySelector('[type="submit"]');
+    const resetButton = form.querySelector('[type="reset"]');
+
+    invioInCorso = true;
+    submitButton.disabled = true;
+    resetButton.disabled = true;
+    form.setAttribute("aria-busy", "true");
+
+    try {
+        const response = await fetch(
+            "https://portfolio-contact.msalomon1919.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    sender: sender.value.trim(),
+                    object: object.value.trim(),
+                    bodyMessage: bodyMessage.value.trim(),
+                    turnstileToken
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Invio non riuscito.");
+        }
+
+        form.reset();
         outputSend.classList.add("visibleMessage-success");
-        sender.value = "";
-        object.value = "";
-        bodyMessage.value = "";
+
         setTimeout(() => {
             outputSend.classList.remove("visibleMessage-success");
-        }, 3000)
+        }, 5000);
+
+    } catch (error) {
+        alert(
+            error.message === "Failed to fetch"
+                ? "Impossibile raggiungere il servizio. Controlla la connessione e riprova."
+                : error.message
+        );
+
+    } finally {
+        invioInCorso = false;
+        submitButton.disabled = false;
+        resetButton.disabled = false;
+        form.removeAttribute("aria-busy");
+
+        if (window.turnstile) {
+            window.turnstile.reset();
+        }
     }
-})
+});
 
 
 /*  preloader appaia solo quando la Home è la prima pagina visitata, 
