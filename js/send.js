@@ -1,8 +1,7 @@
-
-
 import {
-    showTranslations
-} from './core.js'
+    showTranslations,
+    translate
+} from './core.js';
 
 
 /* Ripristina tema, font e lingua salvati e applica le traduzioni al form. */
@@ -93,7 +92,7 @@ function renderFiles() {
         removeButton.textContent = "×";
         removeButton.setAttribute(
             "aria-label",
-            `Rimuovi ${file.name}`
+            `${translate("removeFile")} ${file.name}`
         );
 
         removeButton.addEventListener("click", () => {
@@ -129,9 +128,9 @@ choseFile.addEventListener("change", () => {
     );
 
     if (nextFiles.length > MAX_FILES) {
-        alert("Puoi allegare al massimo 5 file.");
+        alert(translate("maxFilesError"));
     } else if (totalSize > MAX_TOTAL_SIZE) {
-        alert("Gli allegati possono pesare al massimo 5 MB in totale.");
+        alert(translate("maxSizeError"));
     } else {
         selectedFiles = nextFiles;
     }
@@ -203,7 +202,9 @@ function fileToAttachment(file) {
             const result = reader.result;
 
             if (typeof result !== "string" || !result.includes(",")) {
-                reject(new Error(`Impossibile leggere ${file.name}`));
+                reject(new Error(
+                    `${translate("fileReadError")} ${file.name}`
+                ));
                 return;
             }
 
@@ -214,11 +215,15 @@ function fileToAttachment(file) {
         };
 
         reader.onerror = () => {
-            reject(new Error(`Impossibile leggere ${file.name}`));
+            reject(new Error(
+                `${translate("fileReadError")} ${file.name}`
+            ));
         };
 
         reader.onabort = () => {
-            reject(new Error(`Lettura annullata: ${file.name}`));
+            reject(new Error(
+                `${translate("fileReadAborted")} ${file.name}`
+            ));
         };
 
         reader.readAsDataURL(file);
@@ -242,7 +247,7 @@ form.addEventListener("submit", async (e) => {
     )?.value;
 
     if (!turnstileToken) {
-        alert("Completa la verifica antispam prima di inviare.");
+        alert(translate("antispamRequired"));
         return;
     }
 
@@ -263,7 +268,7 @@ form.addEventListener("submit", async (e) => {
             filesToSend.reduce((total, file) => total + file.size, 0)
             > MAX_TOTAL_SIZE
         ) {
-            throw new Error("Puoi inviare al massimo 5 file, per un totale di 5 MB.");
+            throw new Error(translate("attachmentLimitsError"));
         }
 
         const attachments = await Promise.all(
@@ -290,7 +295,8 @@ form.addEventListener("submit", async (e) => {
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.message || "Invio non riuscito.");
+            console.error("Errore invio:", response.status, result.message);
+            throw new Error(translate("sendError"));
         }
 
         form.reset();
@@ -303,7 +309,7 @@ form.addEventListener("submit", async (e) => {
     } catch (error) {
         alert(
             error.message === "Failed to fetch"
-                ? "Impossibile raggiungere il servizio. Controlla la connessione e riprova."
+                ? translate("connectionError")
                 : error.message
         );
 

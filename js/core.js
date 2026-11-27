@@ -518,6 +518,15 @@ Ogni progetto rappresenta per me una nuova sfida e un’occasione per crescere, 
         bodyError: `Scrivi un messaggio`,
         btnForm: `Invia`,
         sendConfirm: `Messaggio inviato correttamente`,
+        maxFilesError: "Puoi allegare al massimo 5 file.",
+        maxSizeError: "Gli allegati possono pesare al massimo 5 MB in totale.",
+        attachmentLimitsError: "Puoi inviare al massimo 5 file, per un totale di 5 MB.",
+        removeFile: "Rimuovi",
+        fileReadError: "Impossibile leggere il file:",
+        fileReadAborted: "Lettura del file annullata:",
+        antispamRequired: "Completa la verifica antispam prima di inviare.",
+        sendError: "Invio non riuscito. Riprova.",
+        connectionError: "Impossibile raggiungere il servizio. Controlla la connessione e riprova.",
         btnBack: `Torna alla Home`,
         titleProject: `1. Che tipo di progetti realizzi?`,
         projecttxt: `Realizzo siti web, applicazioni web, landing page e template
@@ -671,6 +680,15 @@ Every project represents a new challenge and an opportunity to grow, improve my 
         bodyError: `Write a message`,
         btnForm: `Send`,
         sendConfirm: `Message sent successfully`,
+        maxFilesError: "You can attach up to 5 files.",
+        maxSizeError: "Attachments must not exceed 5 MB in total.",
+        attachmentLimitsError: "You can send up to 5 files, totalling no more than 5 MB.",
+        removeFile: "Remove",
+        fileReadError: "Unable to read the file:",
+        fileReadAborted: "File reading cancelled:",
+        antispamRequired: "Complete the spam protection check before sending.",
+        sendError: "Unable to send your message. Please try again.",
+        connectionError: "Unable to reach the service. Check your connection and try again.",
         btnBack: `Back to Home`,
         titleProject: `1. What types of projects do you develop?`,
         projecttxt: `I develop websites, web applications, landing pages, and templates
@@ -786,6 +804,15 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         bodyError: `Escribe un mensaje`,
         btnForm: `Envía`,
         sendConfirm: `Mensaje enviado correctamente`,
+        maxFilesError: "Puedes adjuntar un máximo de 5 archivos.",
+        maxSizeError: "Los archivos adjuntos no pueden superar los 5 MB en total.",
+        attachmentLimitsError: "Puedes enviar un máximo de 5 archivos, con un total de hasta 5 MB.",
+        removeFile: "Eliminar",
+        fileReadError: "No se pudo leer el archivo:",
+        fileReadAborted: "Lectura del archivo cancelada:",
+        antispamRequired: "Completa la verificación antispam antes de enviar.",
+        sendError: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+        connectionError: "No se pudo conectar con el servicio. Comprueba tu conexión e inténtalo de nuevo.",
         btnBack: `Vuelve al Inicio`,
         titleProject: `1. ¿Qué tipo de proyectos desarrollas?`,
         projecttxt: `Desarrollo sitios web, aplicaciones web, landing pages y plantillas con un diseño moderno,
@@ -857,6 +884,17 @@ a cómo funcionan y a mi enfoque de trabajo y de escritura de código.`,
         seeProject: `Ver proyecto`
     }
 }
+
+
+/* Legge la lingua selezionata e restituisce il testo corrispondente. 
+Se manca una traduzione, usa quella italiana. */
+export const translate = (key) => {
+    const lang = document.body.dataset.lang || "it";
+
+    return translations[lang]?.[key]
+        ?? translations.it[key]
+        ?? key;
+};
 
 /* funzione che decide che lingua tradurre
 usa un foreach per ciclare tutti i data-*

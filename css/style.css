@@ -1065,7 +1065,7 @@ label[for="chose-file"] {
     border: none;
     border-radius: 0;
     background: transparent;
-    font-size: var(--fs-sm);
+    font-size: 35px;
     line-height: 1;
 }
 
