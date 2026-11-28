@@ -296,7 +296,12 @@ form.addEventListener("submit", async (e) => {
 
         if (!response.ok) {
             console.error("Errore invio:", response.status, result.message);
-            throw new Error(translate("sendError"));
+
+            const errorKey = response.status === 429
+                ? "rateLimitError"
+                : "sendError";
+
+            throw new Error(translate(errorKey));
         }
 
         form.reset();
