@@ -80,15 +80,18 @@
                             required>
                         <output id="object-error" class="outputObj" data-i18n-html="objErr"></output>
 
-                        <label for="chose-file" class="fa-solid fa-paperclip"></label>
+                        <button type="button" id="attach-files" class="attach-files" data-i18n-aria="attachFiles"
+                            aria-label="Aggiungi allegati">
+                            <span class="fa-solid fa-paperclip" aria-hidden="true"></span>
+                        </button>
                         <output class="fileVisible"></output>
                         <input id="chose-file" type="file" multiple hidden>
 
                         <label for="bodyMessage" data-i18n-html="bodyLabel">
                             Messaggio
                         </label>
-                        <textarea name="textarea" id="bodyMessage" aria-describedby="body-error"
-                            placeholder="example..." rows="8" cols="40" maxlength="3000"></textarea>
+                        <textarea name="textarea" id="bodyMessage" aria-describedby="body-error" rows="8" cols="40"
+                            maxlength="5000"></textarea>
                         <output id="body-error" class="outputBody" data-i18n-html="bodyError">
 
                         </output>
@@ -97,7 +100,9 @@
                         </div>
                         <button type="submit" data-i18n-html="btnForm" class="btn-send">Invia</button>
                         <output class="outputSend" data-i18n-html="sendConfirm"></output>
-                        <button type="reset" class="btn-reset btn-send">Reset</button>
+                        <button type="reset" class="btn-reset btn-send" data-i18n-html="resetForm">
+                            Svuota modulo
+                        </button>
                     </fieldset>
                 </form>
 

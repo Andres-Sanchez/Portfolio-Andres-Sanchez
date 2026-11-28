@@ -44,6 +44,13 @@ const object = document.getElementById("object");
 const outputSender = document.querySelector(".outputSender");
 const outputObj = document.querySelector(".outputObj");
 const choseFile = document.getElementById("chose-file");
+
+const attachFilesButton = document.getElementById("attach-files");
+
+attachFilesButton.addEventListener("click", () => {
+    choseFile.click();
+});
+
 const fileVisible = document.querySelector(".fileVisible");
 
 const bodyMessage = document.getElementById("bodyMessage");
