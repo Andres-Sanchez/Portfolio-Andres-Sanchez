@@ -1464,8 +1464,6 @@ dando un effeto di onde continue che passano da una parte al altra */
     background-repeat: no-repeat;
     background-size: cover;
     filter: blur(0px) opacity(var(--opcaity-bubbles2));
-
-
 }
 
 
@@ -1488,6 +1486,15 @@ dando un effeto di onde continue che passano da una parte al altra */
             transparent 100%);
 }
 
+
+.bubble.hovered.three::before {
+    border-radius: inherit;
+    background-image: url('../img/previw-website-kalm.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    filter: blur(0px) opacity(var(--opcaity-bubbles2));
+}
 
 .bubble.three {
     position: absolute;
@@ -2478,6 +2485,15 @@ dando un effeto di onde continue che passano da una parte al altra */
     .bubble.two:hover::before {
         border-radius: inherit;
         background-image: url('../img/preview-wbsite-events.png');
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        filter: blur(0px) opacity(var(--opcaity-bubbles));
+    }
+
+    .bubble.three:hover::before {
+        border-radius: inherit;
+        background-image: url('../img/previw-website-kalm.png');
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
